@@ -100,13 +100,15 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
 .shade-panel #shade-message:empty{display:none}.shade-panel input[type=color]{width:100%;min-width:0;height:44px;border:1px solid #a78362;background:#fff0d2;padding:4px}.shade-panel #shade-pen{align-self:end;min-height:44px;padding:3px}.shade-panel canvas{max-width:120px}
 
 .actor-pair #pair-note:empty{display:none}.actor-pair .pair-compare{display:grid;grid-template-columns:46px 1fr 1fr;gap:4px;align-items:center;justify-items:center;font-size:11px;margin:6px 0}.actor-pair .pair-compare canvas{display:block;width:68px;height:88px;image-rendering:pixelated;background:#eedbb9;border:1px dotted #ab8269}
+
+#capture-note:empty{display:none}#capture-preview{display:block;width:100%;height:auto;image-rendering:pixelated;border:1px solid #a98465;background:conic-gradient(#ddc7a7 25%,#f6e6c8 0 50%,#ddc7a7 0 75%,#f6e6c8 0) 0 0/12px 12px}
 </style></head>
 <body>
 <main class="sheet">
   <noscript><p class="no-script">첨부 미리 보기에서는 실행되지 않을 수 있어요. HTML을 저장한 뒤 데스크톱 Chrome에서 열어주세요.</p></noscript>
   <header class="mast">
     <svg class="mark" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#a94f46" d="M2 5h20v14H2z"/><path fill="#f4d6a6" d="M4 7h16v2h-2v2h-2v2h-2v2h-4v-2H8v-2H6V9H4zM4 11h2v2H4zm14 0h2v2h-2zM4 16h5v1H4zm11 0h5v1h-5z"/></svg>
-    <div><p class="kicker">PIXEL ASSET STUDIO</p><h1>카이로소프트 스타일 도트 생성기</h1></div><span class="stamp">제작실 <b>52</b></span>
+    <div><p class="kicker">PIXEL ASSET STUDIO</p><h1>카이로소프트 스타일 도트 생성기</h1></div><span class="stamp">제작실 <b>54</b></span>
   </header>
   <p class="subtitle">도트 캐릭터를 만들고, 꾸민 방을 직접 걸어보세요.</p>
   <nav class="quick-nav" aria-label="제작실 바로가기">
@@ -140,7 +142,7 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
       </details>
       <details class="prop-controls" id="room-export-panel" tabindex="-1"><summary>방 에셋 내보내기 <span>투명 PNG · 레이어 ZIP</span></summary>
         <div class="props-inner room-package"><p>현재 보이는 소품과 방을 투명 PNG로 뽑아요. ZIP에는 소품 없는 방, 개별 소품과 배치 JSON이 함께 들어 있어요. 캐릭터는 별도로 뽑아주세요.</p>
-        <div class="room-exports"><button type="button" class="secondary" id="room-export-preview">투명 미리보기</button><button type="button" class="secondary" id="room-png">완성 방 PNG</button><button type="button" class="primary" id="room-zip">방 에셋 ZIP</button></div><div class="kit-line"><div class="room-exports"><button type="button" class="secondary" id="game-kit">게임 에셋 묶음 ZIP</button><button type="button" class="secondary" id="play-demo">플레이 데모 HTML</button><button type="button" class="secondary" id="godot-kit">Godot 샘플 ZIP</button></div><p>게임 에셋을 한 번에 받거나, 현재 방을 독립 HTML로 받아 직접 걸어볼 수 있어요. Godot 샘플은 4.8 편집기에서 확인했어요.</p></div><details class="extra room-gif" id="room-gif"><summary>움직이는 방 <span>투명 GIF · APNG</span></summary><div class="parts-inner"><p>현재 방에서 선택한 캐릭터의 대기·인사·점프 또는 짧은 걷기를 움짤로 뽑아요. 가구 뒤로 가려지는 모습은 유지되고, GIF는 일부 색이 달라질 수 있고, 움직이는 PNG는 원래 색을 보존합니다.</p><div class="room-exports"><label class="sr-only" for="room-gif-mode">움짤에서 재생할 동작</label><select id="room-gif-mode"></select><button type="button" class="secondary" id="room-gif-export">방 GIF</button><button type="button" class="secondary" id="room-apng-export">움직이는 PNG</button></div></div></details><details class="extra room-gif" id="palette-panel"><summary>색 팔레트 <span>PNG · GPL · JSON</span></summary><div class="parts-inner"><p>방, 선택 캐릭터, 그림판에서 실제로 쓰인 색을 뽑아요. 어울리는 색을 다른 도트 그림에서도 쓸 수 있어요.</p><div class="room-exports"><label class="sr-only" for="palette-source">색을 뽑을 대상</label><select id="palette-source"></select><button type="button" class="secondary" id="palette-refresh">다시 읽기</button></div><p id="palette-count" role="status"></p><div id="palette-colors" aria-label="자주 쓰인 색상"></div><button type="button" class="secondary" id="palette-download" disabled>팔레트 ZIP</button><p id="palette-status" role="status"></p></div></details><details class="extra room-gif" id="export-guide"><summary>어떤 파일을 받을까요?</summary><div class="parts-inner"><dl class="export-legend"><dt>완성 방 PNG</dt><dd>캐릭터 없이 지금 방을 한 장으로 저장해요.</dd><dt>방 에셋 ZIP</dt><dd>방, 개별 소품, 배치 JSON을 따로 써야 할 때 골라요.</dd><dt>게임 에셋 묶음 ZIP</dt><dd>방과 두 캐릭터의 네 동작, 타일 및 좌표 JSON을 함께 받아요.</dd><dt>플레이 데모 HTML</dt><dd>지금 배치에서 걷는 모습을 설치 없이 보여 줄 때 골라요.</dd><dt>Godot 샘플 ZIP</dt><dd>Godot 편집기에서 열어 실제로 걸을 수 있는 프로젝트예요.</dd><dt>움직이는 방 · 색 팔레트</dt><dd>움짤이나 실제 사용한 색을 따로 뽑을 때 골라요.</dd></dl></div></details><p id="room-export-status" role="status"></p>
+        <div class="room-exports"><button type="button" class="secondary" id="room-export-preview">투명 미리보기</button><button type="button" class="secondary" id="room-png">완성 방 PNG</button><button type="button" class="primary" id="room-zip">방 에셋 ZIP</button></div><div class="kit-line"><div class="room-exports"><button type="button" class="secondary" id="game-kit">게임 에셋 묶음 ZIP</button><button type="button" class="secondary" id="play-demo">플레이 데모 HTML</button><button type="button" class="secondary" id="godot-kit">Godot 샘플 ZIP</button></div><p>게임 에셋을 한 번에 받거나, 현재 방을 독립 HTML로 받아 직접 걸어볼 수 있어요. Godot 샘플은 4.8 편집기에서 확인했어요.</p></div><details class="extra room-gif" id="room-gif"><summary>움직이는 방 <span>투명 GIF · APNG</span></summary><div class="parts-inner"><p>현재 방에서 선택한 캐릭터의 대기·인사·점프 또는 짧은 걷기를 움짤로 뽑아요. 가구 뒤로 가려지는 모습은 유지되고, GIF는 일부 색이 달라질 수 있고, 움직이는 PNG는 원래 색을 보존합니다.</p><div class="room-exports"><label class="sr-only" for="room-gif-mode">움짤에서 재생할 동작</label><select id="room-gif-mode"></select><button type="button" class="secondary" id="room-gif-export">방 GIF</button><button type="button" class="secondary" id="room-apng-export">움직이는 PNG</button></div></div></details><details class="extra room-gif" id="palette-panel"><summary>색 팔레트 <span>PNG · GPL · JSON</span></summary><div class="parts-inner"><p>방, 선택 캐릭터, 그림판에서 실제로 쓰인 색을 뽑아요. 어울리는 색을 다른 도트 그림에서도 쓸 수 있어요.</p><div class="room-exports"><label class="sr-only" for="palette-source">색을 뽑을 대상</label><select id="palette-source"></select><button type="button" class="secondary" id="palette-refresh">다시 읽기</button></div><p id="palette-count" role="status"></p><div id="palette-colors" aria-label="자주 쓰인 색상"></div><button type="button" class="secondary" id="palette-download" disabled>팔레트 ZIP</button><p id="palette-status" role="status"></p></div></details><details class="extra room-gif" id="room-capture"><summary>방 한 장 저장 <span>등장인물 · 크기 선택</span></summary><div class="parts-inner"><p>편집 표시 없이 현재 방을 PNG로 받아요. 투명 배경 또는 단색을 고를 수 있어요. 캐릭터를 포함하면 현재 위치·방향의 기본 대기 모습으로 들어갑니다.</p><div class="paint-tools"><label class="sr-only" for="capture-kind">사진에 넣을 대상</label><select id="capture-kind"><option value="actors">방과 캐릭터</option><option value="room">방만</option></select><label class="sr-only" for="capture-scale">PNG 크기</label><select id="capture-scale"><option value="1">1배 275×205</option><option value="2">2배 550×410</option><option value="3">3배 825×615</option></select><label class="sr-only" for="capture-bg">PNG 배경</label><select id="capture-bg"><option value="transparent">투명 배경</option><option value="ivory">크림 배경</option><option value="ink">밤색 배경</option><option value="mint">민트 배경</option></select><button type="button" class="secondary" id="capture-preview-button">미리보기</button><button type="button" class="secondary" id="capture-download">장면 PNG 받기</button></div><p id="capture-note" role="status"></p><div id="capture-preview-wrap" hidden><canvas id="capture-preview" width="275" height="205" aria-label="내보낼 방과 캐릭터 미리보기"></canvas></div></div></details><details class="extra room-gif" id="export-guide"><summary>어떤 파일을 받을까요?</summary><div class="parts-inner"><dl class="export-legend"><dt>완성 방 PNG</dt><dd>캐릭터 없이 지금 방을 한 장으로 저장해요.</dd><dt>방 에셋 ZIP</dt><dd>방, 개별 소품, 배치 JSON을 따로 써야 할 때 골라요.</dd><dt>게임 에셋 묶음 ZIP</dt><dd>방과 두 캐릭터의 네 동작, 타일 및 좌표 JSON을 함께 받아요.</dd><dt>플레이 데모 HTML</dt><dd>지금 배치에서 걷는 모습을 설치 없이 보여 줄 때 골라요.</dd><dt>Godot 샘플 ZIP</dt><dd>Godot 편집기에서 열어 실제로 걸을 수 있는 프로젝트예요.</dd><dt>움직이는 방 · 색 팔레트</dt><dd>움짤이나 실제 사용한 색을 따로 뽑을 때 골라요.</dd></dl></div></details><p id="room-export-status" role="status"></p>
         <div id="room-export-thumb" hidden><canvas id="room-export-canvas" width="275" height="205" aria-label="투명 배경으로 내보낼 방"></canvas></div></div>
       </details>
       <details class="prop-controls nav-grid" id="nav-grid-panel"><summary>이동 격자 <span>통로 확인 · 게임용 마스크</span></summary><div class="props-inner">
@@ -487,7 +489,7 @@ function sourceFor(model,kind,c=config[model]){
 }
 const cache=new Map(), decoded={}, decodedParts={};let layers=[],base;
 function drawRoom(){
-  showNavGrid();updateRoomCheck();
+  showNavGrid();updateRoomCheck();checkRoomCapture();
   ctx.drawImage(base,0,0);drawRug(ctx);
   const world=Object.entries(controlled).map(([m,a])=>({m,a,x:scene.origin[0]+round(16*(a.u-a.v)),y:scene.origin[1]+round(8*(a.u+a.v))})).sort((a,b)=>(a.a.u+a.a.v)-(b.a.u+b.a.v));
   for(const {m,x,y} of world){
@@ -731,7 +733,7 @@ async function init(){
     ...models.flatMap(m=>hats.flatMap(([hat])=>hairs.map(([hair])=>Promise.all(['walk','idle'].map(kind=>decode(DATA.art[m][hat][hair][kind]))).then(([walk,idle])=>{decoded[m][hat][hair]={walk,idle};})))),
     ...models.flatMap(m=>Object.entries(DATA.parts[m]).flatMap(([category,styles])=>Object.entries(styles).map(([style,frames])=>Promise.all(frames.map(decode)).then(ims=>{decodedParts[m][category][style]=ims;}))))
   ]);
-  addControls();switchTheme(initialTheme);renderSelection();initDraftUI();initActions();initRoomPackage();initShelf();initDye();initFloorTiles();initTileCustom();initGameKit();initGIF();initDemo();initQuickNav();initRoomMood();initLooks();initAtlas();initRecipe();initNavGrid();initFrameLab();initPaint();initPaintFiles();initDecoration();initPaintDraft();initRoomGIF();initShelfBackup();initPaletteExport();initResumeWork();initRoomCheck();initPropBuilder();initPropKit();initRug();initPropLibrary();initPropLibraryBackup();initPropLibrarySheet();initSwatches();initReplaceShade();initActorPair();initActorPairKit();lastTick=performance.now();requestAnimationFrame(loop);
+  addControls();switchTheme(initialTheme);renderSelection();initDraftUI();initActions();initRoomPackage();initShelf();initDye();initFloorTiles();initTileCustom();initGameKit();initGIF();initDemo();initQuickNav();initRoomMood();initLooks();initAtlas();initRecipe();initNavGrid();initFrameLab();initPaint();initPaintFiles();initDecoration();initPaintDraft();initRoomGIF();initShelfBackup();initPaletteExport();initResumeWork();initRoomCheck();initPropBuilder();initPropKit();initRug();initPropLibrary();initPropLibraryBackup();initPropLibrarySheet();initSwatches();initReplaceShade();initActorPair();initActorPairKit();initRoomCapture();lastTick=performance.now();requestAnimationFrame(loop);
 }
 init().catch(e=>{console.error(e);setStatus('미리보기를 열지 못했어요. 이 파일을 웹 브라우저에서 열어주세요.',true);});
 
@@ -1007,7 +1009,7 @@ function sceneZIP(){
   download(zip(files),name+'-room.zip');
 }
 function clearRoomExportPreview(){
-  $('room-export-thumb').hidden=true;roomExportStatus('');
+  $('room-export-thumb').hidden=true;clearRoomCapture();roomExportStatus('');
 }
 function initRoomPackage(){
  $('room-export-preview').addEventListener('click',stageRoomExport);
@@ -2602,6 +2604,40 @@ function initActorPairKit(){
  $('pair-kit').addEventListener('click',()=>{
   try{const {files}=actorPairKit();download(zip(files),'dot-pixel-cast-kit.zip');pairNote('두 캐릭터의 네 동작·네 방향과 외형 파일을 ZIP으로 요청했어요. 방은 넣지 않았어요.');}
   catch(e){pairNote(e.message||'캐릭터 묶음을 만들지 못했어요.');}
+ });
+}
+
+/* A still image of the scene. Clean composition, exact integer scaling, no editor marks. */
+const captureBackdrops={transparent:null,ivory:'#f6ebd4',ink:'#292838',mint:'#bacdbf'};
+let captureKey=null;
+function captureRoom(choice,scale=1,background='transparent'){
+ if(!Object.hasOwn(captureBackdrops,background))throw Error('배경을 다시 골라주세요.');
+ if(!['actors','room'].includes(choice)||![1,2,3].includes(scale))throw Error('그림 범위와 크기를 다시 확인해주세요.');
+ const {composition}=exportRoomComposition();
+ if(choice==='actors'){
+  const c=composition.getContext('2d'),props=placedProps(true);
+  for(const [m,a] of Object.entries(controlled).sort((a,b)=>(a[1].u+a[1].v)-(b[1].u+b[1].v))){
+   const [x,y]=project(a.u,a.v);drawOccludedActor(m,a,x,y,props,{kind:'idle',col:0});c.drawImage(tmp,x-17,y-38);
+  }
+ }
+ if(captureBackdrops[background]){const c=composition.getContext('2d');c.globalCompositeOperation='destination-over';c.fillStyle=captureBackdrops[background];c.fillRect(0,0,275,205);c.globalCompositeOperation='source-over';}
+ if(scale===1)return composition;
+ const out=canvas(composition.width*scale,composition.height*scale),c=out.getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(composition,0,0,out.width,out.height);return out;
+}
+function clearRoomCapture(){const panel=$('capture-preview-wrap');if(panel)panel.hidden=true;captureKey=null;}
+function captureSignature(){return $('capture-kind').value==='actors'?models.map(m=>[codeFor(m,config[m]),controlled[m]?.u,controlled[m]?.v,controlled[m]?.dir].join(',')).join('|'):'room';}
+function checkRoomCapture(){if(captureKey!==null&&captureSignature()!==captureKey){clearRoomCapture();$('capture-note').textContent='캐릭터가 바뀌었어요. 새 미리보기를 만들 수 있어요.';}}
+function initRoomCapture(){
+ const kind=$('capture-kind'),scale=$('capture-scale'),background=$('capture-bg');
+ function note(text){$('capture-note').textContent=text;}
+ function options(){return [kind.value,Number(scale.value),background.value];}
+ for(const input of [kind,scale,background])input.addEventListener('change',()=>{clearRoomCapture();note('');});
+ $('capture-preview-button').addEventListener('click',()=>{
+  const q=captureRoom(...options()),preview=$('capture-preview');preview.width=q.width;preview.height=q.height;preview.getContext('2d').drawImage(q,0,0);$('capture-preview-wrap').hidden=false;captureKey=captureSignature();note(`미리보기 · ${q.width} × ${q.height}px.`);
+ });
+ $('capture-download').addEventListener('click',()=>{
+   try{const [kind,scale,bg]=options(),q=captureRoom(kind,scale,bg);download(new Blob([pngBytes(q)],{type:mimePNG}),`${scene.id}-${kind==='actors'?'cast':'room'}-${scale}x${bg==='transparent'?'':'-'+bg}.png`);note(`${q.width} × ${q.height}px ${bg==='transparent'?'투명 ':''}PNG 다운로드를 요청했어요.`);}
+   catch(e){note(e.message||'방 이미지를 만들지 못했어요.');}
  });
 }
 
