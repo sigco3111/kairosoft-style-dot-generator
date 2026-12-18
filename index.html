@@ -57,13 +57,15 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
 .recipe-card{border:2px solid #7c6956;background:#fff1cb;padding:11px 13px;margin:0 0 12px;color:var(--ink)}.recipe-card[hidden],.recipe-card [hidden],.recipe [hidden]{display:none!important}.recipe-card h2{font-size:15px;margin:0 0 5px}.recipe-card p{font-size:12px;margin:0 0 8px}.recipe{border-top:1px dashed #bca181;margin-top:10px;padding:0 2px 3px}.recipe #recipe-out{display:flex;gap:5px;margin-top:6px}.recipe #recipe-field{width:100%;min-width:0;height:44px;box-sizing:border-box;font:11px monospace;border:1px solid #95745a;padding:6px;background:#fff7de;color:#4b3a32}.recipe button{flex-shrink:0}.recipe #recipe-status:empty{display:none}
 
 .nav-grid canvas{display:block;margin-inline:auto;max-width:100%;width:100%;height:auto;image-rendering:pixelated;background:#3e3543;border:1px solid #7d6351}.nav-grid #nav-grid-status:empty{display:none}.nav-grid #nav-grid-note{font-size:11px;color:#7a604a}
+
+.frame-lab{border-top:1px solid #bca17e;margin-top:6px}.frame-lab .parts-inner{padding-inline:0}.frame-buttons{display:flex;align-items:center;gap:6px}.frame-buttons button{min-width:42px}.frame-buttons input{min-width:50px;flex:1;min-height:44px;accent-color:#386d66}.frame-buttons select{min-height:44px;font:inherit;font-size:12px;background:#f7eacb;color:#3c3229;border:1px solid #a38161;padding:4px 7px}.frame-lab #frame-count{font-size:11px;color:#765941;margin:3px 0 6px}
 </style></head>
 <body>
 <main class="sheet">
   <noscript><p class="no-script">첨부 미리 보기에서는 실행되지 않을 수 있어요. HTML을 저장한 뒤 데스크톱 Chrome에서 열어주세요.</p></noscript>
   <header class="mast">
     <svg class="mark" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#a94f46" d="M2 5h20v14H2z"/><path fill="#f4d6a6" d="M4 7h16v2h-2v2h-2v2h-2v2h-4v-2H8v-2H6V9H4zM4 11h2v2H4zm14 0h2v2h-2zM4 16h5v1H4zm11 0h5v1h-5z"/></svg>
-    <div><p class="kicker">PIXEL ASSET STUDIO</p><h1>카이로소프트 스타일 도트 생성기</h1></div><span class="stamp">제작실 <b>23</b></span>
+    <div><p class="kicker">PIXEL ASSET STUDIO</p><h1>카이로소프트 스타일 도트 생성기</h1></div><span class="stamp">제작실 <b>24</b></span>
   </header>
   <p class="subtitle">우체국·꽃집·분식집·책방에서 캐릭터를 조합하고 직접 걸어보세요.</p>
   <nav class="quick-nav" aria-label="제작실 바로가기">
@@ -137,10 +139,10 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
         <div class="parts-inner"><p>옷만 염색해요. 모자와 피부는 바뀌지 않아요. 색은 조합 코드와 ZIP에 담깁니다.</p>
         <div class="dye-controls"><label class="sr-only" for="dye-color">색상 선택기</label><input type="color" id="dye-color" value="#6e8372"><label class="sr-only" for="dye-value">HEX 색상</label><input type="text" id="dye-value" maxlength="7" autocomplete="off" spellcheck="false"><button type="button" class="secondary" id="dye-apply">색 적용</button><button type="button" class="secondary" id="dye-reset" disabled>기본색</button></div><p id="dye-status" role="status"></p></div>
       </details>
-      <div class="pose"><div class="pose-head"><h3>네 방향 확인</h3><div id="motions" class="segments"></div></div><div id="poses" class="pose-grid"></div><button type="button" id="stage-action" class="secondary" hidden>작업대에서 재생</button><p id="motion-status" role="status"></p></div>
+      <div class="pose"><div class="pose-head"><h3>네 방향 확인</h3><div id="motions" class="segments"></div></div><div id="poses" class="pose-grid"></div><button type="button" id="stage-action" class="secondary" hidden>작업대에서 재생</button><p id="motion-status" role="status"></p><details class="extra frame-lab" id="frame-lab"><summary>프레임 살펴보기 <span>정지 · 한 컷 PNG</span></summary><div class="parts-inner"><p>열면 네 방향의 미리보기가 멈춰요. 닫으면 다시 재생되고, 방에서 걷는 동작은 그대로예요.</p><div class="frame-buttons"><button type="button" class="secondary" id="frame-prev" aria-label="이전 프레임">◀</button><label class="sr-only" for="frame-range">프레임 선택</label><input type="range" id="frame-range" min="0" max="11" value="0" step="1"><button type="button" class="secondary" id="frame-next" aria-label="다음 프레임">▶</button></div><p id="frame-count" aria-live="polite"></p><div class="frame-buttons"><label class="sr-only" for="frame-dir">PNG 방향</label><select id="frame-dir"></select><button type="button" id="frame-download" class="secondary">이 컷 PNG</button></div></div></details></div>
       <div class="code-line"><label for="code">조합 코드</label><div><input id="code" type="text" maxlength="32" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" id="apply" class="secondary">불러오기</button></div></div>
       </div>
-      <div class="export"><div class="spec">34 × 44 px / 프레임 · 투명 배경</div><div class="export-actions"><button type="button" id="characterzip" class="primary">캐릭터 ZIP</button><button type="button" id="walkpng" class="secondary">걷기 PNG</button><button type="button" id="actionzip" class="secondary">인사·점프 ZIP</button></div><p>캐릭터 ZIP: 걷기 48컷 · 대기 16컷 · 프레임 JSON</p><div class="gif-line"><button type="button" class="secondary" id="motion-gif">선택 동작 GIF</button><span>4방향 미리보기</span></div><details class="extra atlas" id="atlas-panel"><summary>통합 스프라이트 시트 <span>걷기·대기·인사·점프</span></summary><div class="parts-inner"><p>선택한 캐릭터의 네 동작을 투명 PNG 한 장에 묶어요. 픽셀이 흐려지지 않고 발 기준점도 배율에 맞춰 커집니다.</p><div class="atlas-controls"><label for="atlas-scale">배율</label><select id="atlas-scale"><option value="1">1× 원본</option><option value="2">2×</option><option value="3">3×</option></select><button type="button" class="secondary" id="atlas-download">통합 시트 ZIP</button></div><p id="atlas-size"></p></div></details><div id="status" role="status"></div></div>
+      <div class="export"><div class="spec">34 × 44 px / 프레임 · 투명 배경</div><div class="export-actions"><button type="button" id="characterzip" class="primary">캐릭터 ZIP</button><button type="button" id="walkpng" class="secondary">걷기 PNG</button><button type="button" id="actionzip" class="secondary">인사·점프 ZIP</button></div><p>캐릭터 ZIP: 걷기 48컷 · 대기 16컷 · 프레임 JSON</p><div class="gif-line"><button type="button" class="secondary" id="motion-gif">선택 동작 GIF</button><span>4방향 미리보기</span></div><details class="extra atlas" id="atlas-panel"><summary>통합 스프라이트 시트 <span>네 동작 · 배율 선택</span></summary><div class="parts-inner"><p>선택한 캐릭터의 네 동작을 투명 PNG 한 장에 묶어요. 픽셀이 흐려지지 않고 발 기준점도 배율에 맞춰 커집니다.</p><div class="atlas-controls"><label for="atlas-scale">배율</label><select id="atlas-scale"><option value="1">1× 원본</option><option value="2">2×</option><option value="3">3×</option></select><button type="button" class="secondary" id="atlas-download">통합 시트 ZIP</button></div><p id="atlas-size"></p></div></details><div id="status" role="status"></div></div>
     </section>
   </div>
   <footer><span>비공식 프로젝트 · 모든 도트 그림은 새로 제작</span><details><summary>글꼴 라이선스</summary><div><p>Galmuri11 Bold 2.40.3 · SIL OFL 1.1</p><pre>Copyright (c) 2019–2025 Lee Minseo (quiple@quiple.dev)
@@ -453,10 +455,9 @@ function drawOccludedActor(m,a,x,y,shown,forced){
     tc.globalCompositeOperation='source-over';
 }
 function drawPoses(){
-  const anim=!reduced.matches||motionExplicit, action=isAction(mode), spec=action?actionMotions[mode]:null;
-  const col=!anim?0:action?Math.floor(tick*spec.fps/14)%(spec.poseY.length+5):mode==='walk'?tick%12:(tick>>2)%4;
+  const action=isAction(mode),col=frameToShow();
   const layer=action?actionSheet(selected,mode):sourceFor(selected,mode);
-  for(let i=0;i<4;i++){const target=$(`pose-${i}`).getContext('2d');target.clearRect(0,0,34,44);drawCell(target,layer,i,spec&&col>=spec.poseY.length?0:col);}
+  for(let i=0;i<4;i++){const target=$(`pose-${i}`).getContext('2d');target.clearRect(0,0,34,44);drawCell(target,layer,i,col);}
 }
 function drawHeads(){for(const m of models){const target=$(`head-${m}`).getContext('2d');target.clearRect(0,0,34,44);drawCell(target,sourceFor(m,'idle'),0,0);}}
 function renderSelection(){
@@ -526,7 +527,7 @@ function addControls(){
   }
   for(const [id,label] of [['walk','걷기'],['idle','대기'],...Object.entries(actionMotions).map(([id,m])=>[id,m.label])]){
     const b=document.createElement('button');b.type='button';b.textContent=label;b.value=id;b.setAttribute('aria-pressed',mode===id);
-    b.addEventListener('click',()=>{motionExplicit=true;mode=id;$('motions').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.value===mode));updateActionUI();drawPoses();});$('motions').append(b);
+    b.addEventListener('click',()=>{syncFrameLab();motionExplicit=true;mode=id;$('motions').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.value===mode));updateActionUI();updateFrameLab(true);drawPoses();});$('motions').append(b);
   }
   for(const [i,arrow] of arrows.entries()){
     const f=document.createElement('figure');f.innerHTML=`<canvas width="34" height="44" id="pose-${i}" aria-label="${directionLabels[i]}"></canvas><figcaption aria-hidden="true">${arrow} ${dirs[i]}</figcaption>`;$('poses').append(f);
@@ -654,7 +655,7 @@ async function init(){
     ...models.flatMap(m=>hats.flatMap(([hat])=>hairs.map(([hair])=>Promise.all(['walk','idle'].map(kind=>decode(DATA.art[m][hat][hair][kind]))).then(([walk,idle])=>{decoded[m][hat][hair]={walk,idle};})))),
     ...models.flatMap(m=>Object.entries(DATA.parts[m]).flatMap(([category,styles])=>Object.entries(styles).map(([style,frames])=>Promise.all(frames.map(decode)).then(ims=>{decodedParts[m][category][style]=ims;}))))
   ]);
-  addControls();switchTheme(initialTheme);renderSelection();initDraftUI();initActions();initRoomPackage();initShelf();initDye();initFloorTiles();initGameKit();initGIF();initDemo();initQuickNav();initRoomMood();initLooks();initAtlas();initRecipe();initNavGrid();lastTick=performance.now();requestAnimationFrame(loop);
+  addControls();switchTheme(initialTheme);renderSelection();initDraftUI();initActions();initRoomPackage();initShelf();initDye();initFloorTiles();initGameKit();initGIF();initDemo();initQuickNav();initRoomMood();initLooks();initAtlas();initRecipe();initNavGrid();initFrameLab();lastTick=performance.now();requestAnimationFrame(loop);
 }
 init().catch(e=>{console.error(e);setStatus('미리보기를 열지 못했어요. 이 파일을 웹 브라우저에서 열어주세요.',true);});
 
@@ -1464,6 +1465,42 @@ function initNavGrid(){
   try{const {manifest,preview,mask}=makeNavGrid();download(zip([[navNames.manifest,toJSON(manifest)],[navNames.preview,pngBytes(preview)],[navNames.mask,pngBytes(mask)]]),scene.id+'-navigation.zip');$('nav-grid-status').textContent='이동 격자 ZIP 다운로드를 요청했어요.';}
   catch(e){console.error(e);$('nav-grid-status').textContent='이동 격자 ZIP을 만들지 못했어요.';}
  });
+}
+
+/* One shared scrub controls all four preview canvases; room motion is independent. */
+let scrubOn=false,scrubIndex=0;
+const frameMotionLabels={walk:'걷기',idle:'대기',bow:'인사',hop:'점프'};
+function frameSpec(kind){const m=actionMotions[kind];return m?{count:m.poseY.length,fps:m.fps}:kind==='walk'?{count:12,fps:14}:{count:4,fps:3.5};}
+function naturalFrame(kind){
+ if(reduced.matches&&!motionExplicit)return 0;
+ if(isAction(kind)){const m=actionMotions[kind],col=Math.floor(tick*m.fps/14)%(m.poseY.length+5);return col<m.poseY.length?col:0;}
+ return kind==='walk'?tick%12:(tick>>2)%4;
+}
+function syncFrameLab(){
+ const open=$('frame-lab').open;
+ if(scrubOn===open)return;
+ if(open)scrubIndex=naturalFrame(mode);scrubOn=open;updateFrameLab();
+}
+function frameToShow(){syncFrameLab();return scrubOn?scrubIndex:naturalFrame(mode);}
+function updateFrameLab(reset=false){
+ const {count,fps}=frameSpec(mode),range=$('frame-range');if(reset)scrubIndex=0;scrubIndex=Math.min(count-1,Math.max(0,scrubIndex));
+ range.max=count-1;range.value=scrubIndex;range.setAttribute('aria-valuetext',`${count}컷 중 ${scrubIndex+1}번째`);
+ $('frame-count').textContent=`${frameMotionLabels[mode]} ${scrubIndex+1} / ${count}컷 · ${fps} fps`;
+ $('frame-prev').disabled=scrubIndex===0;$('frame-next').disabled=scrubIndex===count-1;
+}
+function exportFramePNG(){
+ const one=canvas(34,44),c=one.getContext('2d'),dir=$('frame-dir').value,row=dirs.indexOf(dir),column=frameToShow(),{filestem}=characterAssets();
+ if(row<0)throw Error('Invalid direction');drawCell(c,isAction(mode)?actionSheet(selected,mode):sourceFor(selected,mode),row,column);
+ download(new Blob([pngBytes(one)],{type:mimePNG}),`${filestem}-${mode}-${dir.toLowerCase()}-frame-${String(column+1).padStart(2,'0')}.png`);
+}
+function initFrameLab(){
+ const group=$('frame-lab');
+ dirs.forEach((dir,i)=>{const o=document.createElement('option');o.value=dir;o.textContent=arrows[i]+' '+directionLabels[i];$('frame-dir').append(o);});
+ group.addEventListener('toggle',drawPoses);
+ $('frame-range').addEventListener('input',e=>{const value=Number(e.target.value);syncFrameLab();scrubIndex=value;updateFrameLab();drawPoses();});
+ $('frame-prev').addEventListener('click',()=>{syncFrameLab();scrubIndex--;updateFrameLab();drawPoses();});
+ $('frame-next').addEventListener('click',()=>{syncFrameLab();scrubIndex++;updateFrameLab();drawPoses();});
+ $('frame-download').addEventListener('click',()=>exportAction(exportFramePNG));updateFrameLab();
 }
 
 </script></body></html>
