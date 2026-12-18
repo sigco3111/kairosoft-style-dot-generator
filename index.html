@@ -24,13 +24,15 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
 .mast h1{font-size:30px;line-height:1.12;word-break:keep-all}@media(max-width:800px){.mast h1{font-size:23px}}@media(max-width:380px){.mast h1{font-size:19px}}#room-drive-status[data-error]{color:#963d37}
 
 .theme-pick{display:flex;align-items:center;gap:8px;padding:5px 10px;background:#efe0c3;border-bottom:1px solid var(--ink)}.theme-pick>span{font-size:12px;color:var(--muted)}.theme-pick .segments{flex:1;max-width:330px}.theme-pick button{min-width:0}.theme-pick #theme-flower-shop[aria-pressed=true]{background:#ccd8ba}#room-title b{font:inherit}
+
+.draft-inner label{display:block;font-size:12px;margin-bottom:4px}.draft-inner textarea{display:block;resize:vertical;box-sizing:border-box;width:100%;border:1px solid #796659;background:#fffae9;font:inherit;padding:8px;color:inherit}.draft-inner textarea:focus-visible{outline:2px solid #963e37;outline-offset:3px}.draft-examples{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}.draft-examples button{font-size:11px}.draft-inner #draft-status:not(:empty){color:var(--teal)}.draft-inner #draft-status[data-error]{color:#963d37}#draft-result{border:1px solid var(--line);padding:8px;margin-top:6px}#draft-result canvas{display:block;width:100%;max-width:350px;aspect-ratio:275/205;background:#263e40;margin:6px 0}#draft-result li{font-size:12px}#draft-result ul{padding-left:17px}
 </style></head>
 <body>
 <main class="sheet">
   <noscript><p class="no-script">첨부 미리 보기에서는 실행되지 않을 수 있어요. HTML을 저장한 뒤 데스크톱 Chrome에서 열어주세요.</p></noscript>
   <header class="mast">
     <svg class="mark" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#a94f46" d="M2 5h20v14H2z"/><path fill="#f4d6a6" d="M4 7h16v2h-2v2h-2v2h-2v2h-4v-2H8v-2H6V9H4zM4 11h2v2H4zm14 0h2v2h-2zM4 16h5v1H4zm11 0h5v1h-5z"/></svg>
-    <div><p class="kicker">PIXEL ASSET STUDIO</p><h1>카이로소프트 스타일 도트 생성기</h1></div><span class="stamp">제작실 <b>03</b></span>
+    <div><p class="kicker">PIXEL ASSET STUDIO</p><h1>카이로소프트 스타일 도트 생성기</h1></div><span class="stamp">제작실 <b>04</b></span>
   </header>
   <p class="subtitle">우체국과 꽃집에서 캐릭터를 조합하고 직접 걸어보세요.</p>
   <div class="bench">
@@ -45,6 +47,15 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
       </div>
       <details class="prop-controls"><summary>방의 소품 <span>보기 · 내보내기</span></summary><div class="props-inner"><div id="props" class="props-grid"></div><p>표시 여부를 고르거나, 소품 배치에서 위치를 바꿔 보세요.</p><div class="room-exports"><button type="button" id="propszip" class="secondary">소품 3개 ZIP</button></div></div></details>
       <details class="prop-controls" id="placement"><summary>소품 배치 <span>위치 바꾸기</span></summary><div class="props-inner"><div id="place-options" class="segments"></div><div class="place-actions"><button type="button" id="edit-toggle" class="primary" aria-pressed="false">배치 시작</button><button type="button" id="undo-room" class="secondary" disabled>되돌리기</button><button type="button" id="reset-room" class="secondary">원래 배치</button></div><div class="room-exports"><button type="button" id="layoutjson" class="secondary">배치 JSON 저장</button><button type="button" id="layout-import" class="secondary">JSON 불러오기</button><input type="file" id="layout-file" accept=".json,application/json" hidden></div><p id="room-status" role="status"></p></div></details>
+      <details class="prop-controls" id="draft-panel"><summary>문장으로 배치 <span>미리보기 후 적용</span></summary>
+        <div class="props-inner draft-inner"><label for="draft-text">방 배치 지시</label><textarea id="draft-text" rows="3" maxlength="160" placeholder="꽃집: 꽃 작업대 왼쪽, 꽃 진열대 창가, 화분 숨김"></textarea>
+          <div class="draft-examples" id="draft-examples"></div>
+          <p>기본 배치에서 초안을 만들어요. 위치: 가운데, 창가, 왼쪽, 오른쪽, 앞쪽, 뒤쪽. 소품 숨김과 통로 넓게도 쓸 수 있어요. 없는 소품을 새로 그리지는 않아요.</p>
+          <button type="button" id="draft-build" class="primary">배치 초안 만들기</button>
+          <p id="draft-status" role="status"></p>
+          <div id="draft-result" hidden><h3 id="draft-theme"></h3><canvas id="draft-canvas" width="275" height="205" aria-label="문장으로 만든 방 배치 초안"></canvas><ul id="draft-list"></ul><button type="button" class="secondary" id="draft-apply" disabled>작업대에 적용</button></div>
+        </div>
+      </details>
     </section>
     <section class="panel actor-panel" aria-labelledby="actor-title">
       <header class="panel-head"><h2 id="actor-title"><span>02</span> 캐릭터 조합</h2><button type="button" id="random" class="flat">무작위</button></header>
@@ -274,6 +285,9 @@ function placedProps(shown=true){
     return {...p,footprint:f,rect:[rx+x-scene.origin[0],ry+y-scene.origin[1],rw,rh]};
   });
   if(!layout.size)return result;
+  return sortedProps(result);
+}
+function sortedProps(result){
   const output=[], pending=[...result];
   const behind=(a,b)=>{const [u,v,w,h]=a.footprint,[x,y,bw,bh]=b.footprint;return (u+w<=x||v+h<=y)&&!(x+bw<=u||y+bh<=v);};
   while(pending.length){
@@ -538,8 +552,147 @@ async function init(){
     ...models.flatMap(m=>hats.flatMap(([hat])=>hairs.map(([hair])=>Promise.all(['walk','idle'].map(kind=>decode(DATA.art[m][hat][hair][kind]))).then(([walk,idle])=>{decoded[m][hat][hair]={walk,idle};})))),
     ...models.flatMap(m=>Object.entries(DATA.parts[m]).flatMap(([category,styles])=>Object.entries(styles).map(([style,frames])=>Promise.all(frames.map(decode)).then(ims=>{decodedParts[m][category][style]=ims;}))))
   ]);
-  addControls();switchTheme(initialTheme);renderSelection();lastTick=performance.now();requestAnimationFrame(loop);
+  addControls();switchTheme(initialTheme);renderSelection();initDraftUI();lastTick=performance.now();requestAnimationFrame(loop);
 }
 init().catch(e=>{console.error(e);setStatus('미리보기를 열지 못했어요. 이 파일을 웹 브라우저에서 열어주세요.',true);});
+
+/* Local Korean layout grammar and bounded constraint search. No external requests. */
+const draftThemes={
+  'post-office':['도트 우체국','우체국'],
+  'flower-shop':['동네 꽃집','꽃집']
+};
+const draftNames={shelves:['우편 분류함','우편 선반','분류함'],counter:['카운터','접수대'],maildrop:['우체통','우편함'],display:['꽃 진열대','진열대'],workbench:['꽃 작업대','작업대'],planter:['꽃 화분','화분']};
+const draftLocations={center:['가운데','중앙'],window:['창문 쪽','창 쪽','창가','창쪽'],left:['왼쪽','왼편'],right:['오른쪽','오른편'],front:['앞쪽','앞편'],back:['뒤쪽','뒤편']};
+const draftWhere={center:'가운데',window:'창가',left:'왼쪽',right:'오른쪽',front:'앞쪽',back:'뒤쪽'};
+const draftActions={hide:['숨겨 주세요','숨겨줘','숨겨','숨기기','숨김','숨기고','빼줘','빼기','빼고','제외'],show:['보여 주세요','보여줘','보이기','표시'],place:['옮겨 주세요','옮겨줘','옮기기','옮기고','배치해 주세요','배치해줘','배치하기','배치하고','배치','놓아 주세요','놓아줘','놓고','놓기','두고','둬줘','둬']};
+const draftPatterns=[['우체국: 접수대 가운데, 우편 분류함 창가, 우체통 오른쪽','도트 우체국 예시'],['꽃집: 꽃 작업대 왼쪽, 꽃 진열대 창가, 화분 숨김','동네 꽃집 예시'],['꽃집: 통로 넓게, 화분 오른쪽','통로 우선 예시']];
+const keywords=(text, dict)=>Object.entries(dict).flatMap(([key,terms])=>[...terms].sort((a,b)=>b.length-a.length).filter(term=>text.includes(term)).map(term=>({key,term}))).sort((a,b)=>b.term.length-a.term.length);
+function stripKeyword(text, word){return text.replaceAll(word,' ');}
+function tidyClause(text){return text.replace(/[.?!;,:，、]+/g,' ').replace(/(?:^|\s)(?:(?:에서|으로|으로는|에게|쪽에|쪽으로|에는|은|는|이|가|을|를|에|옆|엔|의|좀|더|그대로|이렇게|해줘|해주세요)(?=\s|$))+/g,' ').replace(/\s+/g,' ').trim();}
+function parseDraft(input,active){
+  if(!input.trim())throw new Error('먼저 만들 방의 테마와 소품 위치를 적어주세요.');
+  if(input.length>160)throw new Error('160자 이하로 적어주세요.');
+  let text=input.trim().normalize('NFC').replace(/[\r\n]+/g,', ');
+  const found=keywords(text,draftThemes), themeKeys=[...new Set(found.map(a=>a.key))];
+  if(themeKeys.length>1)throw new Error('초안 한 개에는 테마를 하나만 골라주세요.');
+  const theme=themeKeys[0]||active;
+  for(const p of found)text=text.replaceAll(p.term,' ');
+  const priority=/통로\s*(?:를\s*)?(?:더\s*)?넓게/.test(text);text=text.replace(/통로\s*(?:를\s*)?(?:더\s*)?넓게/g,' ');
+  text=text.replace(/\b그리고\b/g,', ').replace(/그리고\s+/g,', ').replace(/(놓고|두고|옮기고|배치하고|숨기고|빼고)\s+(?=[가-힣])/g,'$1, ');
+  const rules=[],seen=new Set();
+  for(const clause of text.split(/[,;，、]+/g)){
+    if(!tidyClause(clause))continue;
+    let r=clause;
+    const ops=keywords(r,draftActions), act=[...new Set(ops.map(a=>a.key))];if(act.length>1)throw new Error('한 소품에는 동작을 하나씩 적어주세요.');
+    for(const word of ops)r=stripKeyword(r,word.term);
+    const places=keywords(r,draftLocations),loc=[...new Set(places.map(a=>a.key))];if(loc.length>1)throw new Error('한 소품에는 위치 한 곳만 적어주세요.');
+    for(const word of places)r=stripKeyword(r,word.term);
+    const foundName=keywords(r,draftNames), names=[...new Set(foundName.map(a=>a.key))];
+    if(names.length!==1)throw new Error(names.length?'한 구절에 소품을 하나만 적어주세요.':'등록된 소품과 위치를 쉼표로 나눠 적어주세요.');
+    for(const word of foundName)r=stripKeyword(r,word.term);
+    if(tidyClause(r))throw new Error('지원하지 않는 표현이 있어요. 입력 아래 예시와 위치 목록을 참고하세요.');
+    const id=names[0];if(!DATA.scenes[theme].props.some(p=>p.id===id))throw new Error('고른 테마에 없는 소품이에요.');
+    if(seen.has(id))throw new Error('같은 소품을 두 번 지정했어요.');seen.add(id);
+    if(act[0]==='hide'&&loc.length)throw new Error('숨길 소품에는 위치를 적지 않아도 돼요.');
+    if(!loc.length&&!['hide','show'].includes(act[0]))throw new Error('소품의 위치나 숨김 여부를 적어주세요.');
+    rules.push({id,where:loc[0]||null,visible:act[0]!=='hide'});
+  }
+  if(!themeKeys.length&&!rules.length&&!priority)throw new Error('테마나 소품 이름을 적어주세요.');
+  return {theme,rules,priority};
+}
+function roomPaths(room,all){
+  const step=.25, clear=.20, wu=Math.floor((room.floor[0]-1)/step),wv=Math.floor((room.floor[1]-1)/step), ut=.625, vt=.625;
+  const cells=new Uint8Array(wu*wv);let count=0;
+  for(let i=0;i<wu;i++)for(let j=0;j<wv;j++){const x=ut+i*step,y=vt+j*step;if(!all.some(p=>p.visible&&inFootprint(x,y,p.footprint,clear))){cells[i*wv+j]=1;count++;}}
+  const idx=(u,v)=>round((u-ut)/step)*wv+round((v-vt)/step);
+  const a=idx(...room.starts[0]), b=idx(...room.starts[1]);if(!cells[a]||!cells[b])return {joined:false,covered:0};
+  const q=[a];cells[a]=2;for(let h=0;h<q.length;h++){const i=q[h],x=i/wv|0,y=i%wv;for(const [nx,ny] of [[x-1,y],[x+1,y],[x,y-1],[x,y+1]])if(nx>=0&&ny>=0&&nx<wu&&ny<wv&&cells[nx*wv+ny]===1){cells[nx*wv+ny]=2;q.push(nx*wv+ny);}}
+  return {joined:cells[b]===2,covered:q.length/Math.max(count,1)};
+}
+function planDraft(parsed){
+  const room=DATA.scenes[parsed.theme], [F,G]=room.floor, map=new Map(parsed.rules.map(x=>[x.id,x])), fixed=[], mutable=[];
+  const overlap=(a,b)=>{const [x,y,w,h]=a,[u,v,p,q]=b,m=.12;return x<u+p+m&&x+w+m>u&&y<v+q+m&&y+h+m>v;};
+  const towards=(where,u,v)=>{
+    switch(where){
+      case 'center':return Math.hypot((u-F*.5)*1.5,(v-G*.5)*1.5);
+      case 'window':return Math.min(u,v)*2+.1*Math.abs(u-v);
+      case 'left':return (u-v)+(u+v)*.07;
+      case 'right':return (v-u)+(u+v)*.07;
+      case 'front':return -(u+v)+.12*Math.abs(u-v);
+      case 'back':return (u+v)+.12*Math.abs(u-v);
+      default:return 0;
+    }
+  };
+  for(const prop of room.props){
+    const rule=map.get(prop.id), item={id:prop.id,prop,rule,visible:rule?.visible!==false};
+    if(!item.visible||(!rule?.where&&!parsed.priority)){fixed.push({...item,footprint:[...prop.footprint]});continue;}
+    const [ou,ov,w,h]=prop.footprint,candidates=[];
+    const add=(u,v)=>{
+      const delta=Math.hypot(u-ou,v-ov);
+      const hull=rule?.where==='window'?(room.id==='post-office'?[6.8,5.8]:[4,3]):null;
+      if(hull&&!(u<1.1&&v+h<=hull[1]||v<1.1&&u+w<=hull[0]))return;
+      if(rule?.where==='left'&&u+w/2-(v+h/2)>(F-G)/2-.45)return;
+      if(rule?.where==='right'&&u+w/2-(v+h/2)<(F-G)/2+.45)return;
+      if(rule?.where==='front'&&u+w/2+v+h/2<(F+G)/2+1)return;
+      if(rule?.where==='back'&&u+w/2+v+h/2>(F+G)/2-1)return;
+      if(room.starts.some(([x,y])=>inFootprint(x,y,[u,v,w,h],.24)))return;
+      const cost=towards(rule?.where,u+w/2,v+h/2)+(parsed.priority?Math.min(u,v,F-u-w,G-v-h)*1.4:0)+delta*( rule?.where ? .16 : .26);
+      candidates.push({footprint:[u,v,w,h],cost});
+    };
+    for(let u=grid;u+w<=F-.125;u+=grid)for(let v=grid;v+h<=G-.125;v+=grid)add(u,v);
+    if(!rule?.where)add(ou,ov);
+    candidates.sort((a,b)=>a.cost-b.cost||a.footprint[0]-b.footprint[0]||a.footprint[1]-b.footprint[1]);mutable.push({...item,candidates});
+  }
+  for(const box of mutable)box.candidates=box.candidates.filter(candidate=>!fixed.some(p=>overlap(p.footprint,candidate.footprint))).slice(0,64);
+  mutable.sort((a,b)=>a.candidates.length-b.candidates.length);
+  const cheapest=Array(mutable.length+1).fill(0);for(let i=mutable.length-1;i>=0;i--)cheapest[i]=cheapest[i+1]+(mutable[i].candidates[0]?.cost??0);
+  let best=null,limit=2000;
+  function search(i,picked,cost){
+    if(--limit<0||best&&cost+cheapest[i]>best.cost)return;
+    if(i===mutable.length){const paths=roomPaths(room,picked);if(!paths.joined||paths.covered<.94)return;
+      const score=cost+(1-paths.covered)*(parsed.priority?15:5);
+      if(!best||score<best.cost)best={cost:score,props:picked,paths};return;
+    }
+    const item=mutable[i];
+    for(const {footprint,cost:more} of item.candidates){if(limit<0||best&&cost+more+cheapest[i+1]>best.cost)break;if(!picked.some(p=>overlap(footprint,p.footprint)))search(i+1,[...picked,{...item,footprint}],cost+more);}
+  }
+  search(0,fixed,0);
+  if(!best)throw new Error('소품이 겹치지 않고 직원과 손님 사이를 걸을 수 있는 자리를 찾지 못했어요. 위치 조건을 줄여주세요.');
+  return {...parsed,props:best.props.sort((a,b)=>room.props.findIndex(p=>p.id===a.id)-room.props.findIndex(p=>p.id===b.id))};
+}
+let stagedDraft=null;
+function draftMessage(text,error=false){$('draft-status').textContent=text;$('draft-status').toggleAttribute('data-error',error);}
+function clearDraft(){stagedDraft=null;$('draft-result').hidden=true;$('draft-apply').disabled=true;}
+function draftLayout(outline){
+ const room=DATA.scenes[outline.theme];return {schema:'dot-pixel-room-layout:v2',theme:room.id,roomSize:[275,205],floorSizeUV:room.floor,originPx:room.origin,props:outline.props.map(p=>({id:p.id,footprintUV:p.footprint,visible:p.visible}))};
+}
+function previewDraft(outline){
+ const room=DATA.scenes[outline.theme],pictures=decodedRooms[room.id];const canvas=$('draft-canvas'), cx=canvas.getContext('2d');cx.imageSmoothingEnabled=false;cx.drawImage(pictures.base,0,0);
+ const placed=outline.props.filter(p=>p.visible).map(p=>{const {im,rect,footprint:original}=pictures.layers.find(x=>x.id===p.id);const u=p.footprint[0]-original[0],v=p.footprint[1]-original[1];return {im,rect:[rect[0]+round(16*(u-v)),rect[1]+round(8*(u+v))],footprint:p.footprint};});
+ for(const p of sortedProps(placed))cx.drawImage(p.im,...p.rect);
+ $('draft-theme').textContent=room.label+' 초안';
+ const table=$('draft-list');table.replaceChildren();for(const row of outline.props){
+    const line=document.createElement('li'), position=row.footprint.slice(0,2), moved=position.some((v,i)=>v!==row.prop.footprint[i]);
+    const condition=!row.visible?'숨김':row.rule?.where?draftWhere[row.rule.where]+' 배치':moved?'통로를 위해 이동':row.rule?'표시':'기본 위치';
+    line.textContent=`${row.prop.label}: ${condition}`;table.append(line);
+ }
+ if(outline.priority){const line=document.createElement('li');line.textContent='통로 우선: 직원과 손님 사이를 걸어갈 수 있는 배치';table.append(line);}
+}
+function initDraftUI(){
+ const input=$('draft-text');
+ for(const [value,name] of draftPatterns){const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=name;b.addEventListener('click',()=>{input.value=value;clearDraft();draftMessage('');input.focus();});$('draft-examples').append(b);}
+ input.addEventListener('input',()=>{clearDraft();draftMessage('');});
+ $('draft-build').addEventListener('click',()=>{
+  clearDraft();
+  try{const out=planDraft(parseDraft(input.value,scene.id));validateLayout(draftLayout(out));stagedDraft=out;previewDraft(out);$('draft-result').hidden=false;$('draft-apply').disabled=false;draftMessage('초안을 만들었어요. 아직 작업대는 바뀌지 않았어요.');}
+  catch(e){draftMessage(e.message||'초안을 만들지 못했어요.',true);}
+ });
+ $('draft-apply').addEventListener('click',()=>{
+  if(!stagedDraft)return;const {theme,...layoutState}=validateLayout(draftLayout(stagedDraft));
+  if(theme!==scene.id)switchTheme(theme);
+  rememberLayout();restoreLayout(layoutState);roomStatus('문장 초안을 적용했어요.');draftMessage('작업대에 적용했어요. 소품 배치에서 되돌릴 수 있어요.');
+  $('draft-apply').disabled=true;$('room-title').scrollIntoView({block:'nearest'});
+ });
+}
 
 </script></body></html>
