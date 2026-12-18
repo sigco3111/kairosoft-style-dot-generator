@@ -86,13 +86,17 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
 .room-check #room-check-note:empty{display:none}.room-check #room-check-note{margin-top:5px;color:#3e6255}.room-check #room-check-note[data-warning=true]{color:#953f36}.room-check ul{padding-left:16px;font-size:11px;color:#695142;margin:5px 0 0}.room-check li+li{margin-top:3px}
 
 .prop-builder{border:1px dotted #a88463;background:#f0dfbf;padding:2px 5px;margin-bottom:8px}.prop-builder .parts-inner{padding-inline:3px}.prop-builder .builder-body{display:grid;grid-template-columns:minmax(70px,102px) 1fr;gap:7px;align-items:center}.prop-builder canvas{display:block;width:100%;height:auto;image-rendering:pixelated;border:1px solid #6d5046;background:conic-gradient(#e3cca9 25%,#f6e6c8 0 50%,#e3cca9 0 75%,#f6e6c8 0) 0 0/12px 12px}.prop-builder label{display:block;font-size:11px;color:#6c5544}.prop-builder select{min-height:44px;font:inherit;border:1px solid #aa8967;background:#fff2d4}.prop-builder .builder-ranges input{width:100%;height:34px;accent-color:#427b6d}.prop-builder #builder-apply{max-width:none;padding-inline:6px}
+
+.rug-settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.rug-settings label{display:grid;gap:3px;font-size:11px;color:#675041}.rug-settings select{width:100%;min-width:0;min-height:44px;border:1px solid #a78362;font:inherit;background:#fff0d2;color:#473830;padding:4px}.rug-settings select:disabled{opacity:.65}.rug-panel #rug-status:empty{display:none}
+
+.prop-library #prop-library-status:empty{display:none}.prop-library input[type=text]{min-width:0;flex:1 1 120px;min-height:44px;border:1px solid #a78362;background:#fff0d2;font:inherit;padding:4px}.prop-library label{font-size:11px;color:#6e5542}.prop-library .prop-tile{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:5px;padding:5px 0;border-top:1px dotted #ad8d6f}.prop-library .prop-tile canvas{width:44px;height:44px;image-rendering:pixelated;background:#e5caab}.prop-library .prop-tile strong{font-size:11px;overflow-wrap:anywhere}.prop-library .prop-tile-actions{display:flex;grid-column:1/-1;gap:4px;flex-wrap:wrap}.prop-library .prop-tile-actions button{flex:1 1 60px;min-height:44px;padding:4px}
 </style></head>
 <body>
 <main class="sheet">
   <noscript><p class="no-script">첨부 미리 보기에서는 실행되지 않을 수 있어요. HTML을 저장한 뒤 데스크톱 Chrome에서 열어주세요.</p></noscript>
   <header class="mast">
     <svg class="mark" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#a94f46" d="M2 5h20v14H2z"/><path fill="#f4d6a6" d="M4 7h16v2h-2v2h-2v2h-2v2h-4v-2H8v-2H6V9H4zM4 11h2v2H4zm14 0h2v2h-2zM4 16h5v1H4zm11 0h5v1h-5z"/></svg>
-    <div><p class="kicker">PIXEL ASSET STUDIO</p><h1>카이로소프트 스타일 도트 생성기</h1></div><span class="stamp">제작실 <b>42</b></span>
+    <div><p class="kicker">PIXEL ASSET STUDIO</p><h1>카이로소프트 스타일 도트 생성기</h1></div><span class="stamp">제작실 <b>44</b></span>
   </header>
   <p class="subtitle">도트 캐릭터를 만들고, 꾸민 방을 직접 걸어보세요.</p>
   <nav class="quick-nav" aria-label="제작실 바로가기">
@@ -152,10 +156,12 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
         <div class="paint-tools"><label class="sr-only" for="paint-template">밑그림 선택</label><select id="paint-template"></select><button type="button" class="secondary" id="paint-apply-template">밑그림 적용</button></div>
         <div class="paint-tools"><label class="sr-only" for="paint-scale">PNG 크기</label><select id="paint-scale"><option value="1">24×24 원본</option><option value="3">72×72 확대</option></select><button type="button" class="primary" id="paint-download" disabled>투명 PNG</button><button type="button" class="secondary" id="prop-kit" disabled>소품 ZIP</button></div>
         <div class="paint-tools"><button type="button" class="secondary" id="paint-save-json">그림 JSON</button><button type="button" class="secondary" id="paint-open-file">그림 불러오기</button><input type="file" id="paint-file" accept="image/png,.png,.json,application/json" hidden></div>
+        <details class="paint-draft prop-library" id="prop-library"><summary>내 소품함 <span id="prop-library-count">8칸</span></summary><p>이 브라우저에 그림 복사본을 보관해요. 방에 이미 놓은 소품은 바뀌지 않아요.</p><form id="prop-library-form"><label for="prop-library-name">소품 이름</label><div class="paint-tools"><input type="text" id="prop-library-name" maxlength="28" placeholder="예: 민트색 화분"><button type="submit" class="secondary" id="prop-library-save">새 소품 저장</button></div></form><p id="prop-library-status" role="status"></p><div id="prop-library-records"></div></details>
         <details class="paint-draft" id="paint-draft"><summary>그림 보관 <span>이 브라우저에 1개</span></summary><p id="paint-draft-state" role="status"></p><p>저장 버튼을 누르면 지금 그림으로 한 칸을 덮어써요. 방 배치나 다른 기기와는 공유되지 않아요.</p><div class="paint-tools"><button type="button" class="secondary" id="paint-draft-save">그림 저장</button><button type="button" class="secondary" id="paint-draft-open" disabled>저장한 그림 열기</button><button type="button" class="secondary" id="paint-draft-delete" disabled>보관 삭제</button></div><div class="paint-tools" id="paint-draft-confirm" hidden><span>저장한 그림만 삭제할까요?</span><button type="button" class="secondary" id="paint-draft-delete-confirm">삭제 확인</button><button type="button" class="secondary" id="paint-draft-cancel">취소</button></div></details>
         <div class="paint-tools"><button type="button" id="paint-place" class="secondary" disabled>내 소품 방에 놓기</button><button type="button" id="paint-cancel-place" class="secondary" hidden>배치 취소</button><button type="button" id="paint-remove-room" class="secondary" disabled>방에서 치우기</button></div>
         <p id="paint-status" role="status"></p><p>내 소품은 방마다 하나씩 놓을 수 있어요. 기존 소품은 바뀌지 않으며, 방 에셋 ZIP·게임 에셋 ZIP·작업 JSON에는 내 소품도 들어갑니다.</p></div>
       </details>
+      <details id="rug-panel" class="prop-controls rug-panel"><summary>바닥 깔개 <span>무늬 · 자리 · 색</span></summary><div class="props-inner"><p>가구와 캐릭터 아래에 깔개를 놓아요. 캐릭터가 걸을 수 있는 곳은 바뀌지 않아요.</p><div class="rug-settings"><label for="rug-style">무늬<select id="rug-style"></select></label><label for="rug-place">자리<select id="rug-place"></select></label><label for="rug-color">색<select id="rug-color"></select></label></div><p id="rug-status" role="status"></p></div></details>
       <details class="prop-controls" id="tile-panel"><summary>바닥 타일 <span>3×3 반복 · 투명 타일 ZIP</span></summary>
         <div class="props-inner"><h3 id="tile-name"></h3><p>선택한 테마의 바닥 타일 3종을 뽑아요. 방 그림 자체는 바뀌지 않아요.</p><div id="tile-patterns" class="segments"></div>
         <div class="tile-preview"><canvas id="tile-grid" width="104" height="56" aria-label="바닥 타일 아홉 칸 반복 미리보기"></canvas></div>
@@ -394,18 +400,19 @@ function updateRoomUI(){
   $('room').setAttribute('aria-label',editMode?'소품 위치 배치. 바닥을 누르거나 방향키로 선택한 소품을 옮기세요.':'작업대 장면. 바닥을 누르거나 방향키와 W A S D로 움직입니다.');
   document.querySelectorAll('[data-place]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.place===selectedProp));
 }
-function roomSnapshot(){return {mood:roomMood,decoration:decoCurrent(),pairs:[...layout].map(([id,coords])=>[id,[...coords]]),visible:[...visible]};}
+function roomSnapshot(){return {mood:roomMood,rug:currentRug(),decoration:decoCurrent(),pairs:[...layout].map(([id,coords])=>[id,[...coords]]),visible:[...visible]};}
 function rememberLayout(){layoutHistory.push(roomSnapshot());if(layoutHistory.length>24)layoutHistory.shift();layoutFuture.length=0;}
 function undoRoomLayout(){if(!layoutHistory.length)return;layoutFuture.push(roomSnapshot());restoreLayout(layoutHistory.pop());roomStatus('이전 배치로 되돌렸어요.');}
 function redoRoomLayout(){if(!layoutFuture.length)return;layoutHistory.push(roomSnapshot());restoreLayout(layoutFuture.pop());roomStatus('되돌린 배치를 다시 실행했어요.');}
 
 function restoreLayout(snapshot){
   clearDecoPending();cancelDestination();const previousMood=roomMood;if(snapshot.mood&&snapshot.mood!==roomMood)bindMood(snapshot.mood);layout.clear();for(const [id,coords] of snapshot.pairs)layout.set(id,coords);visible.clear();for(const id of snapshot.visible)visible.add(id);
+  if(Object.hasOwn(snapshot,'rug'))roomSessions[scene.id].rug=snapshot.rug;
   if(Object.hasOwn(snapshot,'decoration'))roomSessions[scene.id].decoration=snapshot.decoration;
   ghost=null;if(models.some(m=>!controlled[m]||!validSpot(controlled[m].u,controlled[m].v,m,false)))reset();
   if(previousMood!==roomMood)renderPropControls();
   for(const p of scene.props){const check=$(`show-${p.id}`);if(check)check.checked=visible.has(p.id);}
-  clearRoomExportPreview();updateRoomUI();decoControls();drawRoom();
+  clearRoomExportPreview();updateRoomUI();decoControls();renderRugOptions();drawRoom();
 }
 function switchTheme(id){
   if(!Object.hasOwn(DATA.scenes,id))return;
@@ -414,7 +421,7 @@ function switchTheme(id){
   const session=roomSessions[id];layout=session.layout;layoutHistory=session.history;layoutFuture=session.future;visible=session.visible;
   bindMood(session.mood);propNames=Object.fromEntries(scene.props.map(p=>[p.id,p.label]));selectedProp=scene.primary;
   clearRoomExportPreview();destinationMessage('');renderFloorTiles();$('theme-title').textContent=scene.title;document.querySelectorAll('[data-theme]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.theme===id));
-  renderPropControls();reset();roomStatus('');updateRoomUI();decoControls();drawRoom();
+  renderPropControls();reset();roomStatus('');updateRoomUI();decoControls();renderRugOptions();drawRoom();
 }
 function moveProp(u,v){
   const why=validPlacement(selectedProp,u,v);if(why){roomStatus(why,true);return false;}
@@ -470,7 +477,7 @@ function sourceFor(model,kind,c=config[model]){
 const cache=new Map(), decoded={}, decodedParts={};let layers=[],base;
 function drawRoom(){
   showNavGrid();updateRoomCheck();
-  ctx.drawImage(base,0,0);
+  ctx.drawImage(base,0,0);drawRug(ctx);
   const world=Object.entries(controlled).map(([m,a])=>({m,a,x:scene.origin[0]+round(16*(a.u-a.v)),y:scene.origin[1]+round(8*(a.u+a.v))})).sort((a,b)=>(a.a.u+a.a.v)-(b.a.u+b.a.v));
   for(const {m,x,y} of world){
     ctx.fillStyle='#9d715b';ctx.fillRect(x-5,y-2,10,4);ctx.fillRect(x-7,y-1,14,2);
@@ -601,7 +608,7 @@ function addControls(){
     const key=e.key.toLowerCase();if(key!=='z'&&key!=='y')return;e.preventDefault();e.stopPropagation();
     if(key==='y'||e.shiftKey)redoRoomLayout();else undoRoomLayout();
   });
-  $('reset-room').addEventListener('click',()=>{if(layout.size||visible.size!==scene.props.length||decoCurrent()){rememberLayout();restoreLayout({pairs:[],visible:scene.props.map(p=>p.id),decoration:null});}roomStatus('원래 배치로 돌아왔어요.');});
+  $('reset-room').addEventListener('click',()=>{if(layout.size||visible.size!==scene.props.length||decoCurrent()||currentRug()){rememberLayout();restoreLayout({pairs:[],visible:scene.props.map(p=>p.id),decoration:null,rug:null});}roomStatus('원래 배치로 돌아왔어요.');});
   $('room').addEventListener('click',e=>{if(e.detail===0||decoClick(e))return;if(!editMode){startDestination(...destinationUV(e));return;}ghost=targetFromEvent(e);moveProp(...ghost);drawRoom();});
   $('room').addEventListener('pointermove',e=>{if(editMode&&e.pointerType==='mouse'){ghost=targetFromEvent(e);drawRoom();}});
   $('room').addEventListener('pointerleave',()=>{if(ghost){ghost=null;drawRoom();}});
@@ -656,7 +663,7 @@ function characterZIP(){
   const manifest={schema:'dot-post-office-sprite:v1',id,base:model,name:names[model],config:c,provenance,origin:'top-left',frameSize:[34,44],pivot:[17,38],directionRows:dirs,footFields:['dx from pivot','dy from pivot','lift above ground','planted'],screenStepPerWalkFrame:DATA.step,palette:paletteOf([walk,idle]),motions:{walk:sheet('walk',12,14),idle:sheet('idle',4,3.5)}};
   download(zip([[manifest.motions.walk.file,pngBytes(walk)],[manifest.motions.idle.file,pngBytes(idle)],['manifest.json',toJSON(manifest)]]),filestem+'.zip');
 }
-function layoutData(){return {schema:'dot-pixel-room-layout:v2',theme:scene.id,mood:roomMood,roomSize:[275,205],floorSizeUV:scene.floor,originPx:scene.origin,units:'room tile',propDepthOrderBackToFront:placedProps(true,false).map(p=>p.id),...decoLayoutField(),props:placedProps(false,false).map(({id,footprint,rect,anchor})=>({id,file:id+'.png',footprintUV:footprint,positionInRoomPx:rect.slice(0,2),pivot:anchor,visible:visible.has(id)}))};}
+function layoutData(){return {schema:'dot-pixel-room-layout:v2',theme:scene.id,mood:roomMood,roomSize:[275,205],floorSizeUV:scene.floor,originPx:scene.origin,units:'room tile',propDepthOrderBackToFront:placedProps(true,false).map(p=>p.id),...decoLayoutField(),...(currentRug()?{rug:{...currentRug()}}:{}),props:placedProps(false,false).map(({id,footprint,rect,anchor})=>({id,file:id+'.png',footprintUV:footprint,positionInRoomPx:rect.slice(0,2),pivot:anchor,visible:visible.has(id)}))};}
 function propZIP(){
   const records=scene.props.map(({id,rect,footprint,anchor})=>({id,name:propNames[id],file:id+'.png',size:rect.slice(2),positionInRoomPx:rect.slice(0,2),pivot:anchor,footprintUV:footprint,palette:paletteOf([layers.find(layer=>layer.id===id).im])}));
   const manifest={schema:scene.id==='post-office'?'dot-post-office-props:v1':'dot-pixel-room-props:v2',theme:scene.id,mood:roomMood,provenance:scene.id==='post-office'?provenance:`Original artwork drawn for the ${scene.label} theme. No borrowed prop pixel art.`,origin:'top-left',projection:{roomSize:[275,205],axisU:[16,8],axisV:[-16,8],originPx:scene.origin,footprintFields:['u','v','width (u)','depth (v)']},assets:records};
@@ -690,7 +697,7 @@ function validateLayout(doc){
     if(rects.some(([x,y,a,b])=>u<x+a+.12&&u+w+.12>x&&v<y+b+.12&&v+h+.12>y))fail('서로 겹치는 소품이 있어요.');
     seen.add(row.id);rects.push([u,v,w,h]);if(!defaultPosition)pairs.push([row.id,[u,v]]);if(row.visible)visible.push(row.id);
   }
-  return {theme,pairs,visible,mood,decoration:decoValidate(doc.decoration,room,rects)};
+  return {theme,pairs,visible,mood,decoration:decoValidate(doc.decoration,room,rects),rug:normalizeRug(doc.rug)};
 }
 let importTicket=0;
 $('layout-import').addEventListener('click',()=>$('layout-file').click());
@@ -713,7 +720,7 @@ async function init(){
     ...models.flatMap(m=>hats.flatMap(([hat])=>hairs.map(([hair])=>Promise.all(['walk','idle'].map(kind=>decode(DATA.art[m][hat][hair][kind]))).then(([walk,idle])=>{decoded[m][hat][hair]={walk,idle};})))),
     ...models.flatMap(m=>Object.entries(DATA.parts[m]).flatMap(([category,styles])=>Object.entries(styles).map(([style,frames])=>Promise.all(frames.map(decode)).then(ims=>{decodedParts[m][category][style]=ims;}))))
   ]);
-  addControls();switchTheme(initialTheme);renderSelection();initDraftUI();initActions();initRoomPackage();initShelf();initDye();initFloorTiles();initGameKit();initGIF();initDemo();initQuickNav();initRoomMood();initLooks();initAtlas();initRecipe();initNavGrid();initFrameLab();initPaint();initPaintFiles();initDecoration();initPaintDraft();initRoomGIF();initShelfBackup();initPaletteExport();initResumeWork();initRoomCheck();initPropBuilder();initPropKit();lastTick=performance.now();requestAnimationFrame(loop);
+  addControls();switchTheme(initialTheme);renderSelection();initDraftUI();initActions();initRoomPackage();initShelf();initDye();initFloorTiles();initGameKit();initGIF();initDemo();initQuickNav();initRoomMood();initLooks();initAtlas();initRecipe();initNavGrid();initFrameLab();initPaint();initPaintFiles();initDecoration();initPaintDraft();initRoomGIF();initShelfBackup();initPaletteExport();initResumeWork();initRoomCheck();initPropBuilder();initPropKit();initRug();initPropLibrary();lastTick=performance.now();requestAnimationFrame(loop);
 }
 init().catch(e=>{console.error(e);setStatus('미리보기를 열지 못했어요. 이 파일을 웹 브라우저에서 열어주세요.',true);});
 
@@ -790,7 +797,7 @@ function roomPaths(room,all){
 function planDraft(parsed){
   const room=DATA.scenes[parsed.theme], [F,G]=room.floor, map=new Map(parsed.rules.map(x=>[x.id,x])), fixed=[], mutable=[];
   const overlap=(a,b)=>{const [x,y,w,h]=a,[u,v,p,q]=b,m=.12;return x<u+p+m&&x+w+m>u&&y<v+q+m&&y+h+m>v;};
-  const decoration=roomSessions[room.id]?.decoration||null;
+  const decoration=roomSessions[room.id]?.decoration||null,rug=roomSessions[room.id]?.rug||null;
   if(decoration)fixed.push({id:decorationId,visible:true,footprint:decoRect(decoration)});
   const towards=(where,u,v)=>{
     switch(where){
@@ -839,16 +846,16 @@ function planDraft(parsed){
   }
   search(0,fixed,0);
   if(!best)throw new Error('소품이 겹치지 않고 직원과 손님 사이를 걸을 수 있는 자리를 찾지 못했어요. 위치 조건을 줄여주세요.');
-  return {...parsed,decoration,props:best.props.filter(p=>p.id!==decorationId).sort((a,b)=>room.props.findIndex(p=>p.id===a.id)-room.props.findIndex(p=>p.id===b.id))};
+  return {...parsed,decoration,rug,props:best.props.filter(p=>p.id!==decorationId).sort((a,b)=>room.props.findIndex(p=>p.id===a.id)-room.props.findIndex(p=>p.id===b.id))};
 }
 let stagedDraft=null;
 function draftMessage(text,error=false){$('draft-status').textContent=text;$('draft-status').toggleAttribute('data-error',error);}
 function clearDraft(){stagedDraft=null;$('draft-result').hidden=true;$('draft-apply').disabled=true;}
 function draftLayout(outline){
- const room=DATA.scenes[outline.theme];return {schema:'dot-pixel-room-layout:v2',theme:room.id,mood:outline.mood,roomSize:[275,205],floorSizeUV:room.floor,originPx:room.origin,decoration:outline.decoration,props:outline.props.map(p=>({id:p.id,footprintUV:p.footprint,visible:p.visible}))};
+ const room=DATA.scenes[outline.theme];return {schema:'dot-pixel-room-layout:v2',theme:room.id,mood:outline.mood,roomSize:[275,205],floorSizeUV:room.floor,originPx:room.origin,decoration:outline.decoration,rug:outline.rug,props:outline.props.map(p=>({id:p.id,footprintUV:p.footprint,visible:p.visible}))};
 }
 function previewDraft(outline){
- const room=DATA.scenes[outline.theme],pictures=themeArt(room.id,outline.mood);const canvas=$('draft-canvas'), cx=canvas.getContext('2d');cx.imageSmoothingEnabled=false;cx.drawImage(pictures.base,0,0);
+ const room=DATA.scenes[outline.theme],pictures=themeArt(room.id,outline.mood);const canvas=$('draft-canvas'), cx=canvas.getContext('2d');cx.imageSmoothingEnabled=false;cx.drawImage(pictures.base,0,0);drawRug(cx,room,outline.mood,outline.rug);
  const placed=outline.props.filter(p=>p.visible).map(p=>{const {im,rect,footprint:original}=pictures.layers.find(x=>x.id===p.id);const u=p.footprint[0]-original[0],v=p.footprint[1]-original[1];return {im,rect:[rect[0]+round(16*(u-v)),rect[1]+round(8*(u+v))],footprint:p.footprint};});
  if(outline.decoration)placed.push(decoRendered(outline.decoration,room));
  for(const p of sortedProps(placed))cx.drawImage(p.im,...p.rect);
@@ -872,7 +879,7 @@ function initDraftUI(){
  });
  $('draft-apply').addEventListener('click',()=>{
   if(!stagedDraft)return;
-  if((roomSessions[stagedDraft.theme]?.decoration||null)!==stagedDraft.decoration){clearDraft();draftMessage('내 소품 위치가 바뀌었어요. 새 초안을 만들어주세요.',true);return;}
+  if((roomSessions[stagedDraft.theme]?.decoration||null)!==stagedDraft.decoration||(roomSessions[stagedDraft.theme]?.rug||null)!==stagedDraft.rug){clearDraft();draftMessage('내 소품이나 바닥 깔개가 바뀌었어요. 새 초안을 만들어주세요.',true);return;}
   const {theme,...layoutState}=validateLayout(draftLayout(stagedDraft));
   if(theme!==scene.id)switchTheme(theme);
   rememberLayout();restoreLayout(layoutState);roomStatus('문장 초안을 적용했어요.');draftMessage('작업대에 적용했어요. 소품 배치에서 되돌릴 수 있어요.');
@@ -964,7 +971,9 @@ function transparentShell(id,mood=roomMood){
   cx.putImageData(state,0,0);roomShells[k]=shell;return shell;
 }
 function exportRoomComposition(){
-  const shell=transparentShell(scene.id), composition=canvas(275,205), cx=composition.getContext('2d');cx.drawImage(shell,0,0);
+  const base=transparentShell(scene.id),composition=canvas(275,205),cx=composition.getContext('2d');let shell=base;
+  if(currentRug()){shell=canvas(275,205);const panel=shell.getContext('2d');panel.drawImage(base,0,0);drawRug(panel);}
+  cx.drawImage(shell,0,0);
   const placed=placedProps(true);for(const {im,rect:[x,y]} of placed)cx.drawImage(im,x,y);
   return {shell,composition};
 }
@@ -981,7 +990,7 @@ function sceneZIP(){
   const {composition,shell}=exportRoomComposition(), sceneLayout=layoutData(),name=scene.id;
   const art=decoSourceAssets();const records=sceneLayout.props.map(({id,file,visible,positionInRoomPx,pivot,footprintUV})=>({id,file,positionInRoomPx,pivot,footprintUV,visible}));
   records.push(...art.map(d=>({id:d.id,file:decorationFile,assetSource:'custom-editor-pixels',visible:true,footprintUV:d.footprint,positionInRoomPx:d.rect.slice(0,2),pivot:d.anchor})));
-  const manifest={schema:'dot-pixel-room-package:v1',theme:name,mood:roomMood,label:scene.label,source:'Built-in artwork is original to this generator; any custom prop was supplied through the editor. Includes current placement, not visible characters.',canvas:[275,205],alpha:'binary 0 or 255',originPx:scene.origin,axisU:[16,8],axisV:[-16,8],walkableFloorSizeUV:scene.floor,composition:'room.png',shell:'room-shell.png',layout:'room-layout.json',props:records,depthOrderBackToFront:placedProps().map(p=>p.id)};
+  const manifest={schema:'dot-pixel-room-package:v1',theme:name,mood:roomMood,label:scene.label,source:'Built-in artwork is original to this generator; any custom prop was supplied through the editor. Includes current placement, not visible characters.',canvas:[275,205],alpha:'binary 0 or 255',originPx:scene.origin,axisU:[16,8],axisV:[-16,8],walkableFloorSizeUV:scene.floor,composition:'room.png',shell:'room-shell.png',layout:'room-layout.json',...(currentRug()?{floorDecoration:{...currentRug(),bakedLayer:'room-shell.png',collision:false}}:{}),props:records,depthOrderBackToFront:placedProps().map(p=>p.id)};
   const files=[['room.png',pngBytes(composition)],['room-shell.png',pngBytes(shell)],...[...layers,...art].map(({id,png})=>[id+'.png',decodeBytes(png)]),['room-layout.json',toJSON(sceneLayout)],['scene-manifest.json',toJSON(manifest)]];
   download(zip(files),name+'-room.zip');
 }
@@ -1169,7 +1178,7 @@ function kitScene(){
  const fileMap={shell:'stage/room-shell.png',assembled:'stage/room.png',standingPreview:'stage/standing-preview.png',layout:'stage/room-layout.json'};
  const art=decoSourceAssets(),records=[...sceneLayout.props.map(p=>({...p,file:'stage/'+p.file})),...art.map(d=>({id:d.id,file:'stage/'+decorationFile,assetSource:'custom-editor-pixels',visible:true,footprintUV:d.footprint,positionInRoomPx:d.rect.slice(0,2),pivot:d.anchor}))];
  const files=[[fileMap.shell,pngBytes(shell)],[fileMap.assembled,pngBytes(composition)],[fileMap.standingPreview,pngBytes(stage)],[fileMap.layout,toJSON(sceneLayout)],...[...layers,...art].map(p=>['stage/'+p.id+'.png',decodeBytes(p.png)])];
- return {manifest:{...fileMap,id:scene.id,name:scene.label,mood:roomMood,metadataPathsAreRelativeToKitRoot:true,layoutPathsAreRelativeToLayoutFolder:true,dimensions:[275,205],floorSizeUV:scene.floor,originPx:scene.origin,axisU:[16,8],axisV:[-16,8],props:records,depthOrderBackToFront:props.map(p=>p.id)},files};
+ return {manifest:{...fileMap,id:scene.id,name:scene.label,mood:roomMood,metadataPathsAreRelativeToKitRoot:true,layoutPathsAreRelativeToLayoutFolder:true,dimensions:[275,205],floorSizeUV:scene.floor,originPx:scene.origin,axisU:[16,8],axisV:[-16,8],...(currentRug()?{floorDecoration:{...currentRug(),bakedLayer:'room-shell.png',collision:false}}:{}),props:records,depthOrderBackToFront:props.map(p=>p.id)},files};
 }
 function kitTiles(){
  const d=tileArt(scene.id),r=sampleTiles(scene.id,tilePattern);
@@ -1276,7 +1285,7 @@ function initGIF(){
 /* Frozen current room plus playable characters; no editor, import, APIs, or game engine dependency. */
 function exportWalkDemo(){
  const encodedBytes=bytes=>'data:image/png;base64,'+btoa(String.fromCharCode(...bytes));
- const bundle={name:scene.label,floor:scene.floor,origin:scene.origin,back:themeArt(scene.id,roomMood).png||scene.png,props:placedProps(true).map(({footprint,rect,png})=>({footprint,rect,png})),controlled:selected,
+ const bundle={name:scene.label,floor:scene.floor,origin:scene.origin,back:roomOpaqueImage(),props:placedProps(true).map(({footprint,rect,png})=>({footprint,rect,png})),controlled:selected,
   actors:models.map(m=>({id:m,label:shortNames[m],...controlled[m],idle:encodedBytes(pngBytes(sourceFor(m,'idle'))),walk:encodedBytes(pngBytes(sourceFor(m,'walk')))}))};
  const data=JSON.stringify(bundle).replace(/</g,'\\u003c');
  const title='도트 생성기 · 방 플레이 데모';
@@ -1463,17 +1472,17 @@ const prefix='#room=';
 let pendingRecipe=null;
 function encodeRecipe(){
  const edited=layoutData();const props=scene.props.map(p=>{const r=edited.props.find(q=>q.id===p.id);return [...r.footprintUV.slice(0,2),r.visible?1:0];});
- return btoa(JSON.stringify([1,scene.id,roomMood,selected,...models.map(m=>codeFor(m,config[m])),props])).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+ return btoa(JSON.stringify(currentRug()?[2,scene.id,roomMood,selected,...models.map(m=>codeFor(m,config[m])),props,currentRug()]:[1,scene.id,roomMood,selected,...models.map(m=>codeFor(m,config[m])),props])).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
 }
 function readRecipe(token){
  const fail=()=>{throw Error('올바른 작업 링크가 아니에요. 원래 링크 전체를 다시 열어주세요.');};
  if(!/^[A-Za-z0-9_-]{1,900}$/.test(token))fail();
  let doc;
  try{doc=JSON.parse(atob(token.replaceAll('-','+').replaceAll('_','/')));}catch(_){fail();}
- if(!Array.isArray(doc)||doc.length!==7||doc[0]!==1||typeof doc[1]!=='string'||!Object.hasOwn(DATA.scenes,doc[1])||!Array.isArray(doc[6]))fail();
- const [,id,mood,active,c0,c1,props]=doc,room=DATA.scenes[id];
+ if(!Array.isArray(doc)||!((doc[0]===1&&doc.length===7)||(doc[0]===2&&doc.length===8))||typeof doc[1]!=='string'||!Object.hasOwn(DATA.scenes,doc[1])||!Array.isArray(doc[6]))fail();
+ const [,id,mood,active,c0,c1,props,rug]=doc,room=DATA.scenes[id];
  if(typeof mood!=='string'||!Object.hasOwn(lightMoods,mood)||props.length!==room.props.length||props.some(p=>!Array.isArray(p)||p.length!==3||!Number.isFinite(p[0])||!Number.isFinite(p[1])||!(p[2]===0||p[2]===1)))fail();
- const project={schema:'dot-pixel-project:v1',name:room.label,layout:{schema:'dot-pixel-room-layout:v2',theme:id,mood,roomSize:[275,205],floorSizeUV:room.floor,originPx:room.origin,props:room.props.map((p,i)=>({id:p.id,visible:props[i][2]===1,footprintUV:[...props[i].slice(0,2),...p.footprint.slice(2)]}))},actors:[{model:'clerk',code:c0},{model:'customer',code:c1}],activeActor:active};
+ const project={schema:'dot-pixel-project:v1',name:room.label,layout:{schema:'dot-pixel-room-layout:v2',theme:id,mood,rug,roomSize:[275,205],floorSizeUV:room.floor,originPx:room.origin,props:room.props.map((p,i)=>({id:p.id,visible:props[i][2]===1,footprintUV:[...props[i].slice(0,2),...p.footprint.slice(2)]}))},actors:[{model:'clerk',code:c0},{model:'customer',code:c1}],activeActor:active};
  return {project,checked:validateProject(project)};
 }
 function routeRecipe(){
@@ -1483,7 +1492,7 @@ function routeRecipe(){
   const {project,checked}=readRecipe(location.hash.slice(prefix.length));pendingRecipe=project;
   const room=DATA.scenes[checked.layout.theme],hidden=room.props.length-checked.layout.visible.length;
   $('recipe-title').textContent=`${room.label} · ${lightMoods[checked.layout.mood]}`;
-  $('recipe-summary').textContent=`소품 ${checked.layout.visible.length}개 보임${hidden?', '+hidden+'개 숨김':''} · 캐릭터 2명. 열면 현재 방 배치와 두 캐릭터의 외형을 이 작업으로 바꿉니다. 이 방의 내 소품은 링크로 옮기지 않아 적용하면 빠져요.`;
+  $('recipe-summary').textContent=`소품 ${checked.layout.visible.length}개 보임${hidden?', '+hidden+'개 숨김':''}${checked.layout.rug?' · 바닥 깔개 포함':''} · 캐릭터 2명. 열면 현재 방 배치와 두 캐릭터의 외형을 이 작업으로 바꿉니다. 이 방의 내 소품은 링크로 옮기지 않아 적용하면 빠져요.`;
   $('recipe-open').hidden=false;
  }catch(e){pendingRecipe=null;$('recipe-title').textContent='작업 링크를 읽지 못했어요.';$('recipe-summary').textContent=e.message||'링크 전체를 확인해주세요.';}
 }
@@ -1536,7 +1545,7 @@ function makeNavGrid(){
 }
 function showNavGrid(){
  if(!$('nav-grid-panel').open)return;
- const fingerprint=JSON.stringify([scene.id,roomMood,[...layout],[...visible],decoCurrent()]);if(navPicture===fingerprint)return;navPicture=fingerprint;
+ const fingerprint=JSON.stringify([scene.id,roomMood,[...layout],[...visible],decoCurrent(),currentRug()]);if(navPicture===fingerprint)return;navPicture=fingerprint;
  const {manifest,preview}=makeNavGrid(),c=$('nav-grid-preview').getContext('2d');c.clearRect(0,0,275,205);c.drawImage(preview,0,0);
  const n=manifest.rows.reduce((n,row)=>n+row.split('1').length-1,0);$('nav-grid-note').textContent=`이동 가능한 격자 ${n}곳 · ${manifest.dimensions.join(' × ')} 격자`;
 }
@@ -2238,6 +2247,111 @@ function initPropKit(){
   try{download(zip(propKitFiles()),'dot-prop-kit.zip');paintMessage('원본·3배 PNG와 발 기준점, 편집 파일을 한 ZIP으로 요청했어요.');}
   catch(e){paintMessage(e.message||'소품 ZIP을 만들지 못했어요.');}
  });
+}
+
+/* Low-profile floor decals. Draw underneath props and actors; they never alter collision. */
+const rugs={none:'없음',border:'테두리',check:'격자',stripe:'줄무늬'},rugPlaces={center:'가운데',entry:'입구 쪽',window:'창가 쪽'};
+const rugColors={clay:{label:'벽돌색',tones:['#764c59','#b17876','#d6a794','#a36368']},fern:{label:'숲색',tones:['#596f61','#7a9077','#a7af86','#657f6d']},lake:{label:'호수색',tones:['#4c6175','#718e9c','#a6b6ad','#638291']}};
+const rugCache=new Map();
+function currentRug(){return roomSessions[scene.id]?.rug||null;}
+function normalizeRug(r){
+ if(r==null)return null;
+ if(typeof r!=='object'||Array.isArray(r)||typeof r.style!=='string'||r.style==='none'||!Object.hasOwn(rugs,r.style)||typeof r.place!=='string'||!Object.hasOwn(rugPlaces,r.place)||typeof r.color!=='string'||!Object.hasOwn(rugColors,r.color))throw Error('지원하지 않는 바닥 깔개예요.');
+ return {style:r.style,place:r.place,color:r.color};
+}
+function rugFootprint(r,room){
+ const [w,h]=room.floor;
+ if(r.place==='window')return [1.12,1.12,Math.min(3.25,w-2.24),1.48];
+ if(r.place==='entry')return [1.15,h-2.2,Math.min(3.75,w-2.3),1.35];
+ const a=Math.min(3.64,w-2.4),b=Math.min(2.24,h-2.4);return [(w-a)/2,(h-b)/2,a,b];
+}
+function rugArtwork(room,mood,rug){
+ if(!rug)return null;
+ const key=[room.id,mood,rug.style,rug.place,rug.color].join('|');if(rugCache.has(key))return rugCache.get(key);
+ const image=canvas(275,205),c=image.getContext('2d'),data=c.createImageData(275,205),[x0,y0]=room.origin,[u0,v0,w,h]=rugFootprint(rug,room),tones=rugColors[rug.color].tones.map(t=>{const C=rgb(t.slice(1));return mood==='native'?C:pigment(...C,mood);});
+ for(let y=0;y<205;y++)for(let x=0;x<275;x++){
+  const dx=(x+.5-x0)/16,dy=(y+.5-y0)/8,u=(dy+dx)/2-u0,v=(dy-dx)/2-v0;if(u<0||v<0||u>=w||v>=h)continue;
+  const edge=Math.min(u,v,w-u,h-v);let color=1;
+  if(edge<.075)color=0;
+  else if(edge<.18)color=2;
+  else if(edge<.255)color=0;
+  else if(rug.style==='check')color=(Math.floor(u*3)+Math.floor(v*3))%2?3:1;
+  else if(rug.style==='stripe')color=Math.floor(u*4)%2?3:1;
+  else color=((Math.floor(u*11)+Math.floor(v*11)*3)%14===0)?3:1;
+  const offset=(y*275+x)*4;data.data.set(tones[color],offset);data.data[offset+3]=255;
+ }
+ c.putImageData(data,0,0);if(rugCache.size>=28)rugCache.delete(rugCache.keys().next().value);rugCache.set(key,image);return image;
+}
+function drawRug(context,room=scene,mood=roomMood,rug=currentRug()){const image=rugArtwork(room,mood,rug);if(image)context.drawImage(image,0,0);}
+function roomOpaqueImage(){
+ const art=themeArt(scene.id,roomMood),rug=currentRug();if(!rug)return art.png||scene.png;
+ const cv=canvas(275,205),c=cv.getContext('2d');c.drawImage(art.base,0,0);drawRug(c);return cv.toDataURL(mimePNG);
+}
+function renderRugOptions(){
+ const rug=currentRug();$('rug-style').value=rug?.style||'none';$('rug-place').value=rug?.place||'center';$('rug-color').value=rug?.color||'clay';
+ $('rug-place').disabled=$('rug-color').disabled=!rug;
+}
+function initRug(){
+ const options=(id,values)=>{for(const [key,text] of Object.entries(values)){const o=document.createElement('option');o.value=key;o.textContent=text;$('rug-'+id).append(o);}};
+ options('style',rugs);options('place',rugPlaces);options('color',Object.fromEntries(Object.entries(rugColors).map(([key,v])=>[key,v.label])));
+ for(const id of ['style','place','color'])$('rug-'+id).addEventListener('change',()=>{
+   const style=$('rug-style').value;const next=style==='none'?null:normalizeRug({style,place:$('rug-place').value,color:$('rug-color').value});
+   rememberLayout();roomSessions[scene.id].rug=next;renderRugOptions();updateRoomUI();clearRoomExportPreview();$('rug-status').textContent=next?'걸어 다니는 길은 그대로예요.':'깔개를 뺐어요.';drawRoom();
+ });
+ renderRugOptions();
+}
+
+/* Explicit device-local copies. A library failure never blocks drawing or its file exports. */
+const propLibraryKey='kairosoft-style-dot-generator:prop-library:v1',propLibraryLimit=8;
+let propPendingDelete=null;
+function propLibraryRecord(x){
+ if(!x||typeof x.id!=='string'||!/^[a-f\d]{8}-[a-f\d]{8}$/.test(x.id)||typeof x.name!=='string'||!x.name.trim()||x.name.length>28)throw Error('저장 칸을 읽을 수 없어요.');
+ const pixels=parsePaintDoc(x.drawing);if(!pixels.some(Boolean))throw Error('빈 그림은 이곳에 저장되지 않아요.');
+ return {id:x.id,name:x.name,drawing:{schema:propProjectType,size:[24,24],pixels}};
+}
+function propLibraryRead(){
+ const raw=localStorage.getItem(propLibraryKey);if(!raw)return [];
+ const arr=JSON.parse(raw);if(!Array.isArray(arr)||arr.length>propLibraryLimit)throw Error('저장 칸을 읽을 수 없어요.');
+ const items=arr.map(propLibraryRecord);if(new Set(items.map(x=>x.id)).size!==items.length)throw Error('저장 칸을 읽을 수 없어요.');return items;
+}
+function propLibrarySave(items){localStorage.setItem(propLibraryKey,JSON.stringify(items));}
+function propLibraryNote(s){$('prop-library-status').textContent=s;}
+function propLibraryError(){propLibraryNote('이 브라우저의 소품함을 읽거나 저장할 수 없어요. 기존 데이터는 지우지 않았어요. 그림 JSON이나 PNG는 계속 받을 수 있어요.');}
+function propLibraryRender(){
+ const box=$('prop-library-records'),save=$('prop-library-save');box.replaceChildren();let items;
+ try{items=propLibraryRead();}catch(e){save.disabled=true;$('prop-library-count').textContent='사용 불가';propLibraryError();return;}
+ $('prop-library-count').textContent=`${items.length} / ${propLibraryLimit}`;save.disabled=items.length>=propLibraryLimit;
+ function use(id,fn){try{const rows=propLibraryRead(),record=rows.find(x=>x.id===id);if(!record){propLibraryNote('이 그림은 소품함에 없어요.');propLibraryRender();return;}fn(record,rows);}catch(e){propLibraryError();}}
+ for(const {id,name,drawing} of items){
+  const article=document.createElement('article');article.className='prop-tile';article.dataset.propId=id;
+  const image=canvas(24,24),c=image.getContext('2d');image.setAttribute('aria-hidden','true');drawing.pixels.forEach((value,i)=>{if(value){c.fillStyle=value;c.fillRect(i%24,Math.floor(i/24),1,1);}});
+  const title=document.createElement('strong');title.textContent=name;article.append(image,title);
+  const controls=document.createElement('div');controls.className='prop-tile-actions';article.append(controls);box.append(article);
+  const button=(label,key,fn)=>{const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=label;b.dataset.propAction=key;b.addEventListener('click',fn);controls.append(b);};
+  if(propPendingDelete===id){
+   button('삭제 확인','delete-confirm',()=>use(id,(_record,rows)=>{propLibrarySave(rows.filter(x=>x.id!==id));propPendingDelete=null;propLibraryRender();propLibraryNote('이 소품함의 복사본만 삭제했어요.');$('prop-library-name').focus({preventScroll:true});}));
+   button('취소','cancel',()=>{propPendingDelete=null;propLibraryRender();box.querySelector(`[data-prop-id="${id}"] [data-prop-action="delete"]`)?.focus({preventScroll:true});});
+  }else{
+   button('열기','open',()=>use(id,record=>{if(paintTrail)return;const old=paintPixels;paintPixels=record.drawing.pixels.slice();paintStep(old);paintRender();paintMessage('소품을 그림판에서 열었어요. 이전 그림은 되돌릴 수 있어요.');$('paint-canvas').focus();}));
+   button('JSON','json',()=>use(id,record=>{download(new Blob([toJSON(record.drawing)],{type:'application/json'}),'dot-pixel-prop.json');propLibraryNote('이 소품의 JSON 다운로드를 요청했어요.');}));
+   button('삭제','delete',()=>{propPendingDelete=id;propLibraryRender();box.querySelector(`[data-prop-id="${id}"] [data-prop-action="delete-confirm"]`)?.focus({preventScroll:true});});
+  }
+ }
+}
+function initPropLibrary(){
+ const form=$('prop-library-form'),input=$('prop-library-name');
+ form.addEventListener('submit',e=>{
+  e.preventDefault();try{
+   const items=propLibraryRead(),name=input.value.trim();
+   if(!name){propLibraryNote('소품 이름을 적어주세요.');input.focus();return;}
+   if(items.length>=propLibraryLimit){propLibraryNote('소품함 8칸이 모두 찼어요. JSON으로 옮기거나 빈 칸을 만들어주세요.');propLibraryRender();return;}
+   if(!paintPixels.some(Boolean)){propLibraryNote('먼저 그림판에 소품을 그려주세요.');return;}
+   const id=Array.from(crypto.getRandomValues(new Uint32Array(2)),n=>n.toString(16).padStart(8,'0')).join('-');
+   const record=propLibraryRecord({id,name,drawing:paintDocument()});propLibrarySave([record,...items]);input.value='';propPendingDelete=null;propLibraryRender();propLibraryNote('지금 그림을 새 소품으로 복사해 두었어요. 원래 그림은 바뀌지 않아요.');
+  }catch(e){propLibraryError();}
+ });
+ $('prop-library').addEventListener('toggle',()=>{if($('prop-library').open)propLibraryRender();});
+ addEventListener('storage',e=>{if(e.key===propLibraryKey&&$('prop-library').open){propPendingDelete=null;propLibraryRender();if($('prop-library-count').textContent!=='사용 불가')propLibraryNote('다른 탭의 소품함 변경을 반영했어요.');}});
 }
 
 </script></body></html>
