@@ -42,13 +42,15 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
 .kit-line{margin-top:8px;padding-top:7px;border-top:1px dotted var(--line)}.kit-line button{font-size:12px}.kit-line p{margin:5px 0 0}
 
 #destination-status:not(:empty){color:var(--teal)}#destination-status[data-error]{color:#963d37}#destination-status:empty{display:none}
+
+.gif-line{display:flex;align-items:center;gap:8px;margin-top:7px;padding-top:7px;border-top:1px dotted var(--line)}.gif-line button{font-size:12px}.gif-line span{font-size:11px;color:var(--muted)}
 </style></head>
 <body>
 <main class="sheet">
   <noscript><p class="no-script">첨부 미리 보기에서는 실행되지 않을 수 있어요. HTML을 저장한 뒤 데스크톱 Chrome에서 열어주세요.</p></noscript>
   <header class="mast">
     <svg class="mark" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#a94f46" d="M2 5h20v14H2z"/><path fill="#f4d6a6" d="M4 7h16v2h-2v2h-2v2h-2v2h-4v-2H8v-2H6V9H4zM4 11h2v2H4zm14 0h2v2h-2zM4 16h5v1H4zm11 0h5v1h-5z"/></svg>
-    <div><p class="kicker">PIXEL ASSET STUDIO</p><h1>카이로소프트 스타일 도트 생성기</h1></div><span class="stamp">제작실 <b>13</b></span>
+    <div><p class="kicker">PIXEL ASSET STUDIO</p><h1>카이로소프트 스타일 도트 생성기</h1></div><span class="stamp">제작실 <b>15</b></span>
   </header>
   <p class="subtitle">우체국·꽃집·분식집에서 캐릭터를 조합하고 직접 걸어보세요.</p>
   <div class="bench">
@@ -74,7 +76,7 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
       </details>
       <details class="prop-controls" id="room-export-panel"><summary>방 에셋 내보내기 <span>투명 PNG · 레이어 ZIP</span></summary>
         <div class="props-inner room-package"><p>현재 보이는 소품과 방을 투명 PNG로 뽑아요. ZIP에는 소품 없는 방, 개별 소품과 배치 JSON이 함께 들어 있어요. 캐릭터는 별도로 뽑아주세요.</p>
-        <div class="room-exports"><button type="button" class="secondary" id="room-export-preview">투명 미리보기</button><button type="button" class="secondary" id="room-png">완성 방 PNG</button><button type="button" class="primary" id="room-zip">방 에셋 ZIP</button></div><div class="kit-line"><button type="button" class="secondary" id="game-kit">게임 에셋 묶음 ZIP</button><p>방·소품·캐릭터 둘의 4가지 동작·바닥 타일을 한 번에 받습니다.</p></div><p id="room-export-status" role="status"></p>
+        <div class="room-exports"><button type="button" class="secondary" id="room-export-preview">투명 미리보기</button><button type="button" class="secondary" id="room-png">완성 방 PNG</button><button type="button" class="primary" id="room-zip">방 에셋 ZIP</button></div><div class="kit-line"><div class="room-exports"><button type="button" class="secondary" id="game-kit">게임 에셋 묶음 ZIP</button><button type="button" class="secondary" id="play-demo">플레이 데모 HTML</button></div><p>게임 에셋을 한 번에 받거나, 현재 방을 독립 HTML로 받아 직접 걸어볼 수 있어요.</p></div><p id="room-export-status" role="status"></p>
         <div id="room-export-thumb" hidden><canvas id="room-export-canvas" width="275" height="205" aria-label="투명 배경으로 내보낼 방"></canvas></div></div>
       </details>
       <details class="prop-controls" id="shelf-panel"><summary>작업 보관함 <span>캐릭터와 배치를 함께 저장</span></summary>
@@ -111,7 +113,7 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
       <div class="pose"><div class="pose-head"><h3>네 방향 확인</h3><div id="motions" class="segments"></div></div><div id="poses" class="pose-grid"></div><button type="button" id="stage-action" class="secondary" hidden>작업대에서 재생</button><p id="motion-status" role="status"></p></div>
       <div class="code-line"><label for="code">조합 코드</label><div><input id="code" type="text" maxlength="32" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" id="apply" class="secondary">불러오기</button></div></div>
       </div>
-      <div class="export"><div class="spec">34 × 44 px / 프레임 · 투명 배경</div><div class="export-actions"><button type="button" id="characterzip" class="primary">캐릭터 ZIP</button><button type="button" id="walkpng" class="secondary">걷기 PNG</button><button type="button" id="actionzip" class="secondary">인사·점프 ZIP</button></div><p>캐릭터 ZIP: 걷기 48컷 · 대기 16컷 · 프레임 JSON</p><div id="status" role="status"></div></div>
+      <div class="export"><div class="spec">34 × 44 px / 프레임 · 투명 배경</div><div class="export-actions"><button type="button" id="characterzip" class="primary">캐릭터 ZIP</button><button type="button" id="walkpng" class="secondary">걷기 PNG</button><button type="button" id="actionzip" class="secondary">인사·점프 ZIP</button></div><p>캐릭터 ZIP: 걷기 48컷 · 대기 16컷 · 프레임 JSON</p><div class="gif-line"><button type="button" class="secondary" id="motion-gif">선택 동작 GIF</button><span>4방향 미리보기</span></div><div id="status" role="status"></div></div>
     </section>
   </div>
   <footer><span>비공식 프로젝트 · 모든 도트 그림은 새로 제작</span><details><summary>글꼴 라이선스</summary><div><p>Galmuri11 Bold 2.40.3 · SIL OFL 1.1</p><pre>Copyright (c) 2019–2025 Lee Minseo (quiple@quiple.dev)
@@ -622,7 +624,7 @@ async function init(){
     ...models.flatMap(m=>hats.flatMap(([hat])=>hairs.map(([hair])=>Promise.all(['walk','idle'].map(kind=>decode(DATA.art[m][hat][hair][kind]))).then(([walk,idle])=>{decoded[m][hat][hair]={walk,idle};})))),
     ...models.flatMap(m=>Object.entries(DATA.parts[m]).flatMap(([category,styles])=>Object.entries(styles).map(([style,frames])=>Promise.all(frames.map(decode)).then(ims=>{decodedParts[m][category][style]=ims;}))))
   ]);
-  addControls();switchTheme(initialTheme);renderSelection();initDraftUI();initActions();initRoomPackage();initShelf();initDye();initFloorTiles();initGameKit();lastTick=performance.now();requestAnimationFrame(loop);
+  addControls();switchTheme(initialTheme);renderSelection();initDraftUI();initActions();initRoomPackage();initShelf();initDye();initFloorTiles();initGameKit();initGIF();initDemo();lastTick=performance.now();requestAnimationFrame(loop);
 }
 init().catch(e=>{console.error(e);setStatus('미리보기를 열지 못했어요. 이 파일을 웹 브라우저에서 열어주세요.',true);});
 
@@ -1106,5 +1108,114 @@ function drawDestination(){
  const [x,y]=project(...destinationRoute.target);
  ctx.fillStyle='#ffdf8f';ctx.fillRect(x-3,y,7,1);ctx.fillRect(x,y-2,1,5);ctx.fillStyle='#315b55';ctx.fillRect(x,y,1,1);
 }
+
+/* GIF89a preview encoder. Short dictionaries compress the art and hold LZW width at nine bits. */
+function storeGIF(w,h,palette,frames){
+ const chunks=[], u16=n=>[n&255,(n>>8)&255];const add=a=>chunks.push(Uint8Array.from(a));
+ add([71,73,70,56,57,97,...u16(w),...u16(h),0xf7,0,0]);
+ const map=new Uint8Array(256*3);palette.forEach((c,i)=>map.set(c,i*3));chunks.push(map);
+ add([0x21,0xff,11,...utf.encode('NETSCAPE2.0'),3,1,0,0,0]);
+ function encode(bytes){
+  const buffer=new Uint8Array(Math.ceil((bytes.length+Math.ceil(bytes.length/200)+1)*9/8));let shift=0,staged=0,idx=0;
+  const code=n=>{staged|=n<<shift;shift+=9;while(shift>=8){buffer[idx++]=staged&255;staged>>=8;shift-=8;}};
+  const dict=new Map();let next=258,prefix=bytes[0];code(256);
+  for(let i=1;i<bytes.length;i++){const value=bytes[i],pair=prefix*256+value,found=dict.get(pair);if(found!==undefined){prefix=found;continue;}
+    code(prefix);if(next<480){dict.set(pair,next++);}else{code(256);dict.clear();next=258;}prefix=value;
+  }
+  code(prefix);code(257);if(shift)buffer[idx++]=staged&255;
+  for(let i=0;i<idx;i+=255){const next=Math.min(255,idx-i);add([next]);chunks.push(buffer.subarray(i,i+next));}add([0]);
+ }
+ for(const frame of frames){
+  add([0x21,0xf9,4,0x09,...u16(frame.delay),0,0]);
+  add([0x2c,0,0,0,0,...u16(w),...u16(h),0,8]);encode(frame.pixels);
+ }
+ add([0x3b]);return new Blob(chunks,{type:'image/gif'});
+}
+function buildGif(model,kind){
+ const act=actionMotions[kind], w=296,h=88,clip=canvas(w,h),cx=clip.getContext('2d',{willReadFrequently:true});cx.imageSmoothingEnabled=false;
+ const src=act?actionSheet(model,kind):sourceFor(model,kind), n=act?act.poseY.length:kind==='walk'?12:4, fps=act?act.fps:kind==='walk'?14:3.5;
+ const table=[[0,0,0]], indices=new Map(), frames=[];
+ for(let f=0;f<n;f++){
+  cx.clearRect(0,0,w,h);
+  for(let row=0;row<4;row++)cx.drawImage(src,f*34,row*44,34,44,1+74*row,0,68,88);
+  const px=cx.getImageData(0,0,w,h).data, pixels=new Uint8Array(w*h);
+  for(let i=0;i<px.length;i+=4){if(!px[i+3])continue;const id=rgbid(px[i],px[i+1],px[i+2]);let v=indices.get(id);
+    if(v===undefined){v=table.length;if(v>=256)throw new Error('GIF palette overflow');indices.set(id,v);table.push([px[i],px[i+1],px[i+2]]);}pixels[i/4]=v;
+  }
+  const delay=round((f+1)*100/fps)-round(f*100/fps)+(act&&f===n-1?35:0);frames.push({pixels,delay});
+ }
+ return storeGIF(w,h,table,frames);
+}
+function initGIF(){
+ $('motion-gif').addEventListener('click',()=>{try{
+  const {filestem,model}=characterAssets();download(buildGif(model,mode),filestem+'-'+mode+'-preview.gif');setStatus('움직이는 GIF 미리보기 다운로드를 요청했어요.');
+ }catch(e){console.error(e);setStatus('GIF 미리보기를 만들지 못했어요.',true);}});
+}
+
+/* Frozen current room plus playable characters; no editor, import, APIs, or game engine dependency. */
+function exportWalkDemo(){
+ const encodedBytes=bytes=>'data:image/png;base64,'+btoa(String.fromCharCode(...bytes));
+ const bundle={name:scene.label,floor:scene.floor,origin:scene.origin,back:scene.png,props:placedProps(true).map(({footprint,rect,png})=>({footprint,rect,png})),controlled:selected,
+  actors:models.map(m=>({id:m,label:shortNames[m],...controlled[m],idle:encodedBytes(pngBytes(sourceFor(m,'idle'))),walk:encodedBytes(pngBytes(sourceFor(m,'walk')))}))};
+ const data=JSON.stringify(bundle).replace(/</g,'\\u003c');
+ const title='도트 생성기 · 방 플레이 데모';
+ const font=Array.from(document.querySelector('style').sheet.cssRules).find(r=>r.type===CSSRule.FONT_FACE_RULE)?.cssText||'';
+ const license=document.querySelector('footer pre').textContent.replaceAll('&','&amp;').replaceAll('<','&lt;');
+ const script=`const DATA=${data};\n(${demoPlayer.toString()})();`;
+ const html=`<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><style>${font}body{margin:0;background:#e6d3b3;color:#322d33;font:16px PostalPixel,system-ui,sans-serif}main{max-width:660px;margin:14px auto;padding:12px}header{padding:10px 0;border-bottom:2px solid #574842}h1{font-size:23px;margin:0}h2{font-size:17px;margin:12px 0 6px}p{font-size:13px}#view{display:block;width:100%;aspect-ratio:275/205;background:#272b39;image-rendering:pixelated;border:1px solid #574842;box-sizing:border-box}.controls{display:grid;grid-template-columns:1fr auto;gap:6px;padding:8px;background:#f7ebd4;border:1px solid #574842}button{min-width:46px;min-height:44px;border:1px solid #67544d;background:#fff1d6;color:inherit;font:inherit;touch-action:manipulation;cursor:pointer}button[aria-pressed=true]{background:#b2cabb;color:#293c39;font-weight:700}.drive{display:grid;grid-template-columns:repeat(2,48px);gap:4px;touch-action:none;user-select:none;-webkit-user-select:none}.drive button{touch-action:none}button:focus-visible,canvas:focus-visible{outline:2px solid #b5594f;outline-offset:2px}.actions{display:flex;flex-wrap:wrap;gap:4px;align-content:center}.actions button{font-size:13px;padding:4px 6px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px system-ui,sans-serif}</style><main><header><h1>${title}</h1><p>지금 배치에서 움직여 보는 독립 HTML · 로그인 및 인터넷 불필요</p></header><h2 id="theme"></h2><canvas id="view" tabindex="0" width="275" height="205" aria-label="방에서 캐릭터 걷기"></canvas><div class="controls"><div class="actions" id="actors"></div><div class="drive"><button data-d="NW" aria-label="왼쪽 위">↖</button><button data-d="NE" aria-label="오른쪽 위">↗</button><button data-d="SW" aria-label="왼쪽 아래">↙</button><button data-d="SE" aria-label="오른쪽 아래">↘</button></div></div><p>방향키 · WASD · 화면 화살표로 움직이세요. 이 파일에서는 배치나 외형을 편집하지 않습니다.</p><p id="status" role="status"></p><details><summary>글꼴 라이선스</summary><pre>${license}</pre></details></main><script>${script}<${'/'}script></html>`;
+ download(new Blob([html],{type:'text/html;charset=utf-8'}),scene.id+'-play-demo.html');
+}
+function demoPlayer(){
+ const $=id=>document.getElementById(id), area=$('view'), g=area.getContext('2d',{alpha:false});g.imageSmoothingEnabled=false;
+ const tmp=document.createElement('canvas');tmp.width=34;tmp.height=44;const q=tmp.getContext('2d');
+ const dirs=['SE','SW','NW','NE'],steps={SE:[.125,0],SW:[0,.125],NW:[-.125,0],NE:[0,-.125]},keys={ArrowDown:'SE',ArrowLeft:'SW',ArrowUp:'NW',ArrowRight:'NE',s:'SE',a:'SW',w:'NW',d:'NE'};
+ const images=[DATA.back,...DATA.props.map(p=>p.png),...DATA.actors.flatMap(p=>[p.idle,p.walk])];
+ const open=src=>new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=reject;image.src=src;});
+ Promise.all(images.map(open)).then(ready).catch(()=>$('status').textContent='이 HTML을 웹 브라우저에서 다시 열어주세요.');
+ function ready(img){
+  const theme=DATA.name,actors=DATA.actors.map((x,i)=>({...x,moving:false,walk:0,idleImage:img[1+DATA.props.length+i*2],walkImage:img[2+DATA.props.length+i*2]}));
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let id=DATA.controlled,input=null,last=0,tick=0,buttons=[];const held=new Map();const get=()=>actors.find(a=>a.id===id);
+  const render=()=>{
+   g.drawImage(img[0],0,0);const a=[...actors].sort((p,r)=>(p.u+p.v)-(r.u+r.v));const at=a.map(c=>({c,x:DATA.origin[0]+Math.round(16*(c.u-c.v)),y:DATA.origin[1]+Math.round(8*(c.u+c.v))}));
+   for(const {x,y} of at){g.fillStyle='#92765e';g.fillRect(x-5,y-1,10,2);}
+   DATA.props.forEach((p,i)=>g.drawImage(img[i+1],p.rect[0],p.rect[1]));
+   for(const {c,x,y} of at){
+    const sx=x-17,sy=y-38,k=c.moving?c.walk:(reduced.matches?0:(tick>>2)%4);const sy0=dirs.indexOf(c.dir)*44;
+    q.clearRect(0,0,34,44);q.globalCompositeOperation='source-over';q.drawImage(c.moving?c.walkImage:c.idleImage,k*34,sy0,34,44,0,0,34,44);
+    q.globalCompositeOperation='destination-out';
+    DATA.props.forEach((p,i)=>{const [px,py,w,h]=p.rect,[u,v,pw,ph]=p.footprint;
+     for(let k=Math.max(px,sx);k<Math.min(sx+34,px+w);k++){
+      const d=(k-DATA.origin[0])/16,lo=Math.max(v,u-d),hi=Math.min(v+ph,u+pw-d);
+      if(hi>=lo&&c.u+c.v<2*hi+d-.03)q.drawImage(img[i+1],k-px,0,1,h,k-sx,py-sy,1,h);
+     }
+    });q.globalCompositeOperation='source-over';g.drawImage(tmp,sx,sy);
+    if(id===c.id){g.fillStyle='#f1dba4';g.fillRect(x-8,y+3,3,1);g.fillRect(x+6,y+3,3,1);}
+   }
+  };
+  const step=direction=>{
+   const c=get(),[du,dv]=steps[direction],u=c.u+du,v=c.v+dv,other=actors.find(a=>a.id!==id),moving=c.moving&&c.dir===direction;c.dir=direction;
+   if(u<.625||v<.625||u>DATA.floor[0]-.625||v>DATA.floor[1]-.625||Math.hypot(other.u-u,other.v-v)<.55||DATA.props.some(({footprint:[x,y,w,h]})=>u>x-.19&&u<x+w+.19&&v>y-.19&&v<y+h+.19)){c.moving=false;return;}
+   c.u=u;c.v=v;c.walk=moving?(c.walk+1)%12:0;c.moving=true;
+  };
+  const start=(k,d)=>{held.set(k,d);input=d;last=performance.now();step(d);render();};
+  const stop=k=>{held.delete(k);input=[...held.values()].at(-1)||null;if(!input)get().moving=false;};
+  const cancel=()=>{held.clear();input=null;for(const a of actors)a.moving=false;};
+  const focusStatus=()=>{$('status').textContent=get().label+' 조작 중';buttons.forEach(b=>b.setAttribute('aria-pressed',b.value===id));};
+  window.addEventListener('blur',cancel);document.addEventListener('visibilitychange',cancel);
+  for(const a of actors){const b=document.createElement('button');b.textContent=a.label+' 조작';b.type='button';b.value=a.id;b.addEventListener('click',()=>{cancel();id=a.id;focusStatus();render();});$('actors').append(b);buttons.push(b);}
+  const reset=document.createElement('button');reset.type='button';reset.textContent='시작 위치';reset.addEventListener('click',()=>{cancel();actors.forEach((a,i)=>{a.u=DATA.actors[i].u;a.v=DATA.actors[i].v;a.dir=DATA.actors[i].dir;});render();});$('actors').append(reset);
+  for(const b of document.querySelectorAll('[data-d]')){
+   b.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();b.setPointerCapture(e.pointerId);start('p'+e.pointerId,b.dataset.d);});
+   for(const event of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(event,e=>stop('p'+e.pointerId));
+   b.addEventListener('click',e=>{if(e.detail===0){step(b.dataset.d);get().moving=false;render();}});
+  }
+  window.addEventListener('keydown',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(!Object.hasOwn(keys,k)||e.metaKey||e.ctrlKey||e.altKey)return;e.preventDefault();if(!held.has(k))start(k,keys[k]);});
+  window.addEventListener('keyup',e=>stop(e.key.length===1?e.key.toLowerCase():e.key));
+  let clock=0;function loop(now){if(now-clock>=1000/14){tick++;clock=now;if(input&&now-last>=1000/14){step(input);last=now-(now-last)%(1000/14);}render();}requestAnimationFrame(loop);}
+  $('theme').textContent=theme;focusStatus();render();requestAnimationFrame(loop);
+ }
+}
+function initDemo(){$('play-demo').addEventListener('click',()=>runRoomExport(exportWalkDemo));}
 
 </script></body></html>
