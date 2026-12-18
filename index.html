@@ -53,19 +53,24 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
 .looks{border-top:1px solid var(--line);margin:6px 0 2px}.looks [hidden]{display:none!important}.look-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.look-grid button{display:grid;justify-items:center;align-content:center;gap:3px;min-height:84px;padding:4px 0;font-size:11px;background:#f5e6c8;border:1px solid #ae9171;color:var(--ink);box-shadow:inset 0 -2px #e2c9aa}.look-grid button[aria-pressed=true]{background:#cddcba;border-color:#66846d;box-shadow:inset 0 -2px #aebc96}.looks canvas{width:34px;height:44px;image-rendering:pixelated;background:#e7d1a9;border:1px solid #caad86}.look-compare{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:8px 5px;color:#655145}.look-compare figure{margin:0;display:grid;justify-items:center;font-size:10px}.look-compare>span:last-child{font-size:11px}.look-actions{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.look-actions button{font-size:11px;padding-inline:7px}.looks .parts-inner{padding-top:4px}.looks #look-note:empty{display:none}
 
 .atlas{margin-top:10px;border-top:1px solid var(--line)}.atlas-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.atlas-controls label{font-size:12px;color:#725b49}.atlas select{box-sizing:border-box;min-height:44px;border:1px solid #a38261;background:#faf0d9;color:#342b29;padding:3px 7px;font:inherit;font-size:12px}.atlas .parts-inner{padding-inline:0}.atlas #atlas-size{font-size:11px;margin-top:4px;color:#725b49}
+
+.recipe-card{border:2px solid #7c6956;background:#fff1cb;padding:11px 13px;margin:0 0 12px;color:var(--ink)}.recipe-card[hidden],.recipe-card [hidden],.recipe [hidden]{display:none!important}.recipe-card h2{font-size:15px;margin:0 0 5px}.recipe-card p{font-size:12px;margin:0 0 8px}.recipe{border-top:1px dashed #bca181;margin-top:10px;padding:0 2px 3px}.recipe #recipe-out{display:flex;gap:5px;margin-top:6px}.recipe #recipe-field{width:100%;min-width:0;height:44px;box-sizing:border-box;font:11px monospace;border:1px solid #95745a;padding:6px;background:#fff7de;color:#4b3a32}.recipe button{flex-shrink:0}.recipe #recipe-status:empty{display:none}
+
+.nav-grid canvas{display:block;margin-inline:auto;max-width:100%;width:100%;height:auto;image-rendering:pixelated;background:#3e3543;border:1px solid #7d6351}.nav-grid #nav-grid-status:empty{display:none}.nav-grid #nav-grid-note{font-size:11px;color:#7a604a}
 </style></head>
 <body>
 <main class="sheet">
   <noscript><p class="no-script">첨부 미리 보기에서는 실행되지 않을 수 있어요. HTML을 저장한 뒤 데스크톱 Chrome에서 열어주세요.</p></noscript>
   <header class="mast">
     <svg class="mark" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#a94f46" d="M2 5h20v14H2z"/><path fill="#f4d6a6" d="M4 7h16v2h-2v2h-2v2h-2v2h-4v-2H8v-2H6V9H4zM4 11h2v2H4zm14 0h2v2h-2zM4 16h5v1H4zm11 0h5v1h-5z"/></svg>
-    <div><p class="kicker">PIXEL ASSET STUDIO</p><h1>카이로소프트 스타일 도트 생성기</h1></div><span class="stamp">제작실 <b>21</b></span>
+    <div><p class="kicker">PIXEL ASSET STUDIO</p><h1>카이로소프트 스타일 도트 생성기</h1></div><span class="stamp">제작실 <b>23</b></span>
   </header>
   <p class="subtitle">우체국·꽃집·분식집·책방에서 캐릭터를 조합하고 직접 걸어보세요.</p>
   <nav class="quick-nav" aria-label="제작실 바로가기">
     <a href="#workbench" data-studio-nav="workbench">방 편집</a><a href="#look" data-studio-nav="look">캐릭터</a><a href="#export" data-studio-nav="export">내보내기</a><a href="#workspace" data-studio-nav="workspace">작업 보관함</a>
   </nav>
   <details class="first-guide"><summary>처음이라면</summary><ol><li>테마와 캐릭터를 고른 뒤 방 바닥을 눌러 걸어보세요.</li><li>가구는 소품 배치에서 옮기고, 외형은 캐릭터 조합에서 바꿔보세요.</li><li>게임용 파일은 내보내기, 나중에 이어 할 작업은 작업 보관함에서 저장하세요.</li></ol></details>
+    <section class="recipe-card" id="recipe-in" aria-labelledby="recipe-title" hidden><h2 id="recipe-title"></h2><p id="recipe-summary" role="status"></p><div class="room-exports"><button type="button" class="primary" id="recipe-open" hidden>이 작업 열기</button><button type="button" class="secondary" id="recipe-dismiss">닫기</button></div></section>
   <div class="bench">
     <section class="panel room-panel" id="room-workbench" tabindex="-1" aria-labelledby="room-title">
       <header class="panel-head"><h2 id="room-title"><span>01</span><b id="theme-title">우체국 작업대</b></h2><button type="button" id="recenter" class="flat">위치 초기화</button></header>
@@ -93,11 +98,15 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
         <div class="room-exports"><button type="button" class="secondary" id="room-export-preview">투명 미리보기</button><button type="button" class="secondary" id="room-png">완성 방 PNG</button><button type="button" class="primary" id="room-zip">방 에셋 ZIP</button></div><div class="kit-line"><div class="room-exports"><button type="button" class="secondary" id="game-kit">게임 에셋 묶음 ZIP</button><button type="button" class="secondary" id="play-demo">플레이 데모 HTML</button><button type="button" class="secondary" id="godot-kit">Godot 샘플 ZIP</button></div><p>게임 에셋을 한 번에 받거나, 현재 방을 독립 HTML로 받아 직접 걸어볼 수 있어요. Godot 샘플은 4.8 편집기에서 확인했어요.</p></div><p id="room-export-status" role="status"></p>
         <div id="room-export-thumb" hidden><canvas id="room-export-canvas" width="275" height="205" aria-label="투명 배경으로 내보낼 방"></canvas></div></div>
       </details>
+      <details class="prop-controls nav-grid" id="nav-grid-panel"><summary>이동 격자 <span>통로 확인 · 게임용 마스크</span></summary><div class="props-inner">
+        <p>밝은 점은 클릭해 걸을 수 있는 자리, 붉은 점선은 보이는 소품의 바닥 자리예요. ZIP의 흰색은 이동 가능, 검은색은 막힌 곳입니다. 캐릭터끼리의 충돌은 담지 않습니다.</p>
+        <canvas id="nav-grid-preview" width="275" height="205" aria-label="이동 가능한 자리와 소품 충돌을 표시한 방"></canvas><p id="nav-grid-note"></p><button type="button" class="secondary" id="nav-grid-export">이동 격자 ZIP</button><p id="nav-grid-status" role="status"></p>
+      </div></details>
       <details class="prop-controls" id="shelf-panel" tabindex="-1"><summary>작업 보관함 <span>캐릭터와 배치를 함께 저장</span></summary>
         <div class="props-inner project-shelf"><p>한 방의 배치와 두 캐릭터 외형을 함께 저장해요. 이 브라우저의 보관함에는 최대 8개를 넣을 수 있어요. 다른 기기에서 열려면 작업 JSON으로 내려받으세요.</p>
         <label for="shelf-name">작업 이름 <span id="shelf-count"></span></label><input type="text" id="shelf-name" maxlength="36" placeholder="비워두면 테마 이름으로 저장">
         <div class="room-exports"><button type="button" class="primary" id="shelf-save">이 브라우저에 저장</button><button type="button" class="secondary" id="shelf-export">작업 JSON</button><button type="button" class="secondary" id="shelf-import">작업 불러오기</button><input type="file" id="shelf-file" accept=".json,application/json" hidden></div>
-        <p id="shelf-status" role="status"></p><div id="shelf-entries"></div></div>
+        <details class="recipe" id="recipe-panel"><summary>작업 링크 <span>파일 없이 다른 브라우저에서 열기</span></summary><div class="parts-inner"><p>링크를 가진 사람은 현재 방 배치와 두 캐릭터 조합을 열 수 있어요. 작업 이름·저장 목록과 캐릭터의 현재 위치는 담지 않아요.</p><button type="button" class="secondary" id="recipe-make">현재 작업 링크 만들기</button><div id="recipe-out" hidden><label for="recipe-field" class="sr-only">현재 작업 링크</label><input type="url" id="recipe-field" readonly><button type="button" id="recipe-copy" class="secondary">링크 복사</button></div><p id="recipe-status" role="status"></p></div></details><p id="shelf-status" role="status"></p><div id="shelf-entries"></div></div>
       </details>
       <details class="prop-controls" id="tile-panel"><summary>바닥 타일 <span>3×3 반복 · 투명 타일 ZIP</span></summary>
         <div class="props-inner"><h3 id="tile-name"></h3><p>선택한 테마의 바닥 타일 3종을 뽑아요. 방 그림 자체는 바뀌지 않아요.</p><div id="tile-patterns" class="segments"></div>
@@ -405,6 +414,7 @@ function sourceFor(model,kind,c=config[model]){
 }
 const cache=new Map(), decoded={}, decodedParts={};let layers=[],base;
 function drawRoom(){
+  showNavGrid();
   ctx.drawImage(base,0,0);
   const world=Object.entries(controlled).map(([m,a])=>({m,a,x:scene.origin[0]+round(16*(a.u-a.v)),y:scene.origin[1]+round(8*(a.u+a.v))})).sort((a,b)=>(a.a.u+a.a.v)-(b.a.u+b.a.v));
   for(const {m,x,y} of world){
@@ -644,7 +654,7 @@ async function init(){
     ...models.flatMap(m=>hats.flatMap(([hat])=>hairs.map(([hair])=>Promise.all(['walk','idle'].map(kind=>decode(DATA.art[m][hat][hair][kind]))).then(([walk,idle])=>{decoded[m][hat][hair]={walk,idle};})))),
     ...models.flatMap(m=>Object.entries(DATA.parts[m]).flatMap(([category,styles])=>Object.entries(styles).map(([style,frames])=>Promise.all(frames.map(decode)).then(ims=>{decodedParts[m][category][style]=ims;}))))
   ]);
-  addControls();switchTheme(initialTheme);renderSelection();initDraftUI();initActions();initRoomPackage();initShelf();initDye();initFloorTiles();initGameKit();initGIF();initDemo();initQuickNav();initRoomMood();initLooks();initAtlas();lastTick=performance.now();requestAnimationFrame(loop);
+  addControls();switchTheme(initialTheme);renderSelection();initDraftUI();initActions();initRoomPackage();initShelf();initDye();initFloorTiles();initGameKit();initGIF();initDemo();initQuickNav();initRoomMood();initLooks();initAtlas();initRecipe();initNavGrid();lastTick=performance.now();requestAnimationFrame(loop);
 }
 init().catch(e=>{console.error(e);setStatus('미리보기를 열지 못했어요. 이 파일을 웹 브라우저에서 열어주세요.',true);});
 
@@ -1259,7 +1269,7 @@ function routeFromHash(){const hash=location.hash.slice(1);if(!hash)activateNav(
 function initQuickNav(){
  for(const link of document.querySelectorAll('[data-studio-nav]'))link.addEventListener('click',e=>{
    if(e.metaKey||e.shiftKey||e.ctrlKey||e.altKey)return;e.preventDefault();const token=link.dataset.studioNav;
-   if(location.hash!=='#'+token)history.pushState(null,'','#'+token);activateNav(token);
+   if(location.hash!=='#'+token)history.pushState(null,'','#'+token);activateNav(token);routeRecipe();
  });
  window.addEventListener('hashchange',routeFromHash);window.addEventListener('popstate',routeFromHash);
  if(location.hash)routeFromHash();else activateNav('workbench',false);
@@ -1365,5 +1375,95 @@ function exportUnifiedAtlas(){
 }
 function showAtlasSize(){const s=Number($('atlas-scale').value);$('atlas-size').textContent=`PNG ${408*s} × ${704*s} px · 프레임 ${34*s} × ${44*s} px`;}
 function initAtlas(){$('atlas-scale').addEventListener('change',showAtlasSize);$('atlas-download').addEventListener('click',()=>exportAction(exportUnifiedAtlas));showAtlasSize();}
+
+/* User-chosen sharing. A bounded versioned snapshot travels only in the URL fragment. */
+const recipeBase='https://sigco3111.github.io/kairosoft-style-dot-generator/';
+const prefix='#room=';
+let pendingRecipe=null;
+function encodeRecipe(){
+ const edited=layoutData();const props=scene.props.map(p=>{const r=edited.props.find(q=>q.id===p.id);return [...r.footprintUV.slice(0,2),r.visible?1:0];});
+ return btoa(JSON.stringify([1,scene.id,roomMood,selected,...models.map(m=>codeFor(m,config[m])),props])).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+}
+function readRecipe(token){
+ const fail=()=>{throw Error('올바른 작업 링크가 아니에요. 원래 링크 전체를 다시 열어주세요.');};
+ if(!/^[A-Za-z0-9_-]{1,900}$/.test(token))fail();
+ let doc;
+ try{doc=JSON.parse(atob(token.replaceAll('-','+').replaceAll('_','/')));}catch(_){fail();}
+ if(!Array.isArray(doc)||doc.length!==7||doc[0]!==1||typeof doc[1]!=='string'||!Object.hasOwn(DATA.scenes,doc[1])||!Array.isArray(doc[6]))fail();
+ const [,id,mood,active,c0,c1,props]=doc,room=DATA.scenes[id];
+ if(typeof mood!=='string'||!Object.hasOwn(lightMoods,mood)||props.length!==room.props.length||props.some(p=>!Array.isArray(p)||p.length!==3||!Number.isFinite(p[0])||!Number.isFinite(p[1])||!(p[2]===0||p[2]===1)))fail();
+ const project={schema:'dot-pixel-project:v1',name:room.label,layout:{schema:'dot-pixel-room-layout:v2',theme:id,mood,roomSize:[275,205],floorSizeUV:room.floor,originPx:room.origin,props:room.props.map((p,i)=>({id:p.id,visible:props[i][2]===1,footprintUV:[...props[i].slice(0,2),...p.footprint.slice(2)]}))},actors:[{model:'clerk',code:c0},{model:'customer',code:c1}],activeActor:active};
+ return {project,checked:validateProject(project)};
+}
+function routeRecipe(){
+ if(!location.hash.startsWith(prefix)){pendingRecipe=null;$('recipe-in').hidden=true;return;}
+ $('recipe-in').hidden=false;$('recipe-open').hidden=true;
+ try{
+  const {project,checked}=readRecipe(location.hash.slice(prefix.length));pendingRecipe=project;
+  const room=DATA.scenes[checked.layout.theme],hidden=room.props.length-checked.layout.visible.length;
+  $('recipe-title').textContent=`${room.label} · ${lightMoods[checked.layout.mood]}`;
+  $('recipe-summary').textContent=`소품 ${checked.layout.visible.length}개 보임${hidden?', '+hidden+'개 숨김':''} · 캐릭터 2명. 열면 현재 방 배치와 두 캐릭터의 외형을 이 작업으로 바꿉니다.`;
+  $('recipe-open').hidden=false;
+ }catch(e){pendingRecipe=null;$('recipe-title').textContent='작업 링크를 읽지 못했어요.';$('recipe-summary').textContent=e.message||'링크 전체를 확인해주세요.';}
+}
+function initRecipe(){
+ $('recipe-make').addEventListener('click',()=>{
+   try{
+     const token=encodeRecipe();readRecipe(token);
+     $('recipe-field').value=recipeBase+prefix+token;$('recipe-out').hidden=false;$('recipe-status').textContent='링크가 준비됐어요. 복사하기 전에는 아무에게도 보내지 않아요.';
+   }catch(_){$('recipe-out').hidden=true;$('recipe-status').textContent='이 작업의 링크를 만들지 못했어요. 대신 작업 JSON을 이용해주세요.';}
+ });
+ $('recipe-copy').addEventListener('click',async()=>{
+   const field=$('recipe-field'),url=field.value;
+   try{if(!navigator.clipboard?.writeText)throw Error('clipboard unavailable');await navigator.clipboard.writeText(url);if(field.value===url)$('recipe-status').textContent='작업 링크를 복사했어요.';}
+   catch(_){field.focus();field.select();$('recipe-status').textContent='선택된 링크를 복사해주세요.';}
+ });
+ const close=()=>{pendingRecipe=null;$('recipe-in').hidden=true;history.replaceState(null,'','#workbench');activateNav('workbench',true);};
+ $('recipe-open').addEventListener('click',()=>{
+   if(!pendingRecipe)return;
+   try{commitProject(pendingRecipe);roomStatus('작업 링크를 적용했어요.');close();}catch(e){$('recipe-summary').textContent=e.message||'작업을 열지 못했어요.';}
+ });
+ $('recipe-dismiss').addEventListener('click',close);window.addEventListener('hashchange',routeRecipe);window.addEventListener('popstate',routeRecipe);routeRecipe();
+}
+
+/* Exports the same static passability used by the room's click-to-walk. */
+const navNames={manifest:'navigation.json',preview:'navigation-preview.png',mask:'navigation-mask.png'};
+let navPicture=null;
+function makeNavGrid(){
+ const room=layoutData(),step=walkGrid,[w,h]=scene.floor.map(n=>round(n/step)+1),rows=[];
+ const mask=canvas(w,h),mc=mask.getContext('2d'),im=mc.createImageData(w,h),p=im.data;
+ for(let v=0;v<h;v++){
+  let row='';
+  for(let u=0;u<w;u++){
+   const walk=validSpot(u*step,v*step,selected,false),idx=4*(v*w+u);p[idx]=p[idx+1]=p[idx+2]=walk?255:0;p[idx+3]=255;row+=walk?'1':'0';
+  }
+  rows.push(row);
+ }
+ mc.putImageData(im,0,0);
+ const manifest={schema:'dot-pixel-navigation:v1',theme:scene.id,mood:roomMood,originUV:[0,0],stepUV:step,dimensions:[w,h],axisOrder:'u grows right (columns); v grows down (rows)',mapping:{'1':'walkable','0':'blocked',white:'walkable',black:'blocked'},neighborOffsetsUV:Object.fromEntries(Object.entries(neighborFor).map(([key,offset])=>[key,offset.map(n=>n*step)])),projection:{originPx:scene.origin,axisU:[16,8],axisV:[-16,8]},actorCollisions:'not included; sampled walkability is static',roomFloorUV:scene.floor,visibleProps:room.props.filter(p=>p.visible).map(p=>({id:p.id,footprintUV:p.footprintUV})),rows,mask:navNames.mask,preview:navNames.preview};
+ const preview=canvas(275,205),c=preview.getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(exportRoomComposition().composition,0,0);
+ for(let v=0;v<h;v++)for(let u=0;u<w;u++){
+  if(rows[v][u]!=='1')continue;
+  const [x,y]=project(u*step,v*step);c.fillStyle=((u+v)&1)?'#6df0bb8a':'#edffc08e';c.fillRect(x,y,1,1);
+ }
+ for(const item of manifest.visibleProps){
+  const [u,v,w,h]=item.footprintUV, polygon=[[u,v],[u+w,v],[u+w,v+h],[u,v+h]].map(x=>project(...x));
+  c.beginPath();for(const [i,[x,y]] of polygon.entries())if(i)c.lineTo(x,y);else c.moveTo(x,y);c.closePath();c.fillStyle='#9e454849';c.fill();c.strokeStyle='#ffc2a5';c.lineWidth=1;c.setLineDash([2,2]);c.stroke();
+ }
+ return {manifest,mask,preview};
+}
+function showNavGrid(){
+ if(!$('nav-grid-panel').open)return;
+ const fingerprint=JSON.stringify([scene.id,roomMood,[...layout],[...visible]]);if(navPicture===fingerprint)return;navPicture=fingerprint;
+ const {manifest,preview}=makeNavGrid(),c=$('nav-grid-preview').getContext('2d');c.clearRect(0,0,275,205);c.drawImage(preview,0,0);
+ const n=manifest.rows.reduce((n,row)=>n+row.split('1').length-1,0);$('nav-grid-note').textContent=`이동 가능한 격자 ${n}곳 · ${manifest.dimensions.join(' × ')} 격자`;
+}
+function initNavGrid(){
+ $('nav-grid-panel').addEventListener('toggle',()=>{if($('nav-grid-panel').open)showNavGrid();});
+ $('nav-grid-export').addEventListener('click',()=>{
+  try{const {manifest,preview,mask}=makeNavGrid();download(zip([[navNames.manifest,toJSON(manifest)],[navNames.preview,pngBytes(preview)],[navNames.mask,pngBytes(mask)]]),scene.id+'-navigation.zip');$('nav-grid-status').textContent='이동 격자 ZIP 다운로드를 요청했어요.';}
+  catch(e){console.error(e);$('nav-grid-status').textContent='이동 격자 ZIP을 만들지 못했어요.';}
+ });
+}
 
 </script></body></html>
