@@ -26,13 +26,15 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
 .theme-pick{display:flex;align-items:center;gap:8px;padding:5px 10px;background:#efe0c3;border-bottom:1px solid var(--ink)}.theme-pick>span{font-size:12px;color:var(--muted)}.theme-pick .segments{flex:1;max-width:330px}.theme-pick button{min-width:0}.theme-pick #theme-flower-shop[aria-pressed=true]{background:#ccd8ba}#room-title b{font:inherit}
 
 .draft-inner label{display:block;font-size:12px;margin-bottom:4px}.draft-inner textarea{display:block;resize:vertical;box-sizing:border-box;width:100%;border:1px solid #796659;background:#fffae9;font:inherit;padding:8px;color:inherit}.draft-inner textarea:focus-visible{outline:2px solid #963e37;outline-offset:3px}.draft-examples{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}.draft-examples button{font-size:11px}.draft-inner #draft-status:not(:empty){color:var(--teal)}.draft-inner #draft-status[data-error]{color:#963d37}#draft-result{border:1px solid var(--line);padding:8px;margin-top:6px}#draft-result canvas{display:block;width:100%;max-width:350px;aspect-ratio:275/205;background:#263e40;margin:6px 0}#draft-result li{font-size:12px}#draft-result ul{padding-left:17px}
+
+#stage-action{margin-top:6px}#motion-status:not(:empty){font-size:12px;color:var(--teal);margin-top:4px}#motions button{min-inline-size:44px}.export-actions button{font-size:12px}@media(max-width:350px){.pose-head{align-items:flex-start;flex-direction:column;gap:4px}#motions{width:100%}.export-actions button{padding-inline:4px}}
 </style></head>
 <body>
 <main class="sheet">
   <noscript><p class="no-script">첨부 미리 보기에서는 실행되지 않을 수 있어요. HTML을 저장한 뒤 데스크톱 Chrome에서 열어주세요.</p></noscript>
   <header class="mast">
     <svg class="mark" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#a94f46" d="M2 5h20v14H2z"/><path fill="#f4d6a6" d="M4 7h16v2h-2v2h-2v2h-2v2h-4v-2H8v-2H6V9H4zM4 11h2v2H4zm14 0h2v2h-2zM4 16h5v1H4zm11 0h5v1h-5z"/></svg>
-    <div><p class="kicker">PIXEL ASSET STUDIO</p><h1>카이로소프트 스타일 도트 생성기</h1></div><span class="stamp">제작실 <b>04</b></span>
+    <div><p class="kicker">PIXEL ASSET STUDIO</p><h1>카이로소프트 스타일 도트 생성기</h1></div><span class="stamp">제작실 <b>05</b></span>
   </header>
   <p class="subtitle">우체국과 꽃집에서 캐릭터를 조합하고 직접 걸어보세요.</p>
   <div class="bench">
@@ -71,10 +73,10 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
         <fieldset><legend>옷 형태</legend><div id="outfits" class="segments"></div></fieldset>
         <fieldset><legend>장식</legend><div id="accessories" class="segments"></div></fieldset>
       </div></details>
-      <div class="pose"><div class="pose-head"><h3>네 방향 확인</h3><div id="motions" class="segments"></div></div><div id="poses" class="pose-grid"></div></div>
+      <div class="pose"><div class="pose-head"><h3>네 방향 확인</h3><div id="motions" class="segments"></div></div><div id="poses" class="pose-grid"></div><button type="button" id="stage-action" class="secondary" hidden>작업대에서 재생</button><p id="motion-status" role="status"></p></div>
       <div class="code-line"><label for="code">조합 코드</label><div><input id="code" type="text" maxlength="32" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" id="apply" class="secondary">불러오기</button></div></div>
       </div>
-      <div class="export"><div class="spec">34 × 44 px / 프레임 · 투명 배경</div><div class="export-actions"><button type="button" id="characterzip" class="primary">캐릭터 ZIP</button><button type="button" id="walkpng" class="secondary">걷기 PNG</button></div><p>ZIP: 걷기 48컷 · 대기 16컷 · 프레임 JSON</p><div id="status" role="status"></div></div>
+      <div class="export"><div class="spec">34 × 44 px / 프레임 · 투명 배경</div><div class="export-actions"><button type="button" id="characterzip" class="primary">캐릭터 ZIP</button><button type="button" id="walkpng" class="secondary">걷기 PNG</button><button type="button" id="actionzip" class="secondary">인사·점프 ZIP</button></div><p>캐릭터 ZIP: 걷기 48컷 · 대기 16컷 · 프레임 JSON</p><div id="status" role="status"></div></div>
     </section>
   </div>
   <footer><span>비공식 프로젝트 · 모든 도트 그림은 새로 제작</span><details><summary>글꼴 라이선스</summary><div><p>Galmuri11 Bold 2.40.3 · SIL OFL 1.1</p><pre>Copyright (c) 2019–2025 Lee Minseo (quiple@quiple.dev)
@@ -261,7 +263,7 @@ function restoreLayout(snapshot){
 }
 function switchTheme(id){
   if(!Object.hasOwn(DATA.scenes,id))return;
-  clearInput();editMode=false;ghost=null;scene=DATA.scenes[id];
+  clearInput();playAction=null;editMode=false;ghost=null;scene=DATA.scenes[id];
   if(!roomSessions[id])roomSessions[id]={layout:new Map(),history:[],visible:new Set(scene.props.map(p=>p.id))};
   const session=roomSessions[id];layout=session.layout;layoutHistory=session.history;visible=session.visible;
   ({base,layers}=decodedRooms[id]);propNames=Object.fromEntries(scene.props.map(p=>[p.id,p.label]));selectedProp=scene.primary;
@@ -340,8 +342,10 @@ function drawPlacement(){
 function drawOccludedActor(m,a,x,y,shown){
     const l=x-17,t=y-38,depth=a.u+a.v;
     tc.clearRect(0,0,34,44);tc.globalCompositeOperation='source-over';
-    const kind=a.moving?'walk':'idle'; const col=a.moving?a.walk:(matchMedia('(prefers-reduced-motion: reduce)').matches?0:(tick>>2)%4);
-    drawCell(tc,sourceFor(m,kind),dirs.indexOf(a.dir),col);
+    const action=roomActionFrame(m);
+    const kind=a.moving?'walk':'idle'; const col=a.moving?a.walk:(reduced.matches?0:(tick>>2)%4);
+    if(action)drawCell(tc,actionSheet(m,action.kind),dirs.indexOf(a.dir),action.col);
+    else drawCell(tc,sourceFor(m,kind),dirs.indexOf(a.dir),col);
     tc.globalCompositeOperation='destination-out';
     for(const {im,rect:[px,py,w,h],footprint:[u,v,pw,ph]} of shown){
       if(l+34<=px||l>=px+w||t+44<=py||t>=py+h)continue;
@@ -354,7 +358,12 @@ function drawOccludedActor(m,a,x,y,shown){
     }
     tc.globalCompositeOperation='source-over';
 }
-function drawPoses(){for(let i=0;i<4;i++){const target=$(`pose-${i}`).getContext('2d');target.clearRect(0,0,34,44);const animate=!reduced.matches||motionExplicit;drawCell(target,sourceFor(selected,mode),i,animate?(mode==='walk'?tick%12:(tick>>2)%4):0);}}
+function drawPoses(){
+  const anim=!reduced.matches||motionExplicit, action=isAction(mode), spec=action?actionMotions[mode]:null;
+  const col=!anim?0:action?Math.floor(tick*spec.fps/14)%(spec.poseY.length+5):mode==='walk'?tick%12:(tick>>2)%4;
+  const layer=action?actionSheet(selected,mode):sourceFor(selected,mode);
+  for(let i=0;i<4;i++){const target=$(`pose-${i}`).getContext('2d');target.clearRect(0,0,34,44);drawCell(target,layer,i,spec&&col>=spec.poseY.length?0:col);}
+}
 function drawHeads(){for(const m of models){const target=$(`head-${m}`).getContext('2d');target.clearRect(0,0,34,44);drawCell(target,sourceFor(m,'idle'),0,0);}}
 function renderSelection(){
   for(const m of models)$(`pick-${m}`).setAttribute('aria-pressed',m===selected);
@@ -379,9 +388,9 @@ function currentMove(){return [...activePointers.values(),...keys.values()].at(-
 const moveButtons=[...document.querySelectorAll('[data-move]')];
 function paintMoves(){const on=currentMove();moveButtons.forEach(b=>b.classList.toggle('on',b.dataset.move===on));}
 let lastMove=0;
-function inputStart(direction){step(direction);lastMove=performance.now();paintMoves();drawRoom();}
+function inputStart(direction){playAction=null;step(direction);lastMove=performance.now();paintMoves();drawRoom();}
 function inputStop(){if(!currentMove())controlled[selected].moving=false;paintMoves();drawRoom();}
-function clearInput(){activePointers.clear();keys.clear();for(const a of Object.values(controlled))a.moving=false;paintMoves();}
+function clearInput(){playAction=null;activePointers.clear();keys.clear();for(const a of Object.values(controlled))a.moving=false;paintMoves();}
 for(const b of moveButtons){
   b.addEventListener('pointerdown',ev=>{if(ev.button!==0)return;ev.preventDefault();b.setPointerCapture(ev.pointerId);activePointers.set(ev.pointerId,b.dataset.move);inputStart(b.dataset.move);});
   const stop=ev=>{if(activePointers.delete(ev.pointerId))inputStop();};
@@ -400,7 +409,7 @@ function loop(now){
   requestAnimationFrame(loop);
 }
 let lastTick=0;
-function switchTo(m){clearInput();selected=m;setStatus('');renderSelection();}
+function switchTo(m){clearInput();playAction=null;selected=m;setStatus('');renderSelection();}
 function renderPropControls(){
   $('place-options').replaceChildren();$('props').replaceChildren();
   for(const {id,im} of layers){
@@ -421,9 +430,9 @@ function addControls(){
     if(chip){b.style.setProperty('--chip',chip);b.title=label;b.setAttribute('aria-label',label);}else b.textContent=label;
     b.addEventListener('click',()=>{config[selected][kind]=id;setStatus('');renderSelection();});$(kind==='accessory'?'accessories':`${kind}s`).append(b);
   }
-  for(const [id,label] of [['walk','걷기'],['idle','대기']]){
+  for(const [id,label] of [['walk','걷기'],['idle','대기'],...Object.entries(actionMotions).map(([id,m])=>[id,m.label])]){
     const b=document.createElement('button');b.type='button';b.textContent=label;b.value=id;b.setAttribute('aria-pressed',mode===id);
-    b.addEventListener('click',()=>{motionExplicit=true;mode=id;$('motions').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.value===mode));drawPoses();});$('motions').append(b);
+    b.addEventListener('click',()=>{motionExplicit=true;mode=id;$('motions').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.value===mode));updateActionUI();drawPoses();});$('motions').append(b);
   }
   for(const [i,arrow] of arrows.entries()){
     const f=document.createElement('figure');f.innerHTML=`<canvas width="34" height="44" id="pose-${i}" aria-label="${directionLabels[i]}"></canvas><figcaption aria-hidden="true">${arrow} ${dirs[i]}</figcaption>`;$('poses').append(f);
@@ -552,7 +561,7 @@ async function init(){
     ...models.flatMap(m=>hats.flatMap(([hat])=>hairs.map(([hair])=>Promise.all(['walk','idle'].map(kind=>decode(DATA.art[m][hat][hair][kind]))).then(([walk,idle])=>{decoded[m][hat][hair]={walk,idle};})))),
     ...models.flatMap(m=>Object.entries(DATA.parts[m]).flatMap(([category,styles])=>Object.entries(styles).map(([style,frames])=>Promise.all(frames.map(decode)).then(ims=>{decodedParts[m][category][style]=ims;}))))
   ]);
-  addControls();switchTheme(initialTheme);renderSelection();initDraftUI();lastTick=performance.now();requestAnimationFrame(loop);
+  addControls();switchTheme(initialTheme);renderSelection();initDraftUI();initActions();lastTick=performance.now();requestAnimationFrame(loop);
 }
 init().catch(e=>{console.error(e);setStatus('미리보기를 열지 못했어요. 이 파일을 웹 브라우저에서 열어주세요.',true);});
 
@@ -693,6 +702,67 @@ function initDraftUI(){
   rememberLayout();restoreLayout(layoutState);roomStatus('문장 초안을 적용했어요.');draftMessage('작업대에 적용했어요. 소품 배치에서 되돌릴 수 있어요.');
   $('draft-apply').disabled=true;$('room-title').scrollIntoView({block:'nearest'});
  });
+}
+
+/* Hand-timed pixel motion using the generated character’s pose as source. */
+const actionMotions={
+  bow:{label:'인사',fps:9,poseY:[0,0,1,3,4,4,2,1,0,0],poseX:[0,0,1,2,3,3,2,1,0,0]},
+  hop:{label:'점프',fps:12,poseY:[0,0,-1,-3,-4,-4,-2,-1,0,0,0],squash:[0,2,0,0,0,0,0,0,2,1,0]}
+};
+const isAction=kind=>Object.hasOwn(actionMotions,kind);
+const actionCache=new Map();
+let playAction=null;
+function actionSheet(m,kind){
+  const key=codeFor(m,config[m])+':'+kind;
+  if(actionCache.has(key))return actionCache.get(key);
+  const spec=actionMotions[kind], cols=spec.poseY.length, a=canvas(cols*34,176), ac=a.getContext('2d');ac.imageSmoothingEnabled=false;
+  const subject=sourceFor(m,'idle');
+  for(let row=0;row<4;row++)for(let col=0;col<cols;col++){
+    const placeX=col*34,placeY=row*44,srcY=row*44,y=spec.poseY[col];
+    if(kind==='bow'){
+      const cut=32,shift=spec.poseX[col]*(dirs[row].endsWith('E')?1:-1);
+      // Shoes and the lower body hold their pixels. Only the head and upper chest lean.
+      ac.drawImage(subject,0,srcY+cut,34,44-cut,placeX,placeY+cut,34,44-cut);
+      ac.drawImage(subject,0,srcY,34,cut,placeX+shift,placeY+y,34,cut);
+    }else if(spec.squash[col]){
+      const cut=33,delta=spec.squash[col];
+      ac.drawImage(subject,0,srcY+cut,34,44-cut,placeX,placeY+cut,34,44-cut);
+      ac.drawImage(subject,0,srcY,34,cut,placeX,placeY+delta,34,cut-delta);
+    }else drawCell(ac,subject,row,0,placeX,placeY+y);
+  }
+  if(actionCache.size>=16)actionCache.clear();actionCache.set(key,a);return a;
+}
+function roomActionFrame(m){
+  if(!playAction||playAction.model!==m)return null;
+  const {kind,start}=playAction, spec=actionMotions[kind];const col=Math.floor((performance.now()-start)*spec.fps/1000);
+  if(col>=spec.poseY.length){playAction=null;return null;}
+  return {kind,col};
+}
+function actionStatus(note){$('motion-status').textContent=note;}
+function playSelectedMotion(){
+  if(!isAction(mode))return;
+  if(editMode){actionStatus('소품 배치를 끝낸 뒤 동작을 재생하세요.');return;}
+  const room=$('room'),bounds=room.getBoundingClientRect();
+  if(bounds.top<0||bounds.bottom>innerHeight)room.scrollIntoView({block:'center',behavior:'instant'});
+  clearInput();playAction={model:selected,kind:mode,start:performance.now()};actionStatus(actionMotions[mode].label+' 동작을 재생했어요.');drawRoom();
+}
+function actionZIP(){
+  const {filestem,model,c,id}=characterAssets(),files=[],atlases=[];
+  for(const [kind,motion] of Object.entries(actionMotions)){
+    const layer=actionSheet(model,kind), columns=motion.poseY.length, file=`${filestem}-${kind}.png`;
+    files.push([file,pngBytes(layer)]);atlases.push(layer);
+  }
+  const records=Object.entries(actionMotions).map(([kind,m],i)=>({id:kind,displayName:m.label,file:files[i][0],loop:false,fps:m.fps,dimensions:[34*m.poseY.length,176],frames:dirs.flatMap((direction,row)=>m.poseY.map((poseY,index)=>({direction,index,rect:[index*34,row*44,34,44],liftPx:kind==='hop'?-poseY:0})))}));
+  const manifest={schema:'dot-pixel-action-pack:v1',id,base:model,config:c,provenance,origin:'top-left',frameSize:[34,44],pivot:[17,38],directionRows:dirs,palette:paletteOf(atlases),motions:records};
+  download(zip([...files,['manifest.json',toJSON(manifest)]]),filestem+'-actions.zip');
+}
+function initActions(){
+ $('stage-action').addEventListener('click',playSelectedMotion);
+ $('actionzip').addEventListener('click',()=>exportAction(actionZIP));
+}
+function updateActionUI(){
+ $('stage-action').hidden=!isAction(mode);if(isAction(mode))$('stage-action').textContent='작업대에서 '+actionMotions[mode].label;
+ actionStatus('');
 }
 
 </script></body></html>
