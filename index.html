@@ -71,13 +71,20 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
 
 @media(max-width:440px){#themes button:last-child:nth-child(odd){grid-column:1/-1}}
 .subtitle{word-break:keep-all}
+
+.room-gif{margin-top:8px;border-top:1px dashed #b99574}.room-gif .parts-inner{padding-inline:0}.room-gif select{min-height:44px;border:1px solid #a38261;background:#faefd5;color:inherit;font:inherit;font-size:12px;padding:4px 7px;touch-action:manipulation}
+
+.shelf-backup{border-top:1px dashed #c0a47d;margin-top:8px}.shelf-backup .parts-inner{padding-inline:0}.shelf-backup #backup-preview[hidden]{display:none}.shelf-backup #backup-rows{display:grid;gap:3px;margin-bottom:5px}.shelf-backup #backup-rows label{display:flex;align-items:center;gap:5px;min-height:38px;margin:0;padding:0 6px;border:1px solid #b39874;background:#f7e8c9;font-size:12px;overflow-wrap:anywhere}.shelf-backup #backup-rows input{accent-color:#478576;min-width:19px;min-height:19px}.shelf-backup #backup-count{font-size:11px;color:#785b43}.shelf-backup #shelf-backup-status:empty{display:none}.shelf-backup #shelf-backup-status[data-error]{color:#973e37}
+
+#palette-colors{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:2px;margin-block:6px}.palette-chip{aspect-ratio:1;border:1px solid #6d554c;background:var(--tone)}#palette-count{font-size:11px;color:#6b5143;margin-top:5px}#palette-status:empty{display:none}
+.shelf-backup #backup-rows label{justify-content:flex-start}
 </style></head>
 <body>
 <main class="sheet">
   <noscript><p class="no-script">첨부 미리 보기에서는 실행되지 않을 수 있어요. HTML을 저장한 뒤 데스크톱 Chrome에서 열어주세요.</p></noscript>
   <header class="mast">
     <svg class="mark" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#a94f46" d="M2 5h20v14H2z"/><path fill="#f4d6a6" d="M4 7h16v2h-2v2h-2v2h-2v2h-4v-2H8v-2H6V9H4zM4 11h2v2H4zm14 0h2v2h-2zM4 16h5v1H4zm11 0h5v1h-5z"/></svg>
-    <div><p class="kicker">PIXEL ASSET STUDIO</p><h1>카이로소프트 스타일 도트 생성기</h1></div><span class="stamp">제작실 <b>30</b></span>
+    <div><p class="kicker">PIXEL ASSET STUDIO</p><h1>카이로소프트 스타일 도트 생성기</h1></div><span class="stamp">제작실 <b>35</b></span>
   </header>
   <p class="subtitle">다섯 테마에서 도트 캐릭터를 만들고 직접 걸어보세요.</p>
   <nav class="quick-nav" aria-label="제작실 바로가기">
@@ -110,7 +117,7 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
       </details>
       <details class="prop-controls" id="room-export-panel" tabindex="-1"><summary>방 에셋 내보내기 <span>투명 PNG · 레이어 ZIP</span></summary>
         <div class="props-inner room-package"><p>현재 보이는 소품과 방을 투명 PNG로 뽑아요. ZIP에는 소품 없는 방, 개별 소품과 배치 JSON이 함께 들어 있어요. 캐릭터는 별도로 뽑아주세요.</p>
-        <div class="room-exports"><button type="button" class="secondary" id="room-export-preview">투명 미리보기</button><button type="button" class="secondary" id="room-png">완성 방 PNG</button><button type="button" class="primary" id="room-zip">방 에셋 ZIP</button></div><div class="kit-line"><div class="room-exports"><button type="button" class="secondary" id="game-kit">게임 에셋 묶음 ZIP</button><button type="button" class="secondary" id="play-demo">플레이 데모 HTML</button><button type="button" class="secondary" id="godot-kit">Godot 샘플 ZIP</button></div><p>게임 에셋을 한 번에 받거나, 현재 방을 독립 HTML로 받아 직접 걸어볼 수 있어요. Godot 샘플은 4.8 편집기에서 확인했어요.</p></div><p id="room-export-status" role="status"></p>
+        <div class="room-exports"><button type="button" class="secondary" id="room-export-preview">투명 미리보기</button><button type="button" class="secondary" id="room-png">완성 방 PNG</button><button type="button" class="primary" id="room-zip">방 에셋 ZIP</button></div><div class="kit-line"><div class="room-exports"><button type="button" class="secondary" id="game-kit">게임 에셋 묶음 ZIP</button><button type="button" class="secondary" id="play-demo">플레이 데모 HTML</button><button type="button" class="secondary" id="godot-kit">Godot 샘플 ZIP</button></div><p>게임 에셋을 한 번에 받거나, 현재 방을 독립 HTML로 받아 직접 걸어볼 수 있어요. Godot 샘플은 4.8 편집기에서 확인했어요.</p></div><details class="extra room-gif" id="room-gif"><summary>움직이는 방 <span>투명 GIF · APNG</span></summary><div class="parts-inner"><p>현재 방에서 선택한 캐릭터의 대기·인사·점프 또는 짧은 걷기를 움짤로 뽑아요. 가구 뒤로 가려지는 모습은 유지되고, GIF는 일부 색이 달라질 수 있고, 움직이는 PNG는 원래 색을 보존합니다.</p><div class="room-exports"><label class="sr-only" for="room-gif-mode">움짤에서 재생할 동작</label><select id="room-gif-mode"></select><button type="button" class="secondary" id="room-gif-export">방 GIF</button><button type="button" class="secondary" id="room-apng-export">움직이는 PNG</button></div></div></details><details class="extra room-gif" id="palette-panel"><summary>색 팔레트 <span>PNG · GPL · JSON</span></summary><div class="parts-inner"><p>방, 선택 캐릭터, 그림판에서 실제로 쓰인 색을 뽑아요. 어울리는 색을 다른 도트 그림에서도 쓸 수 있어요.</p><div class="room-exports"><label class="sr-only" for="palette-source">색을 뽑을 대상</label><select id="palette-source"></select><button type="button" class="secondary" id="palette-refresh">다시 읽기</button></div><p id="palette-count" role="status"></p><div id="palette-colors" aria-label="자주 쓰인 색상"></div><button type="button" class="secondary" id="palette-download" disabled>팔레트 ZIP</button><p id="palette-status" role="status"></p></div></details><p id="room-export-status" role="status"></p>
         <div id="room-export-thumb" hidden><canvas id="room-export-canvas" width="275" height="205" aria-label="투명 배경으로 내보낼 방"></canvas></div></div>
       </details>
       <details class="prop-controls nav-grid" id="nav-grid-panel"><summary>이동 격자 <span>통로 확인 · 게임용 마스크</span></summary><div class="props-inner">
@@ -121,7 +128,7 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
         <div class="props-inner project-shelf"><p>한 방의 배치와 두 캐릭터 외형을 함께 저장해요. 이 브라우저의 보관함에는 최대 8개를 넣을 수 있어요. 다른 기기에서 열려면 작업 JSON으로 내려받으세요.</p>
         <label for="shelf-name">작업 이름 <span id="shelf-count"></span></label><input type="text" id="shelf-name" maxlength="36" placeholder="비워두면 테마 이름으로 저장">
         <div class="room-exports"><button type="button" class="primary" id="shelf-save">이 브라우저에 저장</button><button type="button" class="secondary" id="shelf-export">작업 JSON</button><button type="button" class="secondary" id="shelf-import">작업 불러오기</button><input type="file" id="shelf-file" accept=".json,application/json" hidden></div>
-        <details class="recipe" id="recipe-panel"><summary>작업 링크 <span>파일 없이 다른 브라우저에서 열기</span></summary><div class="parts-inner"><p>링크를 가진 사람은 현재 방 배치와 두 캐릭터 조합을 열 수 있어요. 작업 이름·저장 목록·직접 그린 소품·캐릭터의 현재 위치는 링크에 담지 않아요.</p><button type="button" class="secondary" id="recipe-make">현재 작업 링크 만들기</button><div id="recipe-out" hidden><label for="recipe-field" class="sr-only">현재 작업 링크</label><input type="url" id="recipe-field" readonly><button type="button" id="recipe-copy" class="secondary">링크 복사</button></div><p id="recipe-status" role="status"></p></div></details><p id="shelf-status" role="status"></p><div id="shelf-entries"></div></div>
+        <details class="recipe" id="recipe-panel"><summary>작업 링크 <span>파일 없이 다른 브라우저에서 열기</span></summary><div class="parts-inner"><p>링크를 가진 사람은 현재 방 배치와 두 캐릭터 조합을 열 수 있어요. 작업 이름·저장 목록·직접 그린 소품·캐릭터의 현재 위치는 링크에 담지 않아요.</p><button type="button" class="secondary" id="recipe-make">현재 작업 링크 만들기</button><div id="recipe-out" hidden><label for="recipe-field" class="sr-only">현재 작업 링크</label><input type="url" id="recipe-field" readonly><button type="button" id="recipe-copy" class="secondary">링크 복사</button></div><p id="recipe-status" role="status"></p></div></details><details class="shelf-backup" id="shelf-backup"><summary>보관함 백업 <span>저장한 작업 최대 8개</span></summary><div class="parts-inner"><p>보관함에 저장한 작업만 한 파일로 옮겨요. 복원은 새 작업을 추가하고, 이미 있는 작업은 그대로 둡니다.</p><div class="room-exports"><button type="button" class="secondary" id="shelf-backup-save">보관함 백업 JSON</button><button type="button" class="secondary" id="shelf-backup-open">백업 읽기</button><input type="file" id="shelf-backup-file" accept=".json,application/json" hidden></div><div id="backup-preview" hidden><p id="backup-count"></p><div id="backup-rows"></div><div class="room-exports"><button type="button" class="primary" id="shelf-backup-apply" disabled>선택한 작업 추가</button><button type="button" class="secondary" id="shelf-backup-cancel">취소</button></div></div><p id="shelf-backup-status" role="status"></p></div></details><p id="shelf-status" role="status"></p><div id="shelf-entries"></div></div>
       </details>
       <details class="prop-controls paint-panel" id="paint-panel"><summary>소품 그리기 <span>24×24 도트 · 투명 PNG</span></summary>
         <div class="props-inner"><p id="paint-guide">빈 칸에 그리거나 밑그림을 불러오세요. 마우스와 손가락을 쓰거나, 그림에 초점을 둔 뒤 방향키로 이동하고 스페이스로 그릴 수 있어요.</p>
@@ -687,7 +694,7 @@ async function init(){
     ...models.flatMap(m=>hats.flatMap(([hat])=>hairs.map(([hair])=>Promise.all(['walk','idle'].map(kind=>decode(DATA.art[m][hat][hair][kind]))).then(([walk,idle])=>{decoded[m][hat][hair]={walk,idle};})))),
     ...models.flatMap(m=>Object.entries(DATA.parts[m]).flatMap(([category,styles])=>Object.entries(styles).map(([style,frames])=>Promise.all(frames.map(decode)).then(ims=>{decodedParts[m][category][style]=ims;}))))
   ]);
-  addControls();switchTheme(initialTheme);renderSelection();initDraftUI();initActions();initRoomPackage();initShelf();initDye();initFloorTiles();initGameKit();initGIF();initDemo();initQuickNav();initRoomMood();initLooks();initAtlas();initRecipe();initNavGrid();initFrameLab();initPaint();initPaintFiles();initDecoration();initPaintDraft();lastTick=performance.now();requestAnimationFrame(loop);
+  addControls();switchTheme(initialTheme);renderSelection();initDraftUI();initActions();initRoomPackage();initShelf();initDye();initFloorTiles();initGameKit();initGIF();initDemo();initQuickNav();initRoomMood();initLooks();initAtlas();initRecipe();initNavGrid();initFrameLab();initPaint();initPaintFiles();initDecoration();initPaintDraft();initRoomGIF();initShelfBackup();initPaletteExport();lastTick=performance.now();requestAnimationFrame(loop);
 }
 init().catch(e=>{console.error(e);setStatus('미리보기를 열지 못했어요. 이 파일을 웹 브라우저에서 열어주세요.',true);});
 
@@ -1008,6 +1015,7 @@ function renderShelf(){
    }
    row.append(links);list.append(row);
  }
+ refreshShelfBackup();
 }
 function readShelf(){
  try{
@@ -1834,6 +1842,231 @@ function initPaintDraft(){
   catch(_){paintMessage('보관한 그림을 삭제하지 못했어요.');}
  });
  window.addEventListener('storage',e=>{if(e.key===paintDraftKey||e.key===null){confirmingPaintDeletion=false;refreshPaintDraft();}});
+}
+
+/* Export-only animation of a room with its real layer occlusion and no UI marks. */
+const roomGIFMotions={idle:'대기',bow:'인사',hop:'점프',walk:'짧게 걷기'};
+const returnDir={SE:'NW',SW:'NE',NW:'SE',NE:'SW'};
+function gifWalkSamples(){
+ const actor=controlled[selected],{u,v}=actor;const out=[];
+ const signs=[actor.dir,...dirs.filter(d=>d!==actor.dir)];
+ for(const d of signs){const [ux,vy]=neighborFor[d];for(const len of [12,9,6,4]){
+  const path=findPath(selected,u+ux*len*walkGrid,v+vy*len*walkGrid);
+  if(path?.length&&path.length<=14){out.push({path,score:path.length+(d===actor.dir?.25:0)});break;}
+ }}
+ if(!out.length)throw Error('캐릭터 주변에 걸을 수 있는 바닥이 있어야 해요. 조금 옮긴 뒤 다시 시도하세요.');
+ out.sort((a,b)=>b.score-a.score);const path=out[0].path,steps=[...path,...path.slice().reverse().map(d=>returnDir[d])];
+ let a={...actor};return steps.map((dir,i)=>{const snap={...a,dir},[dx,dy]=neighborFor[dir];a={...a,u:a.u+dx*walkGrid,v:a.v+dy*walkGrid,dir};return {actor:snap,motion:{kind:'walk',col:i%12}};});
+}
+
+function gifColor(key){return [key>>16,(key>>8)&255,key&255];}
+function roomGifPalette(hist,protect){
+ const palette=[[0,0,0]],indices=new Map();const put=key=>{if(indices.has(key))return;palette.push(gifColor(key));indices.set(key,palette.length-1);};
+ if(hist.size<=255){for(const key of hist.keys())put(key);return {palette,indices};}
+ for(const key of protect){if(hist.has(key)&&palette.length<129)put(key);}
+ const weighted=[];for(const [key,n] of hist)if(!indices.has(key))weighted.push({key,n,c:gifColor(key)});
+ function make(points){
+  const lo=[255,255,255],hi=[0,0,0];let weight=0;
+  for(const p of points){weight+=p.n;for(let i=0;i<3;i++){lo[i]=Math.min(lo[i],p.c[i]);hi[i]=Math.max(hi[i],p.c[i]);}}
+  const ranges=hi.map((x,i)=>x-lo[i]),spread=Math.max(...ranges);
+  return {points,weight,axis:ranges.indexOf(spread),score:points.length>1?spread*Math.sqrt(weight):0};
+ }
+ const boxes=[make(weighted)],available=256-palette.length;
+ while(boxes.length<available){
+  let id=-1;for(let i=0;i<boxes.length;i++)if(boxes[i].score>(id<0?0:boxes[id].score))id=i;
+  if(id===-1)break;const box=boxes[id],points=box.points.sort((a,b)=>a.c[box.axis]-b.c[box.axis]||a.key-b.key);
+  let n=0,middle=0;while(middle<points.length-1&&n<box.weight/2)n+=points[middle++].n;
+  boxes.splice(id,1,make(points.slice(0,middle)),make(points.slice(middle)));
+ }
+ for(const box of boxes){
+  const average=[0,0,0];for(const p of box.points)p.c.forEach((c,i)=>average[i]+=p.n*c);const [r,g,b]=average.map(x=>round(x/box.weight));put(rgbid(r,g,b));
+ }
+ // Choosing the nearest representative also reduces seams between adjacent color boxes.
+ for(const p of weighted){
+  if(indices.has(p.key))continue;let best=Infinity,j=1;const [r,g,b]=p.c;
+  for(let i=1;i<palette.length;i++){const [s,t,u]=palette[i],x=(r-s)**2*2+(g-t)**2*3+(b-u)**2;if(x<best){best=x;j=i;if(x===0)break;}}
+  indices.set(p.key,j);
+ }
+ return {palette,indices};
+}
+function roomRawFrames(kind,trackColors=true){
+ if(!Object.hasOwn(roomGIFMotions,kind))throw Error('Invalid animation');
+ const walking=kind==='walk'?gifWalkSamples():null,spec=walking?{count:walking.length,fps:14}:frameSpec(kind),room=exportRoomComposition().composition,props=placedProps(true),order=Object.entries(controlled).sort((a,b)=>(a[1].u+a[1].v)-(b[1].u+b[1].v));
+ const im=canvas(275,205),c=im.getContext('2d',{willReadFrequently:true}),hist=new Map(),images=[];
+ for(let f=0;f<spec.count;f++){
+  c.clearRect(0,0,275,205);c.drawImage(room,0,0);
+  const frameActors=walking?order.map(([m,a])=>[m,m===selected?walking[f].actor:a]).sort((a,b)=>(a[1].u+a[1].v)-(b[1].u+b[1].v)):order;
+  for(const [m,a] of frameActors){const [x,y]=project(a.u,a.v),motion=m===selected?(walking?walking[f].motion:{kind,col:f}):{kind:'idle',col:f%4};drawOccludedActor(m,a,x,y,props,motion);c.drawImage(tmp,x-17,y-38);}
+  const px=c.getImageData(0,0,275,205).data;images.push(px);
+  if(trackColors)for(let i=0;i<px.length;i+=4)if(px[i+3]){const key=rgbid(px[i],px[i+1],px[i+2]);hist.set(key,(hist.get(key)||0)+1);}
+ }
+ const delays=images.map((_,f)=>round((f+1)*100/spec.fps)-round(f*100/spec.fps)+(isAction(kind)&&f===images.length-1?50:0));
+ return {images,hist,order,delays,walking};
+}
+function roomGIFData(kind){
+ const {images,hist,order,delays,walking}=roomRawFrames(kind);
+ const seen=new Set(paletteOf(order.map(([m])=>m===selected&&isAction(kind)?actionSheet(m,kind):sourceFor(m,m===selected&&walking?'walk':'idle'))).map(hex=>parseInt(hex.slice(1),16)));
+ const {palette,indices}=roomGifPalette(hist,seen),frames=images.map((px,f)=>{
+  const pixels=new Uint8Array(275*205);for(let i=0;i<px.length;i+=4)if(px[i+3])pixels[i/4]=indices.get(rgbid(px[i],px[i+1],px[i+2]));
+  return {pixels,delay:delays[f]};
+ });
+ return {palette,frames,images,sourceColors:hist.size};
+}
+function exportRoomGIF(){
+ const kind=$('room-gif-mode').value,{palette,frames}=roomGIFData(kind);download(storeGIF(275,205,palette,frames),`${scene.id}-room-${kind}.gif`);
+}
+function initRoomGIF(){
+ for(const [key,label] of Object.entries(roomGIFMotions)){const o=document.createElement('option');o.value=key;o.textContent=label;$('room-gif-mode').append(o);}
+ $('room-apng-export').addEventListener('click',()=>{try{exportRoomAPNG();roomExportStatus('움직이는 PNG 다운로드를 요청했어요. 브라우저의 다운로드를 확인하세요.');}catch(e){roomExportStatus(e.message||'이 방의 PNG를 만들지 못했어요.',true);}});
+ $('room-gif-export').addEventListener('click',()=>{try{exportRoomGIF();roomExportStatus('방 GIF 다운로드를 요청했어요. 브라우저의 다운로드를 확인하세요.');}catch(e){roomExportStatus(e.message||'이 방의 GIF를 만들지 못했어요.',true);}});
+}
+
+/* W3C PNG3 APNG stream. Canvas supplies complete, lossless frame data. */
+const pngSignature=[137,80,78,71,13,10,26,10];
+function pngChunks(bytes){
+ const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),parts=[];if(!pngSignature.every((x,i)=>x===bytes[i]))throw Error('PNG encoder output was not recognized');
+ for(let offset=8;offset+12<=bytes.length;){
+  const count=view.getUint32(offset);if(count>bytes.length-offset-12)throw Error('Invalid PNG chunk');
+  const key=String.fromCharCode(...bytes.subarray(offset+4,offset+8)),payload=bytes.subarray(offset+8,offset+8+count);parts.push({key,payload});offset+=count+12;if(key==='IEND')return parts;
+ }
+ throw Error('Missing PNG terminator');
+}
+function encodePngChunk(key,payload){
+ const bytes=new Uint8Array(payload.length+12),view=new DataView(bytes.buffer);view.setUint32(0,payload.length);bytes.set(utf.encode(key),4);bytes.set(payload,8);view.setUint32(payload.length+8,crc32(bytes.subarray(4,payload.length+8)));return bytes;
+}
+function encodeRoomAPNG(raw){
+ const w=275,h=205,first=canvas(w,h),ctx=first.getContext('2d'), stream=[Uint8Array.from(pngSignature)];let count=0,original;
+ raw.images.forEach((rawFrame,i)=>{
+  ctx.putImageData(new ImageData(rawFrame,w,h),0,0);
+  const parts=pngChunks(pngBytes(first)),head=parts[0].payload;let ids=0;
+  if(parts[0].key!=='IHDR'||head.length!==13||head[8]!==8||head[9]!==6)throw Error('이 브라우저의 PNG는 애니메이션 형식으로 저장할 수 없어요. GIF로 다시 시도해주세요.');
+  if(i===0){
+   original=head;stream.push(encodePngChunk('IHDR',head));
+   const animation=new Uint8Array(8);new DataView(animation.buffer).setUint32(0,raw.images.length);stream.push(encodePngChunk('acTL',animation));
+   for(const part of parts){if(part.key==='IDAT')break;if(['sRGB','gAMA','cHRM','iCCP','pHYs'].includes(part.key))stream.push(encodePngChunk(part.key,part.payload));}
+  }else if(![...head].every((x,j)=>x===original[j]))throw Error('PNG 프레임의 색 형식이 서로 맞지 않아요.');
+  const control=new Uint8Array(26),view=new DataView(control.buffer);
+  view.setUint32(0,count++);view.setUint32(4,w);view.setUint32(8,h);view.setUint16(20,raw.delays[i]);view.setUint16(22,100);
+  stream.push(encodePngChunk('fcTL',control));
+  for(const {key,payload} of parts)if(key==='IDAT'){
+   ids++;if(i===0)stream.push(encodePngChunk('IDAT',payload));
+   else{const data=new Uint8Array(payload.length+4);new DataView(data.buffer).setUint32(0,count++);data.set(payload,4);stream.push(encodePngChunk('fdAT',data));}
+  }
+  if(!ids)throw Error('PNG 프레임을 넣을 수 없어요.');
+ });
+ stream.push(encodePngChunk('IEND',new Uint8Array()));return new Blob(stream,{type:mimePNG});
+}
+function exportRoomAPNG(){
+ const kind=$('room-gif-mode').value;download(encodeRoomAPNG(roomRawFrames(kind,false)),`${scene.id}-room-${kind}-animated.png`);
+}
+
+/* Backup is local and additive. Staging never writes; existing projects are never replaced. */
+const archiveSchema='dot-pixel-shelf-backup:v1';let backupPending=null,backupReadEpoch=0;
+function backupStatus(note,error=false){$('shelf-backup-status').textContent=note;$('shelf-backup-status').toggleAttribute('data-error',error);}
+function checkArchive(doc){
+ if(!doc||doc.schema!==archiveSchema||!Array.isArray(doc.projects)||doc.projects.length>shelfLimit)throw Error('작업 보관함 백업 JSON을 골라주세요.');
+ const ids=new Set();for(const row of doc.projects){
+  if(!row||typeof row.id!=='string'||!row.id.trim()||row.id.length>128||ids.has(row.id))throw Error('백업에 잘못되거나 중복된 작업 번호가 있어요.');
+  ids.add(row.id);validateProject(row.doc);
+ }
+ return doc.projects;
+}
+function archiveForShelf(){return {schema:archiveSchema,projects:shelf.map(({id,doc})=>({id,doc}))};}
+function readArchiveState(){
+ if(!backupPending)return null;
+ const ids=new Set(shelf.map(row=>row.id)),candidates=backupPending.rows.filter(row=>!ids.has(row.id));
+ return {candidates,space:Math.max(0,shelfLimit-shelf.length),duplicates:backupPending.rows.length-candidates.length};
+}
+function setDefaultArchiveSelection(){
+ const plan=readArchiveState();backupPending.chosen=new Set(plan.candidates.slice(0,plan.space).map(x=>x.id));
+}
+function refreshShelfBackup(keepFocus=false){
+ const box=$('backup-preview'),details=$('shelf-backup');if(!box||!details)return;
+ $('shelf-backup-save').disabled=!shelfAvailable||!shelf.length;
+ if(!backupPending){box.hidden=true;return;}
+ box.hidden=false;const list=$('backup-rows'),active=keepFocus?document.activeElement?.dataset?.archiveId:null;
+ const plan=readArchiveState();list.replaceChildren();
+ const chosen=plan.candidates.filter(r=>backupPending.chosen.has(r.id));
+ for(const row of plan.candidates){
+  const label=document.createElement('label'),input=document.createElement('input'),word=document.createElement('span');
+  input.type='checkbox';input.dataset.archiveId=row.id;input.checked=backupPending.chosen.has(row.id);input.disabled=!shelfAvailable||plan.space===0;
+  const verified=validateProject(row.doc);word.textContent=verified.name+' · '+DATA.scenes[verified.layout.theme].label;
+  input.addEventListener('change',()=>{if(input.checked)backupPending.chosen.add(row.id);else backupPending.chosen.delete(row.id);refreshShelfBackup(true);});
+  label.append(input,word);list.append(label);if(row.id===active)input.focus({preventScroll:true});
+ }
+ $('backup-count').textContent=`새 작업 ${plan.candidates.length}개 · 이미 있는 작업 ${plan.duplicates}개 · 빈 칸 ${plan.space}개 · 선택 ${chosen.length}개`;
+ $('shelf-backup-apply').disabled=!shelfAvailable||!chosen.length||chosen.length>plan.space;
+}
+function initShelfBackup(){
+ $('shelf-backup-save').addEventListener('click',()=>{
+  if(!readShelf()||!shelf.length){refreshShelfBackup();return;}
+  try{const doc=archiveForShelf();checkArchive(doc);download(new Blob([toJSON(doc)],{type:'application/json'}),'dot-pixel-shelf-backup.json');backupStatus('보관된 작업의 백업 JSON을 요청했어요.');}
+  catch(_){backupStatus('백업 파일을 만들지 못했어요.',true);}
+ });
+ $('shelf-backup-open').addEventListener('click',()=>$('shelf-backup-file').click());
+ $('shelf-backup-file').addEventListener('change',async e=>{
+  const file=e.target.files?.[0],job=++backupReadEpoch;e.target.value='';if(!file)return;
+  backupPending=null;refreshShelfBackup();
+  if(file.size>180*1024){backupStatus('백업 JSON은 180KB 이하여야 해요.',true);return;}
+  try{
+   const doc=JSON.parse(await file.text());if(job!==backupReadEpoch)return;
+   const rows=checkArchive(doc);if(!readShelf()){backupStatus('현재 보관함을 확인할 수 없어 복원하지 않았어요.',true);return;}
+   backupPending={rows,chosen:new Set()};setDefaultArchiveSelection();refreshShelfBackup();backupStatus('복원할 작업을 골라주세요. 아직 아무것도 저장하지 않았어요.');
+  }catch(e){if(job===backupReadEpoch)backupStatus(e instanceof SyntaxError?'읽을 수 있는 백업 JSON이 아니에요.':e.message,true);}
+ });
+ $('shelf-backup-apply').addEventListener('click',()=>{
+  if(!backupPending||!readShelf()){refreshShelfBackup();return;}
+  const plan=readArchiveState(),rows=plan.candidates.filter(r=>backupPending.chosen.has(r.id));
+  if(!rows.length||rows.length>plan.space){refreshShelfBackup();backupStatus('보관함이 바뀌었어요. 지금 빈 칸에 맞춰 다시 골라주세요.',true);return;}
+  if(persistShelf([...rows,...shelf])){backupPending=null;renderShelf();backupStatus(`작업 ${rows.length}개를 추가했어요. 기존 작업은 그대로예요.`);}
+  else backupStatus('이 브라우저에 복원하지 못했어요. 현재 보관함은 바꾸지 않았어요.',true);
+ });
+ $('shelf-backup-cancel').addEventListener('click',()=>{backupReadEpoch++;backupPending=null;refreshShelfBackup();backupStatus('복원을 취소했어요.');});refreshShelfBackup();
+}
+
+/* Reusable exact colors sampled from art, never from the editor chrome. */
+const paletteSources={room:'현재 방',actor:'선택 캐릭터',drawing:'지금 그린 소품'};const paletteColumns=16,paletteCell=8;
+function paletteImagesFor(kind){
+ if(kind==='room')return [exportRoomComposition().composition];
+ if(kind==='actor')return [sourceFor(selected,'walk'),sourceFor(selected,'idle'),actionSheet(selected,'bow'),actionSheet(selected,'hop')];
+ if(kind==='drawing')return [paintPNGs(1)];
+ throw Error('알 수 없는 색상 범위예요.');
+}
+function samplePalette(kind){
+ const counts=new Map();
+ for(const image of paletteImagesFor(kind)){
+  const p=canvas(image.width,image.height),c=p.getContext('2d',{willReadFrequently:true});c.drawImage(image,0,0);const data=c.getImageData(0,0,p.width,p.height).data;
+  for(let i=0;i<data.length;i+=4)if(data[i+3]){const color=rgbid(data[i],data[i+1],data[i+2]);counts.set(color,(counts.get(color)||0)+1);}
+ }
+ const rows=[...counts].sort((a,b)=>b[1]-a[1]||a[0]-b[0]).map(([key,pixels],index)=>{
+  const rgb=[key>>16,(key>>8)&255,key&255],hex='#'+key.toString(16).padStart(6,'0').toUpperCase();return {hex,rgb,pixels,index,rect:[index%paletteColumns*paletteCell,Math.floor(index/paletteColumns)*paletteCell,paletteCell,paletteCell]};
+ });
+ return rows;
+}
+function paletteReview(kind){
+ const list=$('palette-colors'),tones=samplePalette(kind);list.replaceChildren();
+ for(const row of tones.slice(0,32)){
+  const sample=document.createElement('span');sample.className='palette-chip';sample.style.setProperty('--tone',row.hex);sample.title=row.hex;sample.setAttribute('role','img');sample.setAttribute('aria-label',row.hex);list.append(sample);
+ }
+ $('palette-count').textContent=tones.length?`${paletteSources[kind]} · ${tones.length}색${tones.length>32?' · 많이 쓰인 32색 미리보기':''}`:'그림에 사용할 색이 아직 없어요.';
+ $('palette-download').disabled=!tones.length;return tones;
+}
+function paletteFiles(kind){
+ const tones=samplePalette(kind);if(!tones.length)throw Error('아직 뽑을 색이 없어요.');
+ const strip=canvas(paletteColumns*paletteCell,Math.ceil(tones.length/paletteColumns)*paletteCell),c=strip.getContext('2d');for(const x of tones){c.fillStyle=x.hex;c.fillRect(...x.rect);}
+ const source=kind==='room'?scene.id:kind==='actor'?codeFor(selected,config[selected]):'drawing';
+ const name='dot-'+source+'-palette',json={schema:'dot-pixel-palette:v1',source:kind,id:source,order:'most frequent pixels first, then RGB',columns:paletteColumns,cellSize:[paletteCell,paletteCell],colors:tones};
+ const gpl=['GIMP Palette','Name: '+name,'Columns: '+paletteColumns,'# Exact RGB sampled from Dot Pixel Studio',...tones.map(r=>r.rgb.map(n=>String(n).padStart(3)).join(' ')+'\t'+r.hex.slice(1)),''].join('\n');
+ return {name,files:[['palette.png',pngBytes(strip)],['palette.gpl',utf.encode(gpl)],['palette.json',toJSON(json)]]};
+}
+function initPaletteExport(){
+ const select=$('palette-source');for(const [key,label] of Object.entries(paletteSources)){const o=document.createElement('option');o.value=key;o.textContent=label;select.append(o);}
+ const preview=()=>{paletteReview(select.value);$('palette-status').textContent='';};
+ $('palette-panel').addEventListener('toggle',()=>{if($('palette-panel').open)preview();});select.addEventListener('change',preview);$('palette-refresh').addEventListener('click',preview);
+ $('palette-download').addEventListener('click',()=>{
+  try{const result=paletteFiles(select.value);download(zip(result.files),result.name+'.zip');$('palette-status').textContent='PNG·GPL·JSON 팔레트 ZIP을 요청했어요.';}
+  catch(e){$('palette-status').textContent=e.message||'색상 파일을 만들지 못했어요.';}
+ });
 }
 
 </script></body></html>
