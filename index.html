@@ -59,13 +59,16 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
 .nav-grid canvas{display:block;margin-inline:auto;max-width:100%;width:100%;height:auto;image-rendering:pixelated;background:#3e3543;border:1px solid #7d6351}.nav-grid #nav-grid-status:empty{display:none}.nav-grid #nav-grid-note{font-size:11px;color:#7a604a}
 
 .frame-lab{border-top:1px solid #bca17e;margin-top:6px}.frame-lab .parts-inner{padding-inline:0}.frame-buttons{display:flex;align-items:center;gap:6px}.frame-buttons button{min-width:42px}.frame-buttons input{min-width:50px;flex:1;min-height:44px;accent-color:#386d66}.frame-buttons select{min-height:44px;font:inherit;font-size:12px;background:#f7eacb;color:#3c3229;border:1px solid #a38161;padding:4px 7px}.frame-lab #frame-count{font-size:11px;color:#765941;margin:3px 0 6px}
+
+.paint-stage{padding:7px;background:#705448;border:1px solid #493932;width:fit-content;margin:auto;max-width:100%;box-sizing:border-box}.paint-stage canvas{display:block;width:240px;max-width:100%;height:auto;image-rendering:pixelated;touch-action:none;cursor:crosshair}.paint-stage canvas:focus-visible{outline:2px solid #f2ce83;outline-offset:3px}.paint-colors{display:grid;grid-template-columns:repeat(6,minmax(32px,1fr));gap:3px;margin-bottom:7px}.paint-colors button{background:var(--paint-color);border:1px solid #6e544a;min-width:0;min-height:38px;box-shadow:inset 0 -2px #392a3b4f}.paint-colors button[aria-pressed=true]{outline:2px solid #f9e7b8;outline-offset:-5px;border-color:#44313c}.paint-tools{display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin:6px 0}.paint-tools label{font-size:11px;color:#674f3c}.paint-tools input[type=color],.paint-tools select{min-height:44px;box-sizing:border-box;border:1px solid #a58363;background:#f9edd1;color:#3c3229;padding:3px 6px;font:inherit;font-size:12px}.paint-tools button{font-size:12px;padding-inline:7px}.paint-tools [aria-pressed=true]{border-color:#577467;background:#cfdbc0;color:#235348}.paint-panel #paint-cursor{font-size:11px;color:#795c48}.paint-panel #paint-status:empty{display:none}
+.paint-panel button,.paint-panel select,.paint-panel input[type=color]{touch-action:manipulation}
 </style></head>
 <body>
 <main class="sheet">
   <noscript><p class="no-script">첨부 미리 보기에서는 실행되지 않을 수 있어요. HTML을 저장한 뒤 데스크톱 Chrome에서 열어주세요.</p></noscript>
   <header class="mast">
     <svg class="mark" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#a94f46" d="M2 5h20v14H2z"/><path fill="#f4d6a6" d="M4 7h16v2h-2v2h-2v2h-2v2h-4v-2H8v-2H6V9H4zM4 11h2v2H4zm14 0h2v2h-2zM4 16h5v1H4zm11 0h5v1h-5z"/></svg>
-    <div><p class="kicker">PIXEL ASSET STUDIO</p><h1>카이로소프트 스타일 도트 생성기</h1></div><span class="stamp">제작실 <b>24</b></span>
+    <div><p class="kicker">PIXEL ASSET STUDIO</p><h1>카이로소프트 스타일 도트 생성기</h1></div><span class="stamp">제작실 <b>26</b></span>
   </header>
   <p class="subtitle">우체국·꽃집·분식집·책방에서 캐릭터를 조합하고 직접 걸어보세요.</p>
   <nav class="quick-nav" aria-label="제작실 바로가기">
@@ -109,6 +112,17 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
         <label for="shelf-name">작업 이름 <span id="shelf-count"></span></label><input type="text" id="shelf-name" maxlength="36" placeholder="비워두면 테마 이름으로 저장">
         <div class="room-exports"><button type="button" class="primary" id="shelf-save">이 브라우저에 저장</button><button type="button" class="secondary" id="shelf-export">작업 JSON</button><button type="button" class="secondary" id="shelf-import">작업 불러오기</button><input type="file" id="shelf-file" accept=".json,application/json" hidden></div>
         <details class="recipe" id="recipe-panel"><summary>작업 링크 <span>파일 없이 다른 브라우저에서 열기</span></summary><div class="parts-inner"><p>링크를 가진 사람은 현재 방 배치와 두 캐릭터 조합을 열 수 있어요. 작업 이름·저장 목록과 캐릭터의 현재 위치는 담지 않아요.</p><button type="button" class="secondary" id="recipe-make">현재 작업 링크 만들기</button><div id="recipe-out" hidden><label for="recipe-field" class="sr-only">현재 작업 링크</label><input type="url" id="recipe-field" readonly><button type="button" id="recipe-copy" class="secondary">링크 복사</button></div><p id="recipe-status" role="status"></p></div></details><p id="shelf-status" role="status"></p><div id="shelf-entries"></div></div>
+      </details>
+      <details class="prop-controls paint-panel" id="paint-panel"><summary>소품 그리기 <span>24×24 도트 · 투명 PNG</span></summary>
+        <div class="props-inner"><p id="paint-guide">빈 칸에 그리거나 밑그림을 불러오세요. 마우스와 손가락을 쓰거나, 그림에 초점을 둔 뒤 방향키로 이동하고 스페이스로 그릴 수 있어요.</p>
+        <div class="paint-stage"><canvas id="paint-canvas" width="240" height="240" tabindex="0" aria-label="소품 그림판 24 × 24" aria-describedby="paint-guide paint-cursor"></canvas></div>
+        <p id="paint-cursor" aria-live="off"></p><div class="paint-colors" id="paint-colors" aria-label="색 팔레트"></div>
+        <div class="paint-tools"><label for="paint-ink">직접 고르기</label><input type="color" id="paint-ink"><button type="button" class="secondary" data-paint-mode="draw" aria-pressed="true">그리기</button><button type="button" class="secondary" data-paint-mode="erase" aria-pressed="false">지우개</button></div>
+        <div class="paint-tools"><button type="button" class="secondary" id="paint-undo" disabled>되돌리기</button><button type="button" class="secondary" id="paint-redo" disabled>다시 실행</button><button type="button" class="secondary" id="paint-clear">비우기</button></div>
+        <div class="paint-tools"><label class="sr-only" for="paint-template">밑그림 선택</label><select id="paint-template"></select><button type="button" class="secondary" id="paint-apply-template">밑그림 적용</button></div>
+        <div class="paint-tools"><label class="sr-only" for="paint-scale">PNG 크기</label><select id="paint-scale"><option value="1">24×24 원본</option><option value="3">72×72 확대</option></select><button type="button" class="primary" id="paint-download" disabled>투명 PNG</button></div>
+        <div class="paint-tools"><button type="button" class="secondary" id="paint-save-json">그림 JSON</button><button type="button" class="secondary" id="paint-open-file">그림 불러오기</button><input type="file" id="paint-file" accept="image/png,.png,.json,application/json" hidden></div>
+        <p id="paint-status" role="status"></p><p>방의 소품은 바뀌지 않아요. 다시 편집하려면 그림 JSON이나 투명 PNG를 저장하세요.</p></div>
       </details>
       <details class="prop-controls" id="tile-panel"><summary>바닥 타일 <span>3×3 반복 · 투명 타일 ZIP</span></summary>
         <div class="props-inner"><h3 id="tile-name"></h3><p>선택한 테마의 바닥 타일 3종을 뽑아요. 방 그림 자체는 바뀌지 않아요.</p><div id="tile-patterns" class="segments"></div>
@@ -493,7 +507,7 @@ for(const b of moveButtons){
   b.addEventListener('click',ev=>{if(ev.detail===0){inputStart(b.dataset.move);inputStop();}});
   b.addEventListener('contextmenu',ev=>ev.preventDefault());
 }
-window.addEventListener('keydown',ev=>{if(ev.altKey||ev.ctrlKey||ev.metaKey||ev.target.matches('input,textarea,select,[contenteditable]'))return;const k=ev.key.length===1?ev.key.toLowerCase():ev.key;const d=mapping[k];if(!moves.has(d))return;ev.preventDefault();if(keys.has(k))return;keys.set(k,d);inputStart(d);});
+window.addEventListener('keydown',ev=>{if(ev.altKey||ev.ctrlKey||ev.metaKey||ev.target.matches('input,textarea,select,[contenteditable]')||ev.target.closest('#paint-panel'))return;const k=ev.key.length===1?ev.key.toLowerCase():ev.key;const d=mapping[k];if(!moves.has(d))return;ev.preventDefault();if(keys.has(k))return;keys.set(k,d);inputStart(d);});
 window.addEventListener('keyup',ev=>{const k=ev.key.length===1?ev.key.toLowerCase():ev.key;if(keys.delete(k))inputStop();});
 window.addEventListener('blur',clearInput);document.addEventListener('visibilitychange',clearInput);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');let motionExplicit=false;
@@ -655,7 +669,7 @@ async function init(){
     ...models.flatMap(m=>hats.flatMap(([hat])=>hairs.map(([hair])=>Promise.all(['walk','idle'].map(kind=>decode(DATA.art[m][hat][hair][kind]))).then(([walk,idle])=>{decoded[m][hat][hair]={walk,idle};})))),
     ...models.flatMap(m=>Object.entries(DATA.parts[m]).flatMap(([category,styles])=>Object.entries(styles).map(([style,frames])=>Promise.all(frames.map(decode)).then(ims=>{decodedParts[m][category][style]=ims;}))))
   ]);
-  addControls();switchTheme(initialTheme);renderSelection();initDraftUI();initActions();initRoomPackage();initShelf();initDye();initFloorTiles();initGameKit();initGIF();initDemo();initQuickNav();initRoomMood();initLooks();initAtlas();initRecipe();initNavGrid();initFrameLab();lastTick=performance.now();requestAnimationFrame(loop);
+  addControls();switchTheme(initialTheme);renderSelection();initDraftUI();initActions();initRoomPackage();initShelf();initDye();initFloorTiles();initGameKit();initGIF();initDemo();initQuickNav();initRoomMood();initLooks();initAtlas();initRecipe();initNavGrid();initFrameLab();initPaint();initPaintFiles();lastTick=performance.now();requestAnimationFrame(loop);
 }
 init().catch(e=>{console.error(e);setStatus('미리보기를 열지 못했어요. 이 파일을 웹 브라우저에서 열어주세요.',true);});
 
@@ -1501,6 +1515,167 @@ function initFrameLab(){
  $('frame-prev').addEventListener('click',()=>{syncFrameLab();scrubIndex--;updateFrameLab();drawPoses();});
  $('frame-next').addEventListener('click',()=>{syncFrameLab();scrubIndex++;updateFrameLab();drawPoses();});
  $('frame-download').addEventListener('click',()=>exportAction(exportFramePNG));updateFrameLab();
+}
+
+/* Independent 24x24 pixel artwork. No original scene asset is changed. */
+const paintSize=24,paintViewport=240,paintCell=10;
+const paintColors=[['짙은 밤색','#44313c'],['나무색','#a36f54'],['황금색','#e4b977'],['종이색','#fff0c8'],['산호색','#c26b67'],['자두색','#915775'],['풀색','#5f8872'],['민트색','#91b093'],['물빛','#57849b'],['하늘색','#a9c7ca'],['회색','#776778'],['빛색','#f5d591']];
+const paintTemplates={crate:'책 상자',plant:'잎 화분',envelope:'편지 묶음'};
+let paintPixels=Array(576).fill(null),paintInk=paintColors[0][1],paintMode='draw',paintTrail=null,paintCursor=[11,11];
+let paintUndo=[],paintRedo=[];
+function paintMessage(s){$('paint-status').textContent=s;}
+function paintIndex(x,y){return y*paintSize+x;}
+function paintRender(){
+ const node=$('paint-canvas'),c=node.getContext('2d');c.clearRect(0,0,paintViewport,paintViewport);
+ for(let y=0;y<paintSize;y++)for(let x=0;x<paintSize;x++){
+  c.fillStyle=paintPixels[paintIndex(x,y)]||(((x>>1)+(y>>1))%2?'#e2caaa':'#f6e6c8');c.fillRect(x*paintCell,y*paintCell,paintCell,paintCell);
+ }
+ c.fillStyle='#7a594528';for(let i=1;i<paintSize;i++){c.fillRect(i*paintCell,0,1,paintViewport);c.fillRect(0,i*paintCell,paintViewport,1);}
+ if(document.activeElement===node){const [x,y]=paintCursor;c.fillStyle='#422e38';c.fillRect(x*paintCell,y*paintCell,paintCell,2);c.fillRect(x*paintCell,(y+1)*paintCell-2,paintCell,2);c.fillRect(x*paintCell,y*paintCell,2,paintCell);c.fillRect((x+1)*paintCell-2,y*paintCell,2,paintCell);c.strokeStyle='#fff1c4';c.strokeRect(x*paintCell+1.5,y*paintCell+1.5,7,7);}
+ $('paint-undo').disabled=!paintUndo.length;$('paint-redo').disabled=!paintRedo.length;$('paint-download').disabled=!paintPixels.some(Boolean);
+ $('paint-cursor').textContent=`가로 ${paintCursor[0]+1} · 세로 ${paintCursor[1]+1}`;
+}
+function paintStep(before){
+ if(before.every((v,i)=>v===paintPixels[i]))return false;
+ paintUndo.push(before);if(paintUndo.length>40)paintUndo.shift();paintRedo=[];paintRender();return true;
+}
+function paintSetMode(m){paintMode=m;for(const b of document.querySelectorAll('[data-paint-mode]'))b.setAttribute('aria-pressed',b.dataset.paintMode===m);}
+function paintPick(ink){paintInk=ink;$('paint-ink').value=ink;paintSetMode('draw');for(const b of $('paint-colors').children)b.setAttribute('aria-pressed',b.value===ink);}
+function paintPoint(x,y){paintPixels[paintIndex(x,y)]=paintMode==='erase'?null:paintInk;}
+function paintLine(ax,ay,bx,by){
+ let dx=Math.abs(bx-ax),dy=-Math.abs(by-ay),sx=ax<bx?1:-1,sy=ay<by?1:-1,e=dx+dy;
+ for(;;){paintPoint(ax,ay);if(ax===bx&&ay===by)break;const q=2*e;if(q>=dy){e+=dy;ax+=sx;}if(q<=dx){e+=dx;ay+=sy;}}
+}
+function coordinatesForPaint(e){
+ const bounds=$('paint-canvas').getBoundingClientRect(),x=(e.clientX-bounds.left)/bounds.width,y=(e.clientY-bounds.top)/bounds.height;
+ return x<0||x>=1||y<0||y>=1?null:[Math.floor(x*paintSize),Math.floor(y*paintSize)];
+}
+function finishPaint(e){
+ if(!paintTrail||e.pointerId!==paintTrail.id)return;
+ const {before}=paintTrail;paintTrail=null;paintStep(before);paintRender();
+}
+function paintTemplate(name){
+ const x=canvas(24,24),cx=x.getContext('2d',{willReadFrequently:true});
+ function poly(color,points){for(let y=0;y<24;y++)for(let x=0;x<24;x++){
+   let inside=false;for(let i=0,j=points.length-1;i<points.length;j=i++){
+    const [ax,ay]=points[i],[bx,by]=points[j];if((ay>y+.5)!==(by>y+.5)&&x+.5<(bx-ax)*(y+.5-ay)/(by-ay)+ax)inside=!inside;
+   }
+   if(inside){cx.fillStyle=color;cx.fillRect(x,y,1,1);}
+ }}
+ if(name==='crate'){
+  poly('#44313c',[[3,10],[13,5],[22,10],[22,16],[12,22],[3,17]]);poly('#e4b977',[[4,10],[13,6],[21,10],[12,15]]);poly('#a36f54',[[4,11],[12,16],[12,21],[4,16]]);poly('#78514a',[[13,15],[21,11],[21,16],[13,20]]);poly('#885b56',[[6,10],[13,7],[19,10],[12,13]]);
+  poly('#915775',[[7,9],[9,8],[14,11],[12,12]]);poly('#91b093',[[10,8],[12,7],[17,10],[15,11]]);poly('#f5d591',[[13,8],[15,7],[19,9],[17,10]]);
+ }else if(name==='plant'){
+  poly('#44313c',[[5,14],[12,11],[20,14],[18,21],[12,23],[7,21]]);poly('#a36f54',[[6,15],[12,18],[19,15],[17,21],[12,22],[8,20]]);poly('#c26b67',[[5,14],[12,12],[19,14],[12,17]]);poly('#5f4a48',[[7,14],[12,13],[17,14],[12,16]]);
+  cx.fillStyle='#668773';cx.fillRect(11,7,2,8);poly('#91b093',[[5,5],[10,6],[13,11],[7,10]]);poly('#5f8872',[[11,9],[14,5],[19,4],[18,9],[14,12]]);poly('#91b093',[[11,7],[9,4],[11,1],[14,3],[15,6],[12,9]]);
+ }else{
+  poly('#44313c',[[3,11],[14,5],[22,9],[22,17],[12,23],[3,18]]);poly('#b38d73',[[4,13],[12,18],[21,13],[21,17],[12,22],[4,17]]);poly('#d8b396',[[4,13],[14,7],[21,12],[12,17]]);poly('#a36f54',[[4,12],[14,6],[21,10],[21,13],[12,18],[4,14]]);poly('#fff0c8',[[4,12],[14,6],[21,10],[12,16]]);poly('#caa283',[[5,12],[12,13],[20,10],[15,15],[12,16]]);poly('#c26b67',[[11,11],[13,10],[15,12],[12,13]]);
+ }
+ const raw=cx.getImageData(0,0,24,24).data;return Array.from({length:576},(_,i)=>raw[4*i+3]?'#'+[...raw.slice(4*i,4*i+3)].map(x=>x.toString(16).padStart(2,'0')).join(''):null);
+}
+function paintPNGs(scale){
+ const out=canvas(paintSize*scale,paintSize*scale),c=out.getContext('2d');
+ for(let y=0;y<paintSize;y++)for(let x=0;x<paintSize;x++)if(paintPixels[paintIndex(x,y)]){c.fillStyle=paintPixels[paintIndex(x,y)];c.fillRect(x*scale,y*scale,scale,scale);}
+ return out;
+}
+function initPaint(){
+ const node=$('paint-canvas'),panel=$('paint-panel');
+ // A completed tap after a drawing gesture must work even when touch click synthesis is suppressed.
+ let buttonTap=null,lastTouchButton=null,lastTouchAt=0;
+ panel.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(e.pointerType==='touch'&&b&&!b.disabled)buttonTap={b,id:e.pointerId,x:e.clientX,y:e.clientY};});
+ panel.addEventListener('pointercancel',e=>{if(buttonTap?.id===e.pointerId)buttonTap=null;});
+ panel.addEventListener('pointerup',e=>{
+  const tap=buttonTap;if(!tap||tap.id!==e.pointerId)return;buttonTap=null;
+  if(tap.b!==document.elementFromPoint(e.clientX,e.clientY)?.closest('button')||Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>9||tap.b.disabled)return;
+  lastTouchButton=tap.b;lastTouchAt=performance.now();e.preventDefault();tap.b.click();
+ });
+ panel.addEventListener('click',e=>{if(e.isTrusted&&e.detail>0&&e.target.closest('button')===lastTouchButton&&performance.now()-lastTouchAt<600){e.preventDefault();e.stopImmediatePropagation();}},true);
+ for(const [label,color] of paintColors){const b=document.createElement('button');b.type='button';b.title=label;b.value=color;b.setAttribute('aria-label',label+' '+color);b.style.setProperty('--paint-color',color);b.addEventListener('click',()=>paintPick(color));$('paint-colors').append(b);}
+ for(const [id,label] of Object.entries(paintTemplates)){const option=document.createElement('option');option.value=id;option.textContent=label;$('paint-template').append(option);}
+ for(const b of document.querySelectorAll('[data-paint-mode]'))b.addEventListener('click',()=>paintSetMode(b.dataset.paintMode));
+ $('paint-ink').addEventListener('input',e=>paintPick(e.target.value));paintPick(paintInk);
+ node.addEventListener('pointerdown',e=>{
+  if(e.button!==0||paintTrail)return;const pt=coordinatesForPaint(e);if(!pt)return;node.focus({preventScroll:true});if(e.pointerType!=='touch')node.setPointerCapture(e.pointerId);paintTrail={id:e.pointerId,before:paintPixels.slice(),last:pt};paintCursor=pt;paintPoint(...pt);paintRender();
+ });
+ node.addEventListener('pointermove',e=>{
+  if(!paintTrail||paintTrail.id!==e.pointerId)return;
+  const events=e.getCoalescedEvents?.()||[];
+  for(const sample of events.length?events:[e]){const pt=coordinatesForPaint(sample);if(!pt){paintTrail.last=null;continue;}paintLine(...(paintTrail.last||pt),...pt);paintCursor=pt;paintTrail.last=pt;}
+  paintRender();
+ });
+ for(const event of ['pointerup','pointercancel','lostpointercapture'])node.addEventListener(event,finishPaint);
+ node.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  const map={ArrowLeft:[-1,0],ArrowUp:[0,-1],ArrowRight:[1,0],ArrowDown:[0,1]};
+  if(!Object.hasOwn(map,e.key)&&e.key!==' '&&e.key!=='Enter')return;
+  e.preventDefault();e.stopPropagation();
+  if(Object.hasOwn(map,e.key)){paintCursor=paintCursor.map((p,i)=>Math.max(0,Math.min(paintSize-1,p+map[e.key][i])));paintRender();}
+  else{const before=paintPixels.slice();paintPoint(...paintCursor);paintStep(before);paintRender();}
+ });
+ for(const event of ['focus','blur'])node.addEventListener(event,paintRender);
+ $('paint-undo').addEventListener('click',()=>{if(paintTrail||!paintUndo.length)return;paintRedo.push(paintPixels);paintPixels=paintUndo.pop();paintRender();paintMessage('한 단계 되돌렸어요.');});
+ $('paint-redo').addEventListener('click',()=>{if(paintTrail||!paintRedo.length)return;paintUndo.push(paintPixels);paintPixels=paintRedo.pop();paintRender();paintMessage('되돌리기를 취소했어요.');});
+ $('paint-apply-template').addEventListener('click',()=>{if(paintTrail)return;const id=$('paint-template').value;if(!Object.hasOwn(paintTemplates,id))return;const before=paintPixels;paintPixels=paintTemplate(id);paintStep(before);paintMessage(paintTemplates[id]+' 밑그림을 불러왔어요. 이전 그림은 되돌리기로 복원할 수 있어요.');});
+ $('paint-clear').addEventListener('click',()=>{if(paintTrail)return;const before=paintPixels;paintPixels=Array(576).fill(null);if(paintStep(before))paintMessage('그림을 비웠어요. 되돌릴 수 있어요.');});
+ $('paint-download').addEventListener('click',()=>{const scale=Number($('paint-scale').value);if(![1,3].includes(scale)||!paintPixels.some(Boolean))return;try{download(new Blob([pngBytes(paintPNGs(scale))],{type:mimePNG}),`dot-prop-${24*scale}px.png`);paintMessage(`${24*scale} × ${24*scale} 투명 PNG를 요청했어요.`);}catch(e){console.error(e);paintMessage('PNG를 만들지 못했어요.');}});
+ paintRender();
+}
+
+/* Local prop files. Loaded pixels never replace the original room assets. */
+const propProjectType='dot-pixel-prop:v1';let paintLoadEpoch=0;
+function paintDocument(){return {schema:propProjectType,size:[24,24],pixels:paintPixels.slice()};}
+function parsePaintDoc(doc){
+ if(!doc||doc.schema!==propProjectType||!Array.isArray(doc.size)||doc.size.length!==2||doc.size[0]!==24||doc.size[1]!==24||!Array.isArray(doc.pixels)||doc.pixels.length!==576||doc.pixels.some(v=>v!==null&&(typeof v!=='string'||!/^#[0-9A-Fa-f]{6}$/.test(v))))throw Error('소품 그림판의 24×24 JSON이 아니에요.');
+ return doc.pixels.map(v=>v===null?null:v.toLowerCase());
+}
+function preparePngSize(bytes){
+ const sig=[137,80,78,71,13,10,26,10];
+ if(bytes.length<33||!sig.every((v,i)=>bytes[i]===v)||!['I','H','D','R'].every((v,i)=>bytes[12+i]===v.charCodeAt(0)))throw Error('PNG 파일을 확인해주세요.');
+ const d=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),w=d.getUint32(16),h=d.getUint32(20);
+ if(d.getUint32(8)!==13||w!==h||![24,72].includes(w))throw Error('24×24 또는 픽셀을 3배로 늘린 72×72 정사각 PNG만 열 수 있어요.');
+ // Reject animated PNG rather than silently choosing one of its frames.
+ for(let at=8;at+12<=bytes.length;){
+  const len=d.getUint32(at),type=String.fromCharCode(...bytes.subarray(at+4,at+8));
+  if(len>bytes.length-at-12)throw Error('PNG 파일을 읽을 수 없어요.');
+  if(type==='acTL')throw Error('움직이는 PNG는 그리기 파일로 열 수 없어요.');
+  if(type==='IEND')break;at+=len+12;
+ }
+ return w;
+}
+async function readPaintPng(source){
+ const bytes=new Uint8Array(await source.arrayBuffer()),w=preparePngSize(bytes),url=URL.createObjectURL(new Blob([bytes],{type:mimePNG}));
+ try{
+  const image=await decode(url);if(image.naturalWidth!==w||image.naturalHeight!==w)throw Error('PNG 크기를 확인해주세요.');
+  const cv=canvas(w,w),c=cv.getContext('2d',{willReadFrequently:true});c.drawImage(image,0,0);const raw=c.getImageData(0,0,w,w).data,scale=w/24,out=[];
+  const at=(x,y)=>4*(y*w+x);
+  for(let y=0;y<24;y++)for(let x=0;x<24;x++){
+   const j=at(x*scale,y*scale),a=raw[j+3];if(a!==0&&a!==255)throw Error('반투명 픽셀은 지원하지 않아요. 완전히 투명하거나 불투명한 그림을 골라주세요.');
+   for(let v=0;v<scale;v++)for(let u=0;u<scale;u++){
+    const k=at(x*scale+u,y*scale+v);
+    if(raw[k+3]!==a||(a===255&&(raw[k]!==raw[j]||raw[k+1]!==raw[j+1]||raw[k+2]!==raw[j+2])))throw Error('72×72 PNG에서는 3×3 픽셀마다 같은 색이어야 해요.');
+   }
+   out.push(a?'#'+[...raw.slice(j,j+3)].map(v=>v.toString(16).padStart(2,'0')).join(''):null);
+  }
+  return out;
+ }finally{URL.revokeObjectURL(url);}
+}
+function initPaintFiles(){
+ $('paint-save-json').addEventListener('click',()=>{download(new Blob([toJSON(paintDocument())],{type:'application/json'}),'dot-prop-drawing.json');paintMessage('다시 편집할 수 있는 그림 JSON을 요청했어요.');});
+ $('paint-open-file').addEventListener('click',()=>$('paint-file').click());
+ $('paint-file').addEventListener('change',async e=>{
+  const file=e.target.files?.[0],stamp=++paintLoadEpoch;e.target.value='';if(!file)return;
+  const before=paintPixels.slice();
+  try{
+   const png=file.type===mimePNG||file.name.toLowerCase().endsWith('.png');
+   if(file.size>(png?128*1024:18*1024))throw Error('그림 파일이 너무 커요.');
+   let next;
+   if(png)next=await readPaintPng(file);
+   else{try{next=parsePaintDoc(JSON.parse(await file.text()));}catch(_){throw Error('이 그림판에서 저장한 JSON 파일로 다시 시도해주세요.');}}
+   if(stamp!==paintLoadEpoch)return;
+   if(paintTrail||before.some((v,i)=>v!==paintPixels[i]))throw Error('파일을 읽는 동안 그림이 바뀌었어요. 다시 열어주세요.');
+   paintPixels=next;paintStep(before);paintRender();paintMessage('그림을 불러왔어요. 이전 그림은 되돌리기로 복원할 수 있어요.');
+  }catch(error){if(stamp===paintLoadEpoch)paintMessage(error instanceof Error?error.message:'파일을 읽을 수 없었어요.');}
+ });
 }
 
 </script></body></html>
