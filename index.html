@@ -36,13 +36,17 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
 .project-shelf label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:7px}.project-shelf input[type=text]{width:100%;padding:6px 8px;height:44px;background:#fff9e7;border:1px solid #796659}.shelf-card{margin-top:7px;padding:7px;background:#efe1c7;border:1px solid var(--line)}.shelf-card strong,.shelf-card p{overflow-wrap:anywhere}.shelf-card p{margin:3px 0}.shelf-tools{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:6px}.shelf-tools button{font-size:12px}#shelf-status:empty{display:none}#shelf-status[data-error]{color:#963d37}.shelf-empty{margin-top:7px}
 
 #dye-panel p{font-size:12px;color:var(--muted)}#dye-status:empty{display:none}#dye-status[data-error]{color:#963d37}.dye-controls{display:flex;gap:4px;flex-wrap:wrap}.dye-controls input{height:44px;background:#fff9e7;border:1px solid #796659}.dye-controls input[type=color]{width:44px}.dye-controls input[type=text]{width:83px;font-family:ui-monospace,monospace;font-size:12px;padding:6px}.dye-controls button{font-size:11px;padding-inline:6px}
+
+#tile-name{font-size:14px}.tile-preview{background:#e9d9c0;border:1px solid var(--line);margin:7px 0;max-width:435px}.tile-preview canvas{display:block;width:100%;aspect-ratio:104/56}#tile-status:empty{display:none}
+
+.kit-line{margin-top:8px;padding-top:7px;border-top:1px dotted var(--line)}.kit-line button{font-size:12px}.kit-line p{margin:5px 0 0}
 </style></head>
 <body>
 <main class="sheet">
   <noscript><p class="no-script">첨부 미리 보기에서는 실행되지 않을 수 있어요. HTML을 저장한 뒤 데스크톱 Chrome에서 열어주세요.</p></noscript>
   <header class="mast">
     <svg class="mark" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#a94f46" d="M2 5h20v14H2z"/><path fill="#f4d6a6" d="M4 7h16v2h-2v2h-2v2h-2v2h-4v-2H8v-2H6V9H4zM4 11h2v2H4zm14 0h2v2h-2zM4 16h5v1H4zm11 0h5v1h-5z"/></svg>
-    <div><p class="kicker">PIXEL ASSET STUDIO</p><h1>카이로소프트 스타일 도트 생성기</h1></div><span class="stamp">제작실 <b>09</b></span>
+    <div><p class="kicker">PIXEL ASSET STUDIO</p><h1>카이로소프트 스타일 도트 생성기</h1></div><span class="stamp">제작실 <b>11</b></span>
   </header>
   <p class="subtitle">우체국·꽃집·분식집에서 캐릭터를 조합하고 직접 걸어보세요.</p>
   <div class="bench">
@@ -68,7 +72,7 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
       </details>
       <details class="prop-controls" id="room-export-panel"><summary>방 에셋 내보내기 <span>투명 PNG · 레이어 ZIP</span></summary>
         <div class="props-inner room-package"><p>현재 보이는 소품과 방을 투명 PNG로 뽑아요. ZIP에는 소품 없는 방, 개별 소품과 배치 JSON이 함께 들어 있어요. 캐릭터는 별도로 뽑아주세요.</p>
-        <div class="room-exports"><button type="button" class="secondary" id="room-export-preview">투명 미리보기</button><button type="button" class="secondary" id="room-png">완성 방 PNG</button><button type="button" class="primary" id="room-zip">방 에셋 ZIP</button></div><p id="room-export-status" role="status"></p>
+        <div class="room-exports"><button type="button" class="secondary" id="room-export-preview">투명 미리보기</button><button type="button" class="secondary" id="room-png">완성 방 PNG</button><button type="button" class="primary" id="room-zip">방 에셋 ZIP</button></div><div class="kit-line"><button type="button" class="secondary" id="game-kit">게임 에셋 묶음 ZIP</button><p>방·소품·캐릭터 둘의 4가지 동작·바닥 타일을 한 번에 받습니다.</p></div><p id="room-export-status" role="status"></p>
         <div id="room-export-thumb" hidden><canvas id="room-export-canvas" width="275" height="205" aria-label="투명 배경으로 내보낼 방"></canvas></div></div>
       </details>
       <details class="prop-controls" id="shelf-panel"><summary>작업 보관함 <span>캐릭터와 배치를 함께 저장</span></summary>
@@ -76,6 +80,11 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
         <label for="shelf-name">작업 이름 <span id="shelf-count"></span></label><input type="text" id="shelf-name" maxlength="36" placeholder="비워두면 테마 이름으로 저장">
         <div class="room-exports"><button type="button" class="primary" id="shelf-save">이 브라우저에 저장</button><button type="button" class="secondary" id="shelf-export">작업 JSON</button><button type="button" class="secondary" id="shelf-import">작업 불러오기</button><input type="file" id="shelf-file" accept=".json,application/json" hidden></div>
         <p id="shelf-status" role="status"></p><div id="shelf-entries"></div></div>
+      </details>
+      <details class="prop-controls" id="tile-panel"><summary>바닥 타일 <span>3×3 반복 · 투명 타일 ZIP</span></summary>
+        <div class="props-inner"><h3 id="tile-name"></h3><p>선택한 테마의 바닥 타일 3종을 뽑아요. 방 그림 자체는 바뀌지 않아요.</p><div id="tile-patterns" class="segments"></div>
+        <div class="tile-preview"><canvas id="tile-grid" width="104" height="56" aria-label="바닥 타일 아홉 칸 반복 미리보기"></canvas></div>
+        <button type="button" class="primary" id="tile-export">바닥 타일 ZIP</button><p id="tile-status" role="status"></p></div>
       </details>
     </section>
     <section class="panel actor-panel" aria-labelledby="actor-title">
@@ -291,7 +300,7 @@ function switchTheme(id){
   if(!roomSessions[id])roomSessions[id]={layout:new Map(),history:[],visible:new Set(scene.props.map(p=>p.id))};
   const session=roomSessions[id];layout=session.layout;layoutHistory=session.history;visible=session.visible;
   ({base,layers}=decodedRooms[id]);propNames=Object.fromEntries(scene.props.map(p=>[p.id,p.label]));selectedProp=scene.primary;
-  clearRoomExportPreview();$('theme-title').textContent=scene.title;document.querySelectorAll('[data-theme]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.theme===id));
+  clearRoomExportPreview();renderFloorTiles();$('theme-title').textContent=scene.title;document.querySelectorAll('[data-theme]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.theme===id));
   renderPropControls();reset();roomStatus('');updateRoomUI();drawRoom();
 }
 function moveProp(u,v){
@@ -364,12 +373,12 @@ function drawPlacement(){
   const points=[project(u,v),project(u+w,v),project(u+w,v+h),project(u,v+h)];
   const valid=!ghost||!validPlacement(selectedProp,u,v);ctx.save();ctx.beginPath();points.forEach(([a,b],i)=>i?ctx.lineTo(a+.5,b+.5):ctx.moveTo(a+.5,b+.5));ctx.closePath();ctx.fillStyle=valid?'#84a58355':'#9d4a415e';ctx.fill();ctx.strokeStyle=valid?'#fbed9d':'#f2aba6';ctx.lineWidth=1;ctx.setLineDash([3,2]);ctx.stroke();ctx.restore();
 }
-function drawOccludedActor(m,a,x,y,shown){
+function drawOccludedActor(m,a,x,y,shown,forced){
     const l=x-17,t=y-38,depth=a.u+a.v;
     tc.clearRect(0,0,34,44);tc.globalCompositeOperation='source-over';
-    const action=roomActionFrame(m);
+    const action=forced||roomActionFrame(m);
     const kind=a.moving?'walk':'idle'; const col=a.moving?a.walk:(reduced.matches?0:(tick>>2)%4);
-    if(action)drawCell(tc,actionSheet(m,action.kind),dirs.indexOf(a.dir),action.col);
+    if(action)drawCell(tc,isAction(action.kind)?actionSheet(m,action.kind):sourceFor(m,action.kind),dirs.indexOf(a.dir),action.col);
     else drawCell(tc,sourceFor(m,kind),dirs.indexOf(a.dir),col);
     tc.globalCompositeOperation='destination-out';
     for(const {im,rect:[px,py,w,h],footprint:[u,v,pw,ph]} of shown){
@@ -584,7 +593,7 @@ async function init(){
     ...models.flatMap(m=>hats.flatMap(([hat])=>hairs.map(([hair])=>Promise.all(['walk','idle'].map(kind=>decode(DATA.art[m][hat][hair][kind]))).then(([walk,idle])=>{decoded[m][hat][hair]={walk,idle};})))),
     ...models.flatMap(m=>Object.entries(DATA.parts[m]).flatMap(([category,styles])=>Object.entries(styles).map(([style,frames])=>Promise.all(frames.map(decode)).then(ims=>{decodedParts[m][category][style]=ims;}))))
   ]);
-  addControls();switchTheme(initialTheme);renderSelection();initDraftUI();initActions();initRoomPackage();initShelf();initDye();lastTick=performance.now();requestAnimationFrame(loop);
+  addControls();switchTheme(initialTheme);renderSelection();initDraftUI();initActions();initRoomPackage();initShelf();initDye();initFloorTiles();initGameKit();lastTick=performance.now();requestAnimationFrame(loop);
 }
 init().catch(e=>{console.error(e);setStatus('미리보기를 열지 못했어요. 이 파일을 웹 브라우저에서 열어주세요.',true);});
 
@@ -936,5 +945,91 @@ function initDye(){
  $('dye-apply').addEventListener('click',apply);code.addEventListener('keydown',e=>{if(e.key==='Enter')apply();});
  $('dye-reset').addEventListener('click',()=>{config[selected].customCoat=null;renderSelection();dyeMessage('옷을 선택했던 기본 팔레트로 되돌렸어요.');});
 }
+
+/* Isometric floor diamonds use inverse coordinates with half-open edges. */
+const tilePalettes={
+  'post-office':{name:'우체국 나뭇결',joint:'9c6a58',light:'edb889',shade:'ba825e',colors:['c9956c','d6a577','bf855f']},
+  'flower-shop':{name:'꽃집의 정원석',joint:'697e6d',light:'c8ceb0',shade:'829d84',colors:['9aaa91','acbb9e','8ea48b']},
+  'snack-bar':{name:'분식집 테라코타',joint:'9d6453',light:'ebbd90',shade:'b47f5f',colors:['c88d69','dca879','bb835f']}
+};
+const patternChoices={plain:'기본',checked:'교차',mixed:'혼합'};
+let tilePattern='checked';
+const tileCache=new Map();
+const sampleUV=(x,y)=>{const dx=(x+.5-16)/16,dy=(y+.5)/8;return [(dx+dy)/2,(dy-dx)/2];};
+const noise=(x,y,v)=>{let a=(x*700477+y*98953+v*2039441)|0;a^=a>>>11;a=Math.imul(a,2654435761);return (a>>>0)%97;};
+function tileArt(theme){
+ if(tileCache.has(theme))return tileCache.get(theme);
+ const p=tilePalettes[theme], atlas=canvas(96,16),cx=atlas.getContext('2d'),im=cx.createImageData(96,16),px=im.data;
+ for(let t=0;t<3;t++)for(let y=0;y<16;y++)for(let x=0;x<32;x++){
+   const [u,v]=sampleUV(x,y);if(u<0||v<0||u>=1||v>=1)continue;
+   let base=p.colors[t];const edge=Math.min(u,v,1-u,1-v),a=noise(x,y,t),b=noise(Math.floor(u*24),Math.floor(v*22),t);
+   if(edge<.044)base=p.joint;
+   else if(edge<.085&&(u<.12||v<.12))base=p.light;
+   else if(theme==='post-office'&&((Math.floor(v*11)%5===2&&a<65)||(b<4)))base=a<23?p.light:p.shade;
+   else if(theme==='flower-shop'&&(a<10||b<6))base=a%3===0?p.light:p.shade;
+   else if(theme==='snack-bar'&&((a<5)||(t===2&&Math.hypot(u-.5,v-.5)<.11)))base=a<18?p.shade:p.light;
+   const index=(y*96+t*32+x)*4,out=rgb(base);px[index]=out[0];px[index+1]=out[1];px[index+2]=out[2];px[index+3]=255;
+ }
+ cx.putImageData(im,0,0);const result={atlas,palette:p};tileCache.set(theme,result);return result;
+}
+function sampleTiles(theme,pattern){
+ const {atlas}=tileArt(theme), grid=canvas(104,56),cx=grid.getContext('2d');cx.imageSmoothingEnabled=false;
+ const cells=[];
+ for(let v=0;v<3;v++)for(let u=0;u<3;u++){
+  const tile=pattern==='plain'?0:pattern==='checked'?(u+v)%2:(u*7+v*5+u*v)%3;
+  const x=52+16*(u-v),y=4+8*(u+v);cells.push({u,v,tile,positionPx:[x,y]});cx.drawImage(atlas,32*tile,0,32,16,x-16,y,32,16);
+ }
+ return {grid,cells};
+}
+function tileMessage(note){$('tile-status').textContent=note;}
+function renderFloorTiles(){
+ const {palette}=tileArt(scene.id),{grid}=sampleTiles(scene.id,tilePattern), cx=$('tile-grid').getContext('2d');cx.clearRect(0,0,104,56);cx.drawImage(grid,0,0);
+ $('tile-name').textContent=palette.name;document.querySelectorAll('[data-tile-pattern]').forEach(button=>button.setAttribute('aria-pressed',button.dataset.tilePattern===tilePattern));
+}
+function exportTiles(){
+ const id=scene.id,{atlas,palette}=tileArt(id),{grid,cells}=sampleTiles(id,tilePattern);
+ const file='floor-atlas.png',preview='repeat-3x3.png';
+ const manifest={schema:'dot-pixel-isometric-floors:v1',theme:id,name:palette.name,art:'Original repeatable floor texture variations, independent of the approved room bitmap.',tileSize:[32,16],atlasSize:[96,16],projection:{axisU:[16,8],axisV:[-16,8],tileTopPivotPx:[16,0],alpha:'binary 0 or 255',origin:'top-left'},atlas:file,tiles:[0,1,2].map((id)=>({id,rect:[32*id,0,32,16]})),preview:{file:preview,pattern:tilePattern,gridSize:[3,3],originPx:[52,4],cells},palette:paletteOf([atlas])};
+ download(zip([[file,pngBytes(atlas)],[preview,pngBytes(grid)],['tile-manifest.json',toJSON(manifest)]]),id+'-floor-tiles.zip');
+}
+function initFloorTiles(){
+ for(const [id,label] of Object.entries(patternChoices)){const b=document.createElement('button');b.type='button';b.dataset.tilePattern=id;b.textContent=label;b.addEventListener('click',()=>{tilePattern=id;renderFloorTiles();tileMessage('');});$('tile-patterns').append(b);}
+ $('tile-export').addEventListener('click',()=>{try{exportTiles();tileMessage('타일 ZIP 다운로드를 요청했어요.');}catch(e){console.error(e);tileMessage('타일 파일을 만들지 못했어요.');}});
+ renderFloorTiles();
+}
+
+/* A project-scale, deterministic set of engine-neutral art assets and metadata. */
+function kitActor(model){
+ const id=codeFor(model,config[model]),actor=controlled[model], [x,y]=project(actor.u,actor.v), files=[], modes={};
+ for(const kind of ['walk','idle',...Object.keys(actionMotions)]){
+  const action=actionMotions[kind], n=action?action.poseY.length:kind==='walk'?12:4, fps=action?action.fps:kind==='walk'?14:3.5;
+  const file=`actors/${model}/${kind}.png`, source=action?actionSheet(model,kind):sourceFor(model,kind);files.push([file,pngBytes(source)]);
+  modes[kind]={file,fps,loop:!action,atlasSize:[n*34,176],frames:dirs.flatMap((direction,row)=>Array.from({length:n},(_,f)=>({direction,index:f,rect:[f*34,row*44,34,44],...(kind==='walk'?{feet:DATA.feet[direction][f]}:kind==='hop'?{liftPx:-action.poseY[f]}:{})})))};
+ }
+ return {manifest:{model,code:id,active:model===selected,appearance:{...config[model]},worldUV:[actor.u,actor.v],worldPx:[x,y],facing:actor.dir,frameSize:[34,44],pivot:[17,38],directionRows:dirs,motions:modes},files};
+}
+function kitScene(){
+ const sceneLayout=layoutData(),{shell,composition}=exportRoomComposition(),stage=canvas(275,205),cx=stage.getContext('2d'),props=placedProps(true);
+ cx.drawImage(composition,0,0);
+ for(const [m,a] of Object.entries(controlled).sort((a,b)=>(a[1].u+a[1].v)-(b[1].u+b[1].v))){
+  const [x,y]=project(a.u,a.v);drawOccludedActor(m,a,x,y,props,{kind:'idle',col:0});cx.drawImage(tmp,x-17,y-38);
+ }
+ const fileMap={shell:'stage/room-shell.png',assembled:'stage/room.png',standingPreview:'stage/standing-preview.png',layout:'stage/room-layout.json'};
+ const adjusted={...sceneLayout,props:sceneLayout.props.map(p=>({...p,file:'stage/'+p.file}))};
+ const files=[[fileMap.shell,pngBytes(shell)],[fileMap.assembled,pngBytes(composition)],[fileMap.standingPreview,pngBytes(stage)],[fileMap.layout,toJSON(sceneLayout)],...scene.props.map(p=>['stage/'+p.id+'.png',decodeBytes(p.png)])];
+ return {manifest:{...fileMap,id:scene.id,name:scene.label,metadataPathsAreRelativeToKitRoot:true,layoutPathsAreRelativeToLayoutFolder:true,dimensions:[275,205],floorSizeUV:scene.floor,originPx:scene.origin,axisU:[16,8],axisV:[-16,8],props:adjusted.props,depthOrderBackToFront:sceneLayout.propDepthOrderBackToFront},files};
+}
+function kitTiles(){
+ const d=tileArt(scene.id),r=sampleTiles(scene.id,tilePattern);
+ return {manifest:{atlas:'tiles/floor-atlas.png',repeatPreview:'tiles/repeat-3x3.png',name:d.palette.name,tileSize:[32,16],tileTopPivotPx:[16,0],axisU:[16,8],axisV:[-16,8],rects:[0,1,2].map(id=>[id*32,0,32,16]),previewPattern:tilePattern},files:[['tiles/floor-atlas.png',pngBytes(d.atlas)],['tiles/repeat-3x3.png',pngBytes(r.grid)]]};
+}
+const KIT_README=`도트 생성기 게임 에셋 팩\n\nmanifest.json이 전체 파일의 목록과 좌표를 담고 있습니다. stage/room.png는 현재 방과 보이는 소품을 투명 한 장에 합친 것입니다. stage/room-shell.png와 개별 소품을 사용하면 가려지는 순서를 엔진에서 다시 만들 수 있습니다. stage/standing-preview.png는 캐릭터 둘을 첫 대기 프레임으로 배치한 참고 이미지입니다.\n\nactors/의 각 PNG는 프레임 34×44, 발 기준점 (17,38), 방향 행 ↘ ↙ ↖ ↗입니다. walk/idle은 반복용, bow/hop은 1회 재생용입니다. 바닥 타일은 별개의 32×16 타일이고 좌표축은 U=(16,8), V=(-16,8)입니다. 이 팩은 엔진 플러그인이나 독립 게임이 아닙니다.\n`;
+function exportGameKit(){
+ const room=kitScene(),sprites=models.map(kitActor),tiles=kitTiles();
+ const doc={schema:'dot-pixel-game-kit:v1',provenance:'Original material authored for this generator; no original Kairosoft pixels or logo. Includes no font file.',coordinates:{imageOrigin:'top-left',alpha:'binary',gaitFootFields:['dx from pivot','dy from pivot','lift above ground','planted']},stage:room.manifest,actors:sprites.map(x=>x.manifest),tiles:tiles.manifest};
+ const files=[['README.txt',utf.encode(KIT_README)],['manifest.json',toJSON(doc)],...room.files,...sprites.flatMap(s=>s.files),...tiles.files];
+ download(zip(files),scene.id+'-game-kit.zip');
+}
+function initGameKit(){$('game-kit').addEventListener('click',()=>runRoomExport(exportGameKit));}
 
 </script></body></html>
