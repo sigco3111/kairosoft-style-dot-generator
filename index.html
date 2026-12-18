@@ -49,13 +49,17 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
 
 .mood-pick{background:#f4e4c7}.mood-pick button[data-room-mood=night][aria-pressed=true]{background:#46556a;border-color:#39475a;color:#f7ebd4;box-shadow:inset 0 -2px #334259}.mood-pick button[data-room-mood=sunset][aria-pressed=true]{background:#efd0a1;border-color:#a1674e;color:#75423a;box-shadow:inset 0 -2px #cd9b77}
 @media(max-width:440px){#themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:none}#themes button{white-space:nowrap}}
+
+.looks{border-top:1px solid var(--line);margin:6px 0 2px}.looks [hidden]{display:none!important}.look-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.look-grid button{display:grid;justify-items:center;align-content:center;gap:3px;min-height:84px;padding:4px 0;font-size:11px;background:#f5e6c8;border:1px solid #ae9171;color:var(--ink);box-shadow:inset 0 -2px #e2c9aa}.look-grid button[aria-pressed=true]{background:#cddcba;border-color:#66846d;box-shadow:inset 0 -2px #aebc96}.looks canvas{width:34px;height:44px;image-rendering:pixelated;background:#e7d1a9;border:1px solid #caad86}.look-compare{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:8px 5px;color:#655145}.look-compare figure{margin:0;display:grid;justify-items:center;font-size:10px}.look-compare>span:last-child{font-size:11px}.look-actions{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.look-actions button{font-size:11px;padding-inline:7px}.looks .parts-inner{padding-top:4px}.looks #look-note:empty{display:none}
+
+.atlas{margin-top:10px;border-top:1px solid var(--line)}.atlas-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.atlas-controls label{font-size:12px;color:#725b49}.atlas select{box-sizing:border-box;min-height:44px;border:1px solid #a38261;background:#faf0d9;color:#342b29;padding:3px 7px;font:inherit;font-size:12px}.atlas .parts-inner{padding-inline:0}.atlas #atlas-size{font-size:11px;margin-top:4px;color:#725b49}
 </style></head>
 <body>
 <main class="sheet">
   <noscript><p class="no-script">첨부 미리 보기에서는 실행되지 않을 수 있어요. HTML을 저장한 뒤 데스크톱 Chrome에서 열어주세요.</p></noscript>
   <header class="mast">
     <svg class="mark" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#a94f46" d="M2 5h20v14H2z"/><path fill="#f4d6a6" d="M4 7h16v2h-2v2h-2v2h-2v2h-4v-2H8v-2H6V9H4zM4 11h2v2H4zm14 0h2v2h-2zM4 16h5v1H4zm11 0h5v1h-5z"/></svg>
-    <div><p class="kicker">PIXEL ASSET STUDIO</p><h1>카이로소프트 스타일 도트 생성기</h1></div><span class="stamp">제작실 <b>19</b></span>
+    <div><p class="kicker">PIXEL ASSET STUDIO</p><h1>카이로소프트 스타일 도트 생성기</h1></div><span class="stamp">제작실 <b>21</b></span>
   </header>
   <p class="subtitle">우체국·꽃집·분식집·책방에서 캐릭터를 조합하고 직접 걸어보세요.</p>
   <nav class="quick-nav" aria-label="제작실 바로가기">
@@ -105,6 +109,10 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
       <header class="panel-head"><h2 id="actor-title"><span>02</span> 캐릭터 조합</h2><button type="button" id="random" class="flat">무작위</button></header>
       <div class="actor-body">
       <fieldset class="bases"><legend class="sr-only">조작할 캐릭터</legend><div id="bases" class="bases-grid"></div></fieldset>
+      <details class="extra looks" id="looks-panel"><summary>추천 조합 <span>직원 · 손님 따로 바꾸기</span></summary><div class="parts-inner">
+        <p>지금 선택된 캐릭터만 바뀌어요. 그림을 골라 먼저 비교해보세요.</p><div class="look-grid" id="look-options"></div>
+        <div class="look-compare" id="look-compare" hidden><figure><canvas id="look-before" width="34" height="44"></canvas><figcaption>지금</figcaption></figure><span aria-hidden="true">→</span><figure><canvas id="look-after" width="34" height="44"></canvas><figcaption>미리보기</figcaption></figure><span id="look-description"></span></div>
+        <div class="look-actions"><button type="button" class="primary" id="look-apply" disabled>조합 적용</button><button type="button" class="secondary" id="look-cancel" disabled>미리보기 취소</button><button type="button" class="secondary" id="look-undo" disabled>적용 되돌리기</button></div><p id="look-note" role="status"></p></div></details>
       <div class="selectors">
         <fieldset><legend>모자</legend><div id="hats" class="segments"></div></fieldset>
         <fieldset><legend>옷 색 <span id="coat-label"></span></legend><div id="coats" class="swatches"></div></fieldset>
@@ -123,7 +131,7 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
       <div class="pose"><div class="pose-head"><h3>네 방향 확인</h3><div id="motions" class="segments"></div></div><div id="poses" class="pose-grid"></div><button type="button" id="stage-action" class="secondary" hidden>작업대에서 재생</button><p id="motion-status" role="status"></p></div>
       <div class="code-line"><label for="code">조합 코드</label><div><input id="code" type="text" maxlength="32" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" id="apply" class="secondary">불러오기</button></div></div>
       </div>
-      <div class="export"><div class="spec">34 × 44 px / 프레임 · 투명 배경</div><div class="export-actions"><button type="button" id="characterzip" class="primary">캐릭터 ZIP</button><button type="button" id="walkpng" class="secondary">걷기 PNG</button><button type="button" id="actionzip" class="secondary">인사·점프 ZIP</button></div><p>캐릭터 ZIP: 걷기 48컷 · 대기 16컷 · 프레임 JSON</p><div class="gif-line"><button type="button" class="secondary" id="motion-gif">선택 동작 GIF</button><span>4방향 미리보기</span></div><div id="status" role="status"></div></div>
+      <div class="export"><div class="spec">34 × 44 px / 프레임 · 투명 배경</div><div class="export-actions"><button type="button" id="characterzip" class="primary">캐릭터 ZIP</button><button type="button" id="walkpng" class="secondary">걷기 PNG</button><button type="button" id="actionzip" class="secondary">인사·점프 ZIP</button></div><p>캐릭터 ZIP: 걷기 48컷 · 대기 16컷 · 프레임 JSON</p><div class="gif-line"><button type="button" class="secondary" id="motion-gif">선택 동작 GIF</button><span>4방향 미리보기</span></div><details class="extra atlas" id="atlas-panel"><summary>통합 스프라이트 시트 <span>걷기·대기·인사·점프</span></summary><div class="parts-inner"><p>선택한 캐릭터의 네 동작을 투명 PNG 한 장에 묶어요. 픽셀이 흐려지지 않고 발 기준점도 배율에 맞춰 커집니다.</p><div class="atlas-controls"><label for="atlas-scale">배율</label><select id="atlas-scale"><option value="1">1× 원본</option><option value="2">2×</option><option value="3">3×</option></select><button type="button" class="secondary" id="atlas-download">통합 시트 ZIP</button></div><p id="atlas-size"></p></div></details><div id="status" role="status"></div></div>
     </section>
   </div>
   <footer><span>비공식 프로젝트 · 모든 도트 그림은 새로 제작</span><details><summary>글꼴 라이선스</summary><div><p>Galmuri11 Bold 2.40.3 · SIL OFL 1.1</p><pre>Copyright (c) 2019–2025 Lee Minseo (quiple@quiple.dev)
@@ -373,8 +381,8 @@ function sortedProps(result){
   }
   return output;
 }
-function sourceFor(model,kind){
-  const c=config[model];const key=[model,...Object.values(c),kind].join('|');
+function sourceFor(model,kind,c=config[model]){
+ const key=[model,...Object.values(c),kind].join('|');
   if(cache.has(key))return cache.get(key);
   const orig=decoded[model][c.hat][c.hair][kind];if(!c.customCoat&&['coat','skin','outfit','accessory','body'].every(slot=>!c[slot]||c[slot]==='native'))return orig;
   const newCanvas=canvas(orig.width,orig.height), nc=newCanvas.getContext('2d',{willReadFrequently:true}); nc.drawImage(orig,0,0);
@@ -447,7 +455,7 @@ function renderSelection(){
   $('coat-label').textContent=coats[entries(coats,c.coat)][1];$('skin-label').textContent=skins[entries(skins,c.skin)][1];
   $('code').value=codeFor(selected,c);$('controlled').textContent=shortNames[selected]+' 조작 중';
   if(selected==='customer'){$('coat-native').style.setProperty('--chip','#cf845a');$('skin-native').style.setProperty('--chip','#da9d79');}else{$('coat-native').style.setProperty('--chip','#4f9389');$('skin-native').style.setProperty('--chip','#ecc09b');}
-  syncDyeControl();drawHeads();drawPoses();drawRoom();
+  syncDyeControl();renderLooks();drawHeads();drawPoses();drawRoom();
 }
 function step(direction){
   if(editMode){
@@ -636,7 +644,7 @@ async function init(){
     ...models.flatMap(m=>hats.flatMap(([hat])=>hairs.map(([hair])=>Promise.all(['walk','idle'].map(kind=>decode(DATA.art[m][hat][hair][kind]))).then(([walk,idle])=>{decoded[m][hat][hair]={walk,idle};})))),
     ...models.flatMap(m=>Object.entries(DATA.parts[m]).flatMap(([category,styles])=>Object.entries(styles).map(([style,frames])=>Promise.all(frames.map(decode)).then(ims=>{decodedParts[m][category][style]=ims;}))))
   ]);
-  addControls();switchTheme(initialTheme);renderSelection();initDraftUI();initActions();initRoomPackage();initShelf();initDye();initFloorTiles();initGameKit();initGIF();initDemo();initQuickNav();initRoomMood();lastTick=performance.now();requestAnimationFrame(loop);
+  addControls();switchTheme(initialTheme);renderSelection();initDraftUI();initActions();initRoomPackage();initShelf();initDye();initFloorTiles();initGameKit();initGIF();initDemo();initQuickNav();initRoomMood();initLooks();initAtlas();lastTick=performance.now();requestAnimationFrame(loop);
 }
 init().catch(e=>{console.error(e);setStatus('미리보기를 열지 못했어요. 이 파일을 웹 브라우저에서 열어주세요.',true);});
 
@@ -1290,5 +1298,72 @@ function initRoomMood(){
   button.addEventListener('click',()=>{if(id===roomMood)return;rememberLayout();bindMood(id);renderPropControls();clearRoomExportPreview();roomStatus('방 색감을 '+label+'(으)로 바꿨어요.');updateRoomUI();drawRoom();});$('room-moods').append(button);
  }
 }
+
+/* Presets change only the current character, after a separate Apply action. */
+const looks=Object.freeze({
+ original:{label:'기본 모습',detail:'선택한 캐릭터의 처음 모습',parts:{}},
+ route:{label:'골목 배달',detail:'남색 옷과 명찰',parts:{hat:'beret',coat:'blue',accessory:'badge',outfit:'vest'}},
+ garden:{label:'꽃 가꾸기',detail:'소나무색 앞치마와 묶은 머리',parts:{hat:'none',coat:'pine',hair:'tail',outfit:'apron',skin:'warm',body:'short'}},
+ cook:{label:'분식집 요리',detail:'자두색 앞치마와 스카프',parts:{hat:'none',coat:'plum',hair:'waves',outfit:'apron',accessory:'scarf',skin:'deep',body:'broad'}},
+ reader:{label:'책방 산책',detail:'조끼, 베레모, 밤색 옷',parts:{hat:'beret',hair:'tail',outfit:'vest',accessory:'scarf',customCoat:'987254'}},
+ river:{label:'강변 나들이',detail:'물빛 옷과 곱슬머리',parts:{hat:'none',hair:'waves',accessory:'scarf',customCoat:'477d96',body:'short'}}
+});
+let lookPending=null;const lookUndo=new Map();
+function lookConfig(key){return {...defaultConfig(),...looks[key].parts};}
+function lookDraw(canvasNode,c){const ctx=canvasNode.getContext('2d');ctx.clearRect(0,0,34,44);drawCell(ctx,sourceFor(selected,'idle',c),0,0);}
+function renderLooks(){
+ if(!$('look-options').children.length)return;
+ const current=config[selected],key=codeFor(selected,current);
+ if(lookPending&&(lookPending.model!==selected||lookPending.beforeKey!==key)){lookPending=null;$('look-note').textContent='';}
+ if(!$('looks-panel').open)return;
+ for(const b of $('look-options').children){const id=b.dataset.look,active=lookPending?.id===id;b.setAttribute('aria-pressed',active);lookDraw(b.querySelector('canvas'),lookConfig(id));}
+ $('look-compare').hidden=!lookPending;$('look-apply').disabled=!lookPending;$('look-cancel').disabled=!lookPending;
+ if(lookPending){lookDraw($('look-before'),current);lookDraw($('look-after'),lookConfig(lookPending.id));$('look-description').textContent=looks[lookPending.id].detail;}
+ $('look-undo').disabled=!lookUndo.has(selected)||lookUndo.get(selected).afterKey!==key;
+}
+function initLooks(){
+ for(const [id,kit] of Object.entries(looks)){
+  const b=document.createElement('button'),pic=canvas(34,44),caption=document.createElement('span');b.type='button';b.dataset.look=id;b.setAttribute('aria-pressed',false);caption.textContent=kit.label;pic.setAttribute('aria-hidden','true');b.append(pic,caption);
+  b.addEventListener('click',()=>{if(lookPending?.id===id){lookPending=null;$('look-note').textContent='';}else{lookPending={id,model:selected,beforeKey:codeFor(selected,config[selected])};$('look-note').textContent=kit.label+' 미리보기. 적용 전에는 바뀌지 않아요.';}renderLooks();});$('look-options').append(b);
+ }
+ $('looks-panel').addEventListener('toggle',renderLooks);
+ $('look-apply').addEventListener('click',()=>{
+  if(!lookPending||lookPending.model!==selected||lookPending.beforeKey!==codeFor(selected,config[selected]))return;
+  const {id}=lookPending,old={...config[selected]},next=lookConfig(id),afterKey=codeFor(selected,next);if(afterKey!==lookPending.beforeKey)lookUndo.set(selected,{old,afterKey});
+  lookPending=null;config[selected]=next;dyeMessage('');renderSelection();$('look-note').textContent=looks[id].label+' 조합을 적용했어요.';
+ });
+ $('look-cancel').addEventListener('click',()=>{lookPending=null;$('look-note').textContent='미리보기를 닫았어요.';renderLooks();});
+ $('look-undo').addEventListener('click',()=>{
+  const last=lookUndo.get(selected);if(!last||last.afterKey!==codeFor(selected,config[selected]))return;
+  lookUndo.delete(selected);lookPending=null;config[selected]=last.old;dyeMessage('');renderSelection();$('look-note').textContent='적용하기 전의 조합으로 돌아왔어요.';
+ });
+}
+
+/* Uniform row packing. Upscaling is integer nearest-neighbor only. */
+const atlasOrder=['walk','idle','bow','hop'];
+function unifiedAtlas(model,scale){
+ const native=canvas(408,704),nc=native.getContext('2d'),animations={};
+ for(const [group,kind] of atlasOrder.entries()){
+  const motion=actionMotions[kind],cols=motion?motion.poseY.length:kind==='walk'?12:4,fps=motion?motion.fps:kind==='walk'?14:3.5;
+  const sprite=motion?actionSheet(model,kind):sourceFor(model,kind);
+  nc.drawImage(sprite,0,group*176);
+  for(const [row,dir] of dirs.entries()){
+   const en=kind+'_'+dir;
+   animations[en]={kind,direction:dir,row:group*4+row,fps,loop:!motion,frames:Array.from({length:cols},(_,i)=>[i*34*scale,(group*4+row)*44*scale,34*scale,44*scale])};
+  }
+ }
+ const out=scale===1?native:canvas(native.width*scale,native.height*scale);
+ if(scale!==1){const c=out.getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(native,0,0,out.width,out.height);}
+ return {out,animations};
+}
+function exportUnifiedAtlas(){
+ const model=selected,scale=Number($('atlas-scale').value),{filestem,c,id}=characterAssets();
+ if(![1,2,3].includes(scale))throw Error('Invalid atlas scale');
+ const {out,animations}=unifiedAtlas(model,scale),file=filestem+'-'+scale+'x-atlas.png';
+ const manifest={schema:'dot-pixel-unified-atlas:v1',appearanceCode:id,character:model,appearance:c,file,scale,dimensions:[out.width,out.height],frameSize:[34*scale,44*scale],pivot:[17*scale,38*scale],origin:'top-left',rows:16,columns:12,directionRowsPerMotion:dirs,motionOrder:atlasOrder,unit:'export pixels',interpolation:'nearest-neighbor',unusedCells:'transparent',animations};
+ download(zip([[file,pngBytes(out)],['manifest.json',toJSON(manifest)]]),filestem+'-'+scale+'x-atlas.zip');
+}
+function showAtlasSize(){const s=Number($('atlas-scale').value);$('atlas-size').textContent=`PNG ${408*s} × ${704*s} px · 프레임 ${34*s} × ${44*s} px`;}
+function initAtlas(){$('atlas-scale').addEventListener('change',showAtlasSize);$('atlas-download').addEventListener('click',()=>exportAction(exportUnifiedAtlas));showAtlasSize();}
 
 </script></body></html>
