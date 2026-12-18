@@ -98,13 +98,15 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
 .swatch-panel .swatch-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(116px,1fr));gap:4px;margin-top:4px}.swatch-panel #swatch-options{max-height:196px;overflow:auto;overscroll-behavior:contain}.swatch-panel button.swatch-button{width:100%;min-height:44px;display:flex;align-items:center;gap:4px;padding:3px;font-size:10px;max-width:none}.swatch-panel button.swatch-button::before,.swatch-sample{content:'';width:17px;height:17px;border:1px solid #544a3c;background:var(--tone);flex:none}.swatch-sample:not([hidden]){display:inline-block;vertical-align:middle}.swatch-panel .swatch-row{display:flex;min-width:0;gap:3px}.swatch-panel .swatch-row button:last-child{font-size:10px;padding:3px;min-height:44px;flex:none}.swatch-panel #swatch-status:empty{display:none}
 
 .shade-panel #shade-message:empty{display:none}.shade-panel input[type=color]{width:100%;min-width:0;height:44px;border:1px solid #a78362;background:#fff0d2;padding:4px}.shade-panel #shade-pen{align-self:end;min-height:44px;padding:3px}.shade-panel canvas{max-width:120px}
+
+.actor-pair #pair-note:empty{display:none}.actor-pair .pair-compare{display:grid;grid-template-columns:46px 1fr 1fr;gap:4px;align-items:center;justify-items:center;font-size:11px;margin:6px 0}.actor-pair .pair-compare canvas{display:block;width:68px;height:88px;image-rendering:pixelated;background:#eedbb9;border:1px dotted #ab8269}
 </style></head>
 <body>
 <main class="sheet">
   <noscript><p class="no-script">첨부 미리 보기에서는 실행되지 않을 수 있어요. HTML을 저장한 뒤 데스크톱 Chrome에서 열어주세요.</p></noscript>
   <header class="mast">
     <svg class="mark" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#a94f46" d="M2 5h20v14H2z"/><path fill="#f4d6a6" d="M4 7h16v2h-2v2h-2v2h-2v2h-4v-2H8v-2H6V9H4zM4 11h2v2H4zm14 0h2v2h-2zM4 16h5v1H4zm11 0h5v1h-5z"/></svg>
-    <div><p class="kicker">PIXEL ASSET STUDIO</p><h1>카이로소프트 스타일 도트 생성기</h1></div><span class="stamp">제작실 <b>50</b></span>
+    <div><p class="kicker">PIXEL ASSET STUDIO</p><h1>카이로소프트 스타일 도트 생성기</h1></div><span class="stamp">제작실 <b>52</b></span>
   </header>
   <p class="subtitle">도트 캐릭터를 만들고, 꾸민 방을 직접 걸어보세요.</p>
   <nav class="quick-nav" aria-label="제작실 바로가기">
@@ -180,6 +182,7 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
       <header class="panel-head"><h2 id="actor-title"><span>02</span> 캐릭터 조합</h2><button type="button" id="random" class="flat">무작위</button></header>
       <div class="actor-body">
       <fieldset class="bases"><legend class="sr-only">조작할 캐릭터</legend><div id="bases" class="bases-grid"></div></fieldset>
+      <details class="extra looks actor-pair" id="pair-panel"><summary>두 캐릭터 조합 파일 <span>직원 · 손님 외형만</span></summary><div class="parts-inner"><p>외형 코드 두 개로 다른 방에서 같은 조합을 쓸 수 있어요. 방, 이름, 저장 목록, 캐릭터 위치는 파일에 넣지 않아요.</p><div class="paint-tools"><button type="button" class="secondary" id="pair-save">두 캐릭터 JSON 받기</button><button type="button" class="secondary" id="pair-open">조합 파일 열기</button><input type="file" id="pair-file" hidden accept=".json,application/json"><button type="button" class="secondary" id="pair-undo" disabled>조합 적용 되돌리기</button><button type="button" class="secondary" id="pair-kit">두 캐릭터 에셋 ZIP</button></div><div id="pair-review" hidden><div class="pair-compare"><span></span><strong>지금</strong><strong>파일</strong><span>직원</span><canvas id="pair-before-clerk" width="34" height="44" aria-label="현재 직원"></canvas><canvas id="pair-after-clerk" width="34" height="44" aria-label="파일 속 직원"></canvas><span>손님</span><canvas id="pair-before-customer" width="34" height="44" aria-label="현재 손님"></canvas><canvas id="pair-after-customer" width="34" height="44" aria-label="파일 속 손님"></canvas></div><div class="paint-tools"><button type="button" class="secondary" id="pair-apply">외형 둘 다 적용</button><button type="button" class="secondary" id="pair-cancel">취소</button></div></div><p id="pair-note" role="status"></p></div></details>
       <details class="extra looks" id="looks-panel"><summary>추천 조합 <span>직원 · 손님 따로 바꾸기</span></summary><div class="parts-inner">
         <p>지금 선택된 캐릭터만 바뀌어요. 그림을 골라 먼저 비교해보세요.</p><div class="look-grid" id="look-options"></div>
         <div class="look-compare" id="look-compare" hidden><figure><canvas id="look-before" width="34" height="44"></canvas><figcaption>지금</figcaption></figure><span aria-hidden="true">→</span><figure><canvas id="look-after" width="34" height="44"></canvas><figcaption>미리보기</figcaption></figure><span id="look-description"></span></div>
@@ -534,7 +537,7 @@ function renderSelection(){
   $('coat-label').textContent=coats[entries(coats,c.coat)][1];$('skin-label').textContent=skins[entries(skins,c.skin)][1];
   $('code').value=codeFor(selected,c);$('controlled').textContent=shortNames[selected]+' 조작 중';
   if(selected==='customer'){$('coat-native').style.setProperty('--chip','#cf845a');$('skin-native').style.setProperty('--chip','#da9d79');}else{$('coat-native').style.setProperty('--chip','#4f9389');$('skin-native').style.setProperty('--chip','#ecc09b');}
-  syncDyeControl();renderLooks();drawHeads();drawPoses();drawRoom();
+  syncDyeControl();renderLooks();renderPair();drawHeads();drawPoses();drawRoom();
 }
 function step(direction){
   if(editMode){
@@ -728,7 +731,7 @@ async function init(){
     ...models.flatMap(m=>hats.flatMap(([hat])=>hairs.map(([hair])=>Promise.all(['walk','idle'].map(kind=>decode(DATA.art[m][hat][hair][kind]))).then(([walk,idle])=>{decoded[m][hat][hair]={walk,idle};})))),
     ...models.flatMap(m=>Object.entries(DATA.parts[m]).flatMap(([category,styles])=>Object.entries(styles).map(([style,frames])=>Promise.all(frames.map(decode)).then(ims=>{decodedParts[m][category][style]=ims;}))))
   ]);
-  addControls();switchTheme(initialTheme);renderSelection();initDraftUI();initActions();initRoomPackage();initShelf();initDye();initFloorTiles();initTileCustom();initGameKit();initGIF();initDemo();initQuickNav();initRoomMood();initLooks();initAtlas();initRecipe();initNavGrid();initFrameLab();initPaint();initPaintFiles();initDecoration();initPaintDraft();initRoomGIF();initShelfBackup();initPaletteExport();initResumeWork();initRoomCheck();initPropBuilder();initPropKit();initRug();initPropLibrary();initPropLibraryBackup();initPropLibrarySheet();initSwatches();initReplaceShade();lastTick=performance.now();requestAnimationFrame(loop);
+  addControls();switchTheme(initialTheme);renderSelection();initDraftUI();initActions();initRoomPackage();initShelf();initDye();initFloorTiles();initTileCustom();initGameKit();initGIF();initDemo();initQuickNav();initRoomMood();initLooks();initAtlas();initRecipe();initNavGrid();initFrameLab();initPaint();initPaintFiles();initDecoration();initPaintDraft();initRoomGIF();initShelfBackup();initPaletteExport();initResumeWork();initRoomCheck();initPropBuilder();initPropKit();initRug();initPropLibrary();initPropLibraryBackup();initPropLibrarySheet();initSwatches();initReplaceShade();initActorPair();initActorPairKit();lastTick=performance.now();requestAnimationFrame(loop);
 }
 init().catch(e=>{console.error(e);setStatus('미리보기를 열지 못했어요. 이 파일을 웹 브라우저에서 열어주세요.',true);});
 
@@ -2461,7 +2464,7 @@ function initTileCustom(){
 
 /* Exact colors shared across the drawing pen, prop generator and tile exporter. */
 const swatchKey='kairosoft-style-dot-generator:swatches:v1',swatchCap=12,swatchLimit=1024*1024;
-let swatchSelection=null,swatchEpoch=0;
+let swatchSelection=null,swatchEpoch=0,swatchFileMode=false;
 const colorHex=x=>typeof x==='string'&&/^#[a-fA-F\d]{6}$/.test(x)?x.toLowerCase():null;
 function swatchRead(){
  const raw=localStorage.getItem(swatchKey);if(!raw)return [];
@@ -2491,12 +2494,12 @@ function initSwatches(){
  const source=$('swatch-sources'),destination=$('swatch-target');
  for(const [key,label] of Object.entries(paletteSources)){const o=document.createElement('option');o.value=key;o.textContent=label;source.append(o);}
  for(const [key,[label]] of Object.entries(swatchTargets)){const o=document.createElement('option');o.value=key;o.textContent=label;destination.append(o);}
- function sample(){++swatchEpoch;try{showSwatchCandidates(samplePalette(source.value).map(r=>r.hex.toLowerCase()));swatchMessage('미리 보고 쓸 색을 고르세요.');}catch(e){swatchMessage(e.message||'색을 읽지 못했어요.');}}
- $('swatch-panel').addEventListener('toggle',()=>{if($('swatch-panel').open){sample();showSwatchSaved();}});
+ function sample(){swatchFileMode=false;++swatchEpoch;try{showSwatchCandidates(samplePalette(source.value).map(r=>r.hex.toLowerCase()));swatchMessage('미리 보고 쓸 색을 고르세요.');}catch(e){swatchMessage(e.message||'색을 읽지 못했어요.');}}
+ $('swatch-panel').addEventListener('toggle',()=>{if($('swatch-panel').open){if(!swatchFileMode)sample();showSwatchSaved();}});
  source.addEventListener('change',sample);$('swatch-refresh').addEventListener('click',sample);
  $('swatch-import').addEventListener('click',()=>$('swatch-file').click());
  $('swatch-file').addEventListener('change',async e=>{
-  const epoch=++swatchEpoch,file=e.target.files?.[0];e.target.value='';if(!file)return;
+  const epoch=++swatchEpoch,file=e.target.files?.[0];e.target.value='';if(!file)return;swatchFileMode=true;
   try{if(file.size>swatchLimit)throw Error('1MB 이하 팔레트 JSON만 확인할 수 있어요.');const text=await file.text();if(epoch!==swatchEpoch)return;let doc;try{doc=JSON.parse(text);}catch(_){throw Error('올바른 팔레트 JSON을 선택해주세요.');}showSwatchCandidates(swatchColorsFromFile(doc));swatchMessage('파일에서 읽었어요. 선택하기 전에는 색이 바뀌지 않아요.');}
   catch(e){if(epoch===swatchEpoch)swatchMessage(e.message||'파일을 읽지 못했어요.');}
  });
@@ -2542,6 +2545,63 @@ function initReplaceShade(){
   const pending=shadePending;if(!pending||paintTrail)return;
   const now=shadeState();if(now.old!==pending.old||now.next!==pending.next||now.pixels.some((x,i)=>x!==pending.pixels[i])){clearShadePreview();$('shade-message').textContent='그림이나 색이 바뀌었어요. 미리보기를 다시 만들어주세요.';return;}
   clearShadePreview();const before=paintPixels;paintPixels=pending.result.slice();paintStep(before);$('shade-message').textContent='그림판의 색을 바꿨어요. 되돌리기를 쓸 수 있어요.';
+ });
+}
+
+/* Portable appearance-only pair; a room, positions, names and shelves never travel. */
+const pairSchema='dot-pixel-actor-pair:v1',pairLimit=8*1024;
+let pairPreview=null,pairLast=null,pairEpoch=0;
+function pairData(){return {schema:pairSchema,actors:models.map(model=>({model,code:codeFor(model,config[model])}))};}
+function pairFingerprint(){return models.map(m=>codeFor(m,config[m])).join('|');}
+function pairVerify(doc){
+ if(!doc||doc.schema!==pairSchema||!Array.isArray(doc.actors)||doc.actors.length!==2)throw Error('생성기의 두 캐릭터 JSON을 확인해주세요.');
+ const next={};for(const model of models){const matches=doc.actors.filter(x=>x?.model===model);const record=matches.length===1&&typeof matches[0].code==='string'&&matches[0].code.length<=32?readCode(matches[0].code):null;if(!record||record.model!==model)throw Error('직원과 손님 조합 코드가 맞지 않아요.');next[model]=record.config;}
+ return next;
+}
+function pairNote(note){$('pair-note').textContent=note;}
+function pairClear(){pairPreview=null;$('pair-review').hidden=true;}
+function paintPairCard(target,model,style){const c=target.getContext('2d');c.clearRect(0,0,34,44);drawCell(c,sourceFor(model,'idle',style),0,0);}
+function renderPair(){
+ const panel=$('pair-panel');if(!panel?.open)return;
+ const current=pairFingerprint();$('pair-undo').disabled=!pairLast||pairLast.applied!==current;
+ if(!pairPreview)return;
+ if(pairPreview.before!==current){pairClear();pairNote('현재 캐릭터가 바뀌었어요. JSON을 다시 열어 미리 보세요.');return;}
+ for(const model of models){paintPairCard($(`pair-before-${model}`),model,config[model]);paintPairCard($(`pair-after-${model}`),model,pairPreview.next[model]);}
+}
+function initActorPair(){
+ $('pair-panel').addEventListener('toggle',renderPair);
+ $('pair-save').addEventListener('click',()=>{download(new Blob([toJSON(pairData())],{type:'application/json'}),'dot-pixel-actor-pair.json');pairNote('현재 직원·손님의 외형 코드만 다운로드를 요청했어요.');});
+ $('pair-open').addEventListener('click',()=>$('pair-file').click());
+ $('pair-file').addEventListener('change',async e=>{
+  const file=e.target.files?.[0],epoch=++pairEpoch;e.target.value='';pairClear();if(!file)return;
+  try{if(file.size>pairLimit)throw Error('8KB 이하의 두 캐릭터 JSON만 열 수 있어요.');const text=await file.text();if(epoch!==pairEpoch)return;let doc;try{doc=JSON.parse(text);}catch(_){throw Error('올바른 JSON 파일을 열어주세요.');}pairPreview={before:pairFingerprint(),next:pairVerify(doc)};$('pair-review').hidden=false;renderPair();pairNote('두 캐릭터를 미리 보고 있어요. 적용 전에는 그대로예요.');}
+  catch(e){if(epoch===pairEpoch)pairNote(e.message||'두 캐릭터 JSON을 읽지 못했어요.');}
+ });
+ $('pair-cancel').addEventListener('click',()=>{++pairEpoch;pairClear();pairNote('적용하지 않았어요.');$('pair-open').focus({preventScroll:true});});
+ $('pair-apply').addEventListener('click',()=>{
+  if(!pairPreview||pairPreview.before!==pairFingerprint()){pairClear();pairNote('미리보기를 다시 열어주세요.');return;}
+  const old=Object.fromEntries(models.map(m=>[m,{...config[m]}])),next=pairPreview.next,before=pairPreview.before;pairClear();for(const m of models)config[m]={...next[m]};
+  if(pairFingerprint()!==before)pairLast={old,applied:pairFingerprint()};
+  renderSelection();pairNote('두 캐릭터의 외형만 바꿨어요. 방과 위치는 그대로예요.');
+ });
+ $('pair-undo').addEventListener('click',()=>{
+  if(!pairLast||pairLast.applied!==pairFingerprint())return;pairClear();for(const m of models)config[m]={...pairLast.old[m]};pairLast=null;renderSelection();pairNote('직원·손님을 적용하기 전 외형으로 돌렸어요.');
+ });
+}
+
+/* The two actors' engine assets without room placement or other work data. */
+function actorPairKit(){
+ const sprites=models.map(kitActor),portrait=canvas(138,88),cx=portrait.getContext('2d');
+ for(const [i,m] of models.entries())for(let row=0;row<dirs.length;row++)drawCell(cx,sourceFor(m,'idle'),row,0,1+row*34,i*44);
+ const preview='cast-preview.png',appearance='actor-pair.json';
+ const actors=sprites.map(({manifest})=>{const {model,code,appearance,frameSize,pivot,directionRows,motions}=manifest;return {model,code,appearance,frameSize,pivot,directionRows,motions};});
+ const manifest={schema:'dot-pixel-cast-kit:v1',origin:'top-left',alpha:'binary',appearance,preview:{file:preview,size:[portrait.width,portrait.height],rows:models,columns:dirs,frameSize:[34,44],startPx:[1,0]},actors};
+ return {portrait,files:[['manifest.json',toJSON(manifest)],[appearance,toJSON(pairData())],[preview,pngBytes(portrait)],...sprites.flatMap(x=>x.files)]};
+}
+function initActorPairKit(){
+ $('pair-kit').addEventListener('click',()=>{
+  try{const {files}=actorPairKit();download(zip(files),'dot-pixel-cast-kit.zip');pairNote('두 캐릭터의 네 동작·네 방향과 외형 파일을 ZIP으로 요청했어요. 방은 넣지 않았어요.');}
+  catch(e){pairNote(e.message||'캐릭터 묶음을 만들지 못했어요.');}
  });
 }
 
