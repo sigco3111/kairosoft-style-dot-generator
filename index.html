@@ -90,13 +90,15 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
 .rug-settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.rug-settings label{display:grid;gap:3px;font-size:11px;color:#675041}.rug-settings select{width:100%;min-width:0;min-height:44px;border:1px solid #a78362;font:inherit;background:#fff0d2;color:#473830;padding:4px}.rug-settings select:disabled{opacity:.65}.rug-panel #rug-status:empty{display:none}
 
 .prop-library #prop-library-status:empty{display:none}.prop-library input[type=text]{min-width:0;flex:1 1 120px;min-height:44px;border:1px solid #a78362;background:#fff0d2;font:inherit;padding:4px}.prop-library label{font-size:11px;color:#6e5542}.prop-library .prop-tile{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:5px;padding:5px 0;border-top:1px dotted #ad8d6f}.prop-library .prop-tile canvas{width:44px;height:44px;image-rendering:pixelated;background:#e5caab}.prop-library .prop-tile strong{font-size:11px;overflow-wrap:anywhere}.prop-library .prop-tile-actions{display:flex;grid-column:1/-1;gap:4px;flex-wrap:wrap}.prop-library .prop-tile-actions button{flex:1 1 60px;min-height:44px;padding:4px}
+
+.prop-backup{margin-top:8px;border-top:1px dotted #ad8d6f}.prop-backup #prop-backup-note:empty{display:none}.prop-backup #prop-backup-list label{padding:4px;min-height:44px;gap:5px;display:flex;align-items:center;overflow-wrap:anywhere;border-bottom:1px dotted #a78362}.prop-backup input[type=checkbox]{width:19px;height:19px;accent-color:#417b6d}
 </style></head>
 <body>
 <main class="sheet">
   <noscript><p class="no-script">첨부 미리 보기에서는 실행되지 않을 수 있어요. HTML을 저장한 뒤 데스크톱 Chrome에서 열어주세요.</p></noscript>
   <header class="mast">
     <svg class="mark" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#a94f46" d="M2 5h20v14H2z"/><path fill="#f4d6a6" d="M4 7h16v2h-2v2h-2v2h-2v2h-4v-2H8v-2H6V9H4zM4 11h2v2H4zm14 0h2v2h-2zM4 16h5v1H4zm11 0h5v1h-5z"/></svg>
-    <div><p class="kicker">PIXEL ASSET STUDIO</p><h1>카이로소프트 스타일 도트 생성기</h1></div><span class="stamp">제작실 <b>44</b></span>
+    <div><p class="kicker">PIXEL ASSET STUDIO</p><h1>카이로소프트 스타일 도트 생성기</h1></div><span class="stamp">제작실 <b>46</b></span>
   </header>
   <p class="subtitle">도트 캐릭터를 만들고, 꾸민 방을 직접 걸어보세요.</p>
   <nav class="quick-nav" aria-label="제작실 바로가기">
@@ -156,7 +158,7 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
         <div class="paint-tools"><label class="sr-only" for="paint-template">밑그림 선택</label><select id="paint-template"></select><button type="button" class="secondary" id="paint-apply-template">밑그림 적용</button></div>
         <div class="paint-tools"><label class="sr-only" for="paint-scale">PNG 크기</label><select id="paint-scale"><option value="1">24×24 원본</option><option value="3">72×72 확대</option></select><button type="button" class="primary" id="paint-download" disabled>투명 PNG</button><button type="button" class="secondary" id="prop-kit" disabled>소품 ZIP</button></div>
         <div class="paint-tools"><button type="button" class="secondary" id="paint-save-json">그림 JSON</button><button type="button" class="secondary" id="paint-open-file">그림 불러오기</button><input type="file" id="paint-file" accept="image/png,.png,.json,application/json" hidden></div>
-        <details class="paint-draft prop-library" id="prop-library"><summary>내 소품함 <span id="prop-library-count">8칸</span></summary><p>이 브라우저에 그림 복사본을 보관해요. 방에 이미 놓은 소품은 바뀌지 않아요.</p><form id="prop-library-form"><label for="prop-library-name">소품 이름</label><div class="paint-tools"><input type="text" id="prop-library-name" maxlength="28" placeholder="예: 민트색 화분"><button type="submit" class="secondary" id="prop-library-save">새 소품 저장</button></div></form><p id="prop-library-status" role="status"></p><div id="prop-library-records"></div></details>
+        <details class="paint-draft prop-library" id="prop-library"><summary>내 소품함 <span id="prop-library-count">8칸</span></summary><p>이 브라우저에 그림 복사본을 보관해요. 방에 이미 놓은 소품은 바뀌지 않아요.</p><form id="prop-library-form"><label for="prop-library-name">소품 이름</label><div class="paint-tools"><input type="text" id="prop-library-name" maxlength="28" placeholder="예: 민트색 화분"><button type="submit" class="secondary" id="prop-library-save">새 소품 저장</button></div></form><p id="prop-library-status" role="status"></p><div id="prop-library-records"></div><details class="prop-backup" id="prop-sheet"><summary>소품 아틀라스 <span>여러 소품을 한 장으로</span></summary><p>보관한 모든 소품을 투명 PNG 한 장으로 받고, 이름·영역·배치 기준점은 JSON에서 확인하세요.</p><div class="paint-tools"><label class="sr-only" for="prop-sheet-scale">아틀라스 크기</label><select id="prop-sheet-scale"><option value="1">1배 원본</option><option value="3">3배 확대</option></select><button type="button" class="secondary" id="prop-sheet-zip">아틀라스 ZIP</button></div><p id="prop-sheet-note" role="status"></p></details><details class="prop-backup" id="prop-backup"><summary>소품함 백업 <span>다른 기기로 옮기기</span></summary><div class="paint-tools"><button type="button" class="secondary" id="prop-backup-save">백업 JSON 받기</button><button type="button" class="secondary" id="prop-backup-open">백업 파일 열기</button><input type="file" id="prop-backup-file" accept=".json,application/json" hidden></div><p id="prop-backup-note" role="status"></p><div id="prop-backup-review" hidden><div id="prop-backup-list"></div><div class="paint-tools"><button type="button" class="secondary" id="prop-backup-apply">고른 소품 가져오기</button><button type="button" class="secondary" id="prop-backup-cancel">취소</button></div></div></details></details>
         <details class="paint-draft" id="paint-draft"><summary>그림 보관 <span>이 브라우저에 1개</span></summary><p id="paint-draft-state" role="status"></p><p>저장 버튼을 누르면 지금 그림으로 한 칸을 덮어써요. 방 배치나 다른 기기와는 공유되지 않아요.</p><div class="paint-tools"><button type="button" class="secondary" id="paint-draft-save">그림 저장</button><button type="button" class="secondary" id="paint-draft-open" disabled>저장한 그림 열기</button><button type="button" class="secondary" id="paint-draft-delete" disabled>보관 삭제</button></div><div class="paint-tools" id="paint-draft-confirm" hidden><span>저장한 그림만 삭제할까요?</span><button type="button" class="secondary" id="paint-draft-delete-confirm">삭제 확인</button><button type="button" class="secondary" id="paint-draft-cancel">취소</button></div></details>
         <div class="paint-tools"><button type="button" id="paint-place" class="secondary" disabled>내 소품 방에 놓기</button><button type="button" id="paint-cancel-place" class="secondary" hidden>배치 취소</button><button type="button" id="paint-remove-room" class="secondary" disabled>방에서 치우기</button></div>
         <p id="paint-status" role="status"></p><p>내 소품은 방마다 하나씩 놓을 수 있어요. 기존 소품은 바뀌지 않으며, 방 에셋 ZIP·게임 에셋 ZIP·작업 JSON에는 내 소품도 들어갑니다.</p></div>
@@ -720,7 +722,7 @@ async function init(){
     ...models.flatMap(m=>hats.flatMap(([hat])=>hairs.map(([hair])=>Promise.all(['walk','idle'].map(kind=>decode(DATA.art[m][hat][hair][kind]))).then(([walk,idle])=>{decoded[m][hat][hair]={walk,idle};})))),
     ...models.flatMap(m=>Object.entries(DATA.parts[m]).flatMap(([category,styles])=>Object.entries(styles).map(([style,frames])=>Promise.all(frames.map(decode)).then(ims=>{decodedParts[m][category][style]=ims;}))))
   ]);
-  addControls();switchTheme(initialTheme);renderSelection();initDraftUI();initActions();initRoomPackage();initShelf();initDye();initFloorTiles();initGameKit();initGIF();initDemo();initQuickNav();initRoomMood();initLooks();initAtlas();initRecipe();initNavGrid();initFrameLab();initPaint();initPaintFiles();initDecoration();initPaintDraft();initRoomGIF();initShelfBackup();initPaletteExport();initResumeWork();initRoomCheck();initPropBuilder();initPropKit();initRug();initPropLibrary();lastTick=performance.now();requestAnimationFrame(loop);
+  addControls();switchTheme(initialTheme);renderSelection();initDraftUI();initActions();initRoomPackage();initShelf();initDye();initFloorTiles();initGameKit();initGIF();initDemo();initQuickNav();initRoomMood();initLooks();initAtlas();initRecipe();initNavGrid();initFrameLab();initPaint();initPaintFiles();initDecoration();initPaintDraft();initRoomGIF();initShelfBackup();initPaletteExport();initResumeWork();initRoomCheck();initPropBuilder();initPropKit();initRug();initPropLibrary();initPropLibraryBackup();initPropLibrarySheet();lastTick=performance.now();requestAnimationFrame(loop);
 }
 init().catch(e=>{console.error(e);setStatus('미리보기를 열지 못했어요. 이 파일을 웹 브라우저에서 열어주세요.',true);});
 
@@ -2352,6 +2354,69 @@ function initPropLibrary(){
  });
  $('prop-library').addEventListener('toggle',()=>{if($('prop-library').open)propLibraryRender();});
  addEventListener('storage',e=>{if(e.key===propLibraryKey&&$('prop-library').open){propPendingDelete=null;propLibraryRender();if($('prop-library-count').textContent!=='사용 불가')propLibraryNote('다른 탭의 소품함 변경을 반영했어요.');}});
+}
+
+/* User-approved, additive copies into free library slots only. */
+const propBackupSchema='dot-pixel-prop-library:v1',propBackupLimit=96*1024;
+let propBackupPending=null,propBackupEpoch=0;
+function readPropBackup(doc){
+ if(!doc||doc.schema!==propBackupSchema||!Array.isArray(doc.props)||doc.props.length>propLibraryLimit)throw Error('소품함 백업 JSON을 확인해주세요.');
+ return doc.props.map((x,i)=>{const temp=propLibraryRecord({id:`00000000-${String(i).padStart(8,'0')}`,name:x?.name,drawing:x?.drawing});return {name:temp.name,drawing:temp.drawing};});
+}
+function propBackupId(records){
+ const exists=new Set(records.map(x=>x.id));let id;do{id=Array.from(crypto.getRandomValues(new Uint32Array(2)),n=>n.toString(16).padStart(8,'0')).join('-');}while(exists.has(id));return id;
+}
+const propBackupKey=x=>JSON.stringify([x.name,x.drawing.pixels]);
+function resetPropBackup(){propBackupPending=null;$('prop-backup-review').hidden=true;$('prop-backup-list').replaceChildren();}
+function showPropBackup(rows){
+ propBackupPending=rows;$('prop-backup-review').hidden=false;const list=$('prop-backup-list');list.replaceChildren();
+ for(const r of rows){const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';label.append(check,document.createTextNode(r.name));list.append(label);}
+ $('prop-backup-note').textContent=`${rows.length}개를 확인했어요. 가져올 소품을 선택하세요. 같은 이름과 그림은 건너뛰고, 빈 칸에만 추가합니다.`;
+}
+function initPropLibraryBackup(){
+ $('prop-backup-save').addEventListener('click',()=>{try{
+   const props=propLibraryRead().map(({name,drawing})=>({name,drawing}));if(!props.length)throw Error('내보낼 소품이 없어요.');
+   download(new Blob([JSON.stringify({schema:propBackupSchema,props})],{type:'application/json'}),'dot-pixel-prop-library.json');$('prop-backup-note').textContent='소품함 백업 다운로드를 요청했어요.';
+ }catch(e){$('prop-backup-note').textContent=e.message||'소품함을 내보내지 못했어요.';}});
+ $('prop-backup-open').addEventListener('click',()=>$('prop-backup-file').click());
+ $('prop-backup-file').addEventListener('change',async e=>{
+   const epoch=++propBackupEpoch,file=e.target.files?.[0];e.target.value='';resetPropBackup();if(!file)return;
+   try{if(file.size>propBackupLimit)throw Error('백업은 96KB 이하의 소품함 JSON만 열 수 있어요.');const source=await file.text();if(epoch!==propBackupEpoch)return;let parsed;try{parsed=JSON.parse(source);}catch(_){throw Error('소품함 백업 JSON을 확인해주세요.');}const rows=readPropBackup(parsed);if(!rows.length)throw Error('가져올 소품이 없어요.');showPropBackup(rows);}
+   catch(e){if(epoch===propBackupEpoch)$('prop-backup-note').textContent=e.message||'소품함 백업을 읽을 수 없어요.';}
+ });
+ $('prop-backup-cancel').addEventListener('click',()=>{++propBackupEpoch;resetPropBackup();$('prop-backup-note').textContent='가져오지 않았어요.';$('prop-backup-open').focus({preventScroll:true});});
+ $('prop-backup-apply').addEventListener('click',()=>{
+   if(!propBackupPending)return;
+   const choices=Array.from($('prop-backup-list').querySelectorAll('input'),(x,i)=>x.checked?propBackupPending[i]:null).filter(Boolean);
+   if(!choices.length){$('prop-backup-note').textContent='가져올 소품을 하나 이상 선택하세요.';return;}
+   try{
+    const rows=propLibraryRead(),seen=new Set(rows.map(propBackupKey)),add=[];let duplicates=0,full=0;
+    for(const r of choices){const signature=propBackupKey(r);if(seen.has(signature)){duplicates++;continue;}if(rows.length+add.length>=propLibraryLimit){full++;continue;}
+      const record={id:propBackupId([...rows,...add]),...r};add.push(record);seen.add(signature);}
+    if(add.length){propLibrarySave([...add,...rows]);propPendingDelete=null;propLibraryRender();}
+    resetPropBackup();$('prop-backup-note').textContent=`${add.length}개 가져옴 · 중복 ${duplicates}개 · 빈 칸 부족 ${full}개. 기존 소품은 그대로예요.`;$('prop-backup-open').focus({preventScroll:true});
+   }catch(e){$('prop-backup-note').textContent='저장하지 못했어요. 기존 소품은 그대로예요.';}
+ });
+}
+
+/* Engine-friendly atlas. Stable visible order; per-item names do not become file paths. */
+function propLibrarySheet(rows,scale){
+ if(!rows.length)throw Error('먼저 소품함에 그림을 보관해주세요.');
+ if(![1,3].includes(scale))throw Error('1배 또는 3배 크기를 골라주세요.');
+ const cols=Math.min(4,rows.length),lines=Math.ceil(rows.length/cols),cell=26*scale,side=24*scale;
+ const image=canvas(cols*cell,lines*cell),c=image.getContext('2d');const sprites=[];
+ rows.forEach(({name,drawing},i)=>{
+  const x=i%cols*cell+scale,y=Math.floor(i/cols)*cell+scale;let left=24,top=24,right=0,bottom=0;
+  drawing.pixels.forEach((v,j)=>{if(!v)return;const u=j%24,w=Math.floor(j/24);c.fillStyle=v;c.fillRect(x+u*scale,y+w*scale,scale,scale);left=Math.min(left,u);top=Math.min(top,w);right=Math.max(right,u+1);bottom=Math.max(bottom,w+1);});
+  sprites.push({name,rectPx:[x,y,side,side],pivotWithinRectPx:[12*scale,22*scale],visibleWithinRectPx:[left,top,right-left,bottom-top].map(v=>v*scale)});
+ });
+ return {image,manifest:{schema:'dot-pixel-prop-atlas:v1',image:'prop-atlas.png',dimensionsPx:[image.width,image.height],scale,origin:'top-left',alpha:'binary',cellGutterPx:scale,source:'Current device-local prop library; artwork origin is not verified.',sprites}};
+}
+function initPropLibrarySheet(){
+ $('prop-sheet-zip').addEventListener('click',()=>{
+  try{const size=Number($('prop-sheet-scale').value),{image,manifest}=propLibrarySheet(propLibraryRead(),size);download(zip([[manifest.image,pngBytes(image)],['prop-atlas.json',toJSON(manifest)]]),`dot-prop-atlas-${size}x.zip`);$('prop-sheet-note').textContent=`소품 ${manifest.sprites.length}개의 투명 아틀라스 ZIP 다운로드를 요청했어요.`;}
+  catch(e){$('prop-sheet-note').textContent=e.message||'아틀라스 ZIP을 만들지 못했어요.';}
+ });
 }
 
 </script></body></html>
