@@ -106,13 +106,14 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
 @media(max-width:720px){#themes{grid-template-columns:repeat(2,minmax(0,1fr))}#themes button:last-child:nth-child(odd){grid-column:1/-1}}
 #mood-proof-out:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#mood-proof-out figure{min-width:0;margin:0}#mood-proof-out figcaption{font-size:12px;font-weight:bold;margin:3px 0;padding:2px 5px}#mood-proof-out canvas{display:block;width:100%;height:auto;background:#ded0b5;border:1px solid #9e866a;image-rendering:pixelated}
 @media(max-width:520px){#mood-proof-out:not([hidden]){grid-template-columns:1fr}#mood-proof-out canvas{width:min(100%,275px)}}
+.shelf-preview:not([hidden]){display:grid;justify-items:start;gap:6px;padding:7px;margin-top:8px;border:1px dashed #978067;background:#f6e8ce}.shelf-room-thumbnail{display:block;width:min(100%,275px);height:auto;border:1px solid #967b64;background:#ddd0b3;image-rendering:pixelated}.shelf-preview-cast{display:flex;gap:7px}.shelf-preview-cast figure{margin:0;padding:4px 7px;border:1px solid #a48b6c;text-align:center;background:#e5d2b0}.shelf-preview-cast canvas{width:51px;height:66px;display:block;image-rendering:pixelated}.shelf-preview figcaption,.shelf-preview-caption{font-size:11px;font-weight:bold}
 </style></head>
 <body>
 <main class="sheet">
   <noscript><p class="no-script">첨부 미리 보기에서는 실행되지 않을 수 있어요. HTML을 저장한 뒤 데스크톱 Chrome에서 열어주세요.</p></noscript>
   <header class="mast">
     <svg class="mark" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#a94f46" d="M2 5h20v14H2z"/><path fill="#f4d6a6" d="M4 7h16v2h-2v2h-2v2h-2v2h-4v-2H8v-2H6V9H4zM4 11h2v2H4zm14 0h2v2h-2zM4 16h5v1H4zm11 0h5v1h-5z"/></svg>
-    <div><p class="kicker">PIXEL ASSET STUDIO</p><h1>카이로소프트 스타일 도트 생성기</h1></div><span class="stamp">제작실 <b>58</b></span>
+    <div><p class="kicker">PIXEL ASSET STUDIO</p><h1>카이로소프트 스타일 도트 생성기</h1></div><span class="stamp">제작실 <b>59</b></span>
   </header>
   <p class="subtitle">도트 캐릭터를 만들고, 꾸민 방을 직접 걸어보세요.</p>
   <nav class="quick-nav" aria-label="제작실 바로가기">
@@ -451,11 +452,12 @@ function targetFromEvent(e){
   const [,,w,h]=propByID(selectedProp).footprint;
   return [round(((dy+dx)/2-w/2)/grid)*grid,round(((dy-dx)/2-h/2)/grid)*grid];
 }
+function positionedProp(p, coords){
+  const [u,v,w,h]=p.footprint,[x,y]=coords||[u,v],[rx,ry,rw,rh]=p.rect;
+  return {...p,footprint:[x,y,w,h],rect:[rx+round(16*((x-u)-(y-v))),ry+round(8*((x-u)+(y-v))),rw,rh]};
+}
 function placedProps(shown=true,includeDecoration=true,artLayers=layers){
-  const result=artLayers.filter(x=>!shown||visible.has(x.id)).map(p=>{
-    const f=footprintFor(p),[x,y]=project(f[0]-p.footprint[0],f[1]-p.footprint[1]), [rx,ry,rw,rh]=p.rect;
-    return {...p,footprint:f,rect:[rx+x-scene.origin[0],ry+y-scene.origin[1],rw,rh]};
-  });
+  const result=artLayers.filter(x=>!shown||visible.has(x.id)).map(p=>positionedProp(p,layout.get(p.id)));
   if(includeDecoration)result.push(...decoSourceAssets());
   if(!layout.size&&(!includeDecoration||!decoCurrent()))return result;
   return sortedProps(result);
@@ -1057,7 +1059,7 @@ function pendingShelfDelete(id){pendingDelete=id;renderShelf();}
 function renderShelf(){
  const list=$('shelf-entries');list.replaceChildren();$('shelf-count').textContent=`${shelf.length} / ${shelfLimit}`;$('shelf-save').disabled=!shelfAvailable;
  if(!shelf.length){const note=document.createElement('p');note.className='shelf-empty';note.textContent='이 브라우저에 저장된 작업이 없어요.';list.append(note);}
- for(const record of shelf){
+ for(const [index,record] of shelf.entries()){
    const row=document.createElement('article');row.className='shelf-card';const text=document.createElement('div');const name=document.createElement('strong');name.textContent=record.doc.name;text.append(name);
    const info=document.createElement('p'), room=DATA.scenes[record.doc.layout.theme||(record.doc.layout.schema==='dot-post-office-layout:v1'?'post-office':'')];info.textContent=room.label+' · '+record.doc.actors.map(a=>a.code).join(' / ');text.append(info);row.append(text);
    const links=document.createElement('div');links.className='shelf-tools';const button=(word,id,fn)=>{const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=word;b.dataset.shelfAction=id;b.addEventListener('click',fn);links.append(b);};
@@ -1067,9 +1069,23 @@ function renderShelf(){
       button('취소','cancel-delete',()=>pendingShelfDelete(null));
    }else{
       button('열기','load',()=>{try{commitProject(record.doc);}catch(e){shelfMessage(e.message,true);}});
+      button('JSON 받기','download',()=>{try{
+       const {layout,name}=validateProject(record.doc);download(new Blob([toJSON(record.doc)],{type:'application/json'}),`dot-pixel-${layout.theme}-project.json`);shelfMessage(`“${name}” 저장본의 JSON 다운로드를 요청했어요.`);
+      }catch(e){shelfMessage(e.message||'저장된 작업을 내보내지 못했어요.',true);}});
       button('삭제','delete',()=>pendingShelfDelete(record.id));
    }
-   row.append(links);list.append(row);
+   row.append(links);
+   if(pendingDelete!==record.id){
+    const target=document.createElement('div');target.id='shelf-preview-'+index;target.className='shelf-preview';target.hidden=true;
+    const toggle=document.createElement('button');toggle.type='button';toggle.className='secondary';toggle.dataset.shelfAction='preview';toggle.textContent='미리보기';toggle.setAttribute('aria-controls',target.id);toggle.setAttribute('aria-expanded','false');
+    toggle.addEventListener('click',()=>{
+     if(!target.hidden){target.hidden=true;toggle.textContent='미리보기';toggle.setAttribute('aria-expanded','false');return;}
+     try{if(!target.firstChild)drawShelfPreview(record.doc,target);target.hidden=false;toggle.textContent='미리보기 닫기';toggle.setAttribute('aria-expanded','true');}
+     catch(e){shelfMessage(e.message||'작업 미리보기를 만들지 못했어요.',true);}
+    });
+    links.prepend(toggle);row.append(target);
+   }
+   list.append(row);
  }
  refreshShelfBackup();renderResumeWork();
 }
@@ -1087,7 +1103,9 @@ function initShelf(){
   $('shelf-save').addEventListener('click',()=>{
    if(!readShelf()){renderShelf();return;}
    if(shelf.length>=shelfLimit){shelfMessage('8개를 모두 사용했어요. 하나를 지우거나 JSON으로 내려받으세요.',true);return;}
-   const name=$('shelf-name').value.trim(),doc=buildProject(name),id=[...crypto.getRandomValues(new Uint32Array(2))].map(n=>n.toString(16)).join('-');
+   const name=$('shelf-name').value.trim(),doc=buildProject(name);
+   try{validateProject(doc);}catch(e){shelfMessage(e.message||'작업을 저장하지 못했어요.',true);return;}
+   const id=[...crypto.getRandomValues(new Uint32Array(2))].map(n=>n.toString(16)).join('-');
    if(persistShelf([{id,doc},...shelf])){$('shelf-name').value='';pendingDelete=null;renderShelf();shelfMessage(`“${doc.name}” 작업을 이 브라우저에 저장했어요.`);}
   });
   $('shelf-export').addEventListener('click',()=>{try{const doc=buildProject($('shelf-name').value.trim());validateProject(doc);download(new Blob([toJSON(doc)],{type:'application/json'}),'dot-pixel-project.json');shelfMessage('작업 JSON 다운로드를 요청했어요.');}catch(e){shelfMessage('작업 JSON을 만들지 못했어요.',true);}});
@@ -2713,6 +2731,25 @@ function initMoodProof(){
    note.textContent='비교 한 장과 기본·노을·밤 PNG 세 장을 ZIP으로 요청했어요.';
   }catch(e){note.textContent='비교 ZIP을 만들지 못했어요.';}
  });
+}
+
+/* Preview stored room pixels and appearances without opening it or modifying its data. */
+function drawShelfPreview(project,target){
+ const {layout,style,selected}=validateProject(project);
+ const room=DATA.scenes[layout.theme],art=themeArt(room.id,layout.mood),pairs=new Map(layout.pairs);
+ const painted=canvas(275,205),ctx=painted.getContext('2d');painted.className='shelf-room-thumbnail';painted.setAttribute('aria-label','저장된 방의 배치 미리보기');ctx.drawImage(transparentShell(room.id,layout.mood),0,0);drawRug(ctx,room,layout.mood,layout.rug);
+ const props=art.layers.filter(p=>layout.visible.includes(p.id)).map(p=>positionedProp(p,pairs.get(p.id)));
+ if(layout.decoration)props.push(decoRendered(layout.decoration,room));
+ for(const {im,rect} of (pairs.size||layout.decoration?sortedProps(props):props))ctx.drawImage(im,rect[0],rect[1]);
+ const meta=document.createElement('p');meta.className='shelf-preview-caption';
+ meta.textContent=`${lightMoods[layout.mood]} · 소품 ${props.length}개${layout.rug?' · 바닥 깔개':''} · 열 때 조작: ${shortNames[selected]}`;
+ const cast=document.createElement('div');cast.className='shelf-preview-cast';
+ for(const m of models){
+  const preview=canvas(34,44),figure=document.createElement('figure'),label=document.createElement('figcaption');
+  paintPairCard(preview,m,style[m]);label.textContent=shortNames[m];preview.dataset.shelfActor=m;figure.append(preview,label);cast.append(figure);
+ }
+ const note=document.createElement('p');note.textContent='저장된 방과 외형만 미리 보여요. 열기 전에는 현재 작업이 바뀌지 않아요.';
+ target.append(meta,painted,cast,note);
 }
 
 </script></body></html>
