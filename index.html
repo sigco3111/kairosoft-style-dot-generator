@@ -107,13 +107,14 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
 #mood-proof-out:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#mood-proof-out figure{min-width:0;margin:0}#mood-proof-out figcaption{font-size:12px;font-weight:bold;margin:3px 0;padding:2px 5px}#mood-proof-out canvas{display:block;width:100%;height:auto;background:#ded0b5;border:1px solid #9e866a;image-rendering:pixelated}
 @media(max-width:520px){#mood-proof-out:not([hidden]){grid-template-columns:1fr}#mood-proof-out canvas{width:min(100%,275px)}}
 .shelf-preview:not([hidden]){display:grid;justify-items:start;gap:6px;padding:7px;margin-top:8px;border:1px dashed #978067;background:#f6e8ce}.shelf-room-thumbnail{display:block;width:min(100%,275px);height:auto;border:1px solid #967b64;background:#ddd0b3;image-rendering:pixelated}.shelf-preview-cast{display:flex;gap:7px}.shelf-preview-cast figure{margin:0;padding:4px 7px;border:1px solid #a48b6c;text-align:center;background:#e5d2b0}.shelf-preview-cast canvas{width:51px;height:66px;display:block;image-rendering:pixelated}.shelf-preview figcaption,.shelf-preview-caption{font-size:11px;font-weight:bold}
+#shelf-import-title{font-size:13px;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}#shelf-import-review:not([hidden]){border:2px solid #7a6049;padding:9px}
 </style></head>
 <body>
 <main class="sheet">
   <noscript><p class="no-script">첨부 미리 보기에서는 실행되지 않을 수 있어요. HTML을 저장한 뒤 데스크톱 Chrome에서 열어주세요.</p></noscript>
   <header class="mast">
     <svg class="mark" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#a94f46" d="M2 5h20v14H2z"/><path fill="#f4d6a6" d="M4 7h16v2h-2v2h-2v2h-2v2h-4v-2H8v-2H6V9H4zM4 11h2v2H4zm14 0h2v2h-2zM4 16h5v1H4zm11 0h5v1h-5z"/></svg>
-    <div><p class="kicker">PIXEL ASSET STUDIO</p><h1>카이로소프트 스타일 도트 생성기</h1></div><span class="stamp">제작실 <b>59</b></span>
+    <div><p class="kicker">PIXEL ASSET STUDIO</p><h1>카이로소프트 스타일 도트 생성기</h1></div><span class="stamp">제작실 <b>60</b></span>
   </header>
   <p class="subtitle">도트 캐릭터를 만들고, 꾸민 방을 직접 걸어보세요.</p>
   <nav class="quick-nav" aria-label="제작실 바로가기">
@@ -158,7 +159,7 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
       <details class="prop-controls" id="shelf-panel" tabindex="-1"><summary>작업 보관함 <span>캐릭터와 배치를 함께 저장</span></summary>
         <div class="props-inner project-shelf"><p>한 방의 배치와 두 캐릭터 외형을 함께 저장해요. 이 브라우저의 보관함에는 최대 8개를 넣을 수 있어요. 다른 기기에서 열려면 작업 JSON으로 내려받으세요.</p>
         <label for="shelf-name">작업 이름 <span id="shelf-count"></span></label><input type="text" id="shelf-name" maxlength="36" placeholder="비워두면 테마 이름으로 저장">
-        <div class="room-exports"><button type="button" class="primary" id="shelf-save">이 브라우저에 저장</button><button type="button" class="secondary" id="shelf-export">작업 JSON</button><button type="button" class="secondary" id="shelf-import">작업 불러오기</button><input type="file" id="shelf-file" accept=".json,application/json" hidden></div>
+        <div class="room-exports"><button type="button" class="primary" id="shelf-save">이 브라우저에 저장</button><button type="button" class="secondary" id="shelf-export">작업 JSON</button><button type="button" class="secondary" id="shelf-import">작업 불러오기</button><input type="file" id="shelf-file" accept=".json,application/json" hidden></div><section id="shelf-import-review" class="shelf-card" aria-labelledby="shelf-import-title" hidden><h3 id="shelf-import-title" tabindex="-1"></h3><div id="shelf-import-preview" class="shelf-preview"></div><div class="shelf-tools"><button type="button" class="primary" id="shelf-import-apply">이 작업 열기</button><button type="button" class="secondary" id="shelf-import-cancel">취소</button></div></section>
         <details class="recipe" id="recipe-panel"><summary>작업 링크 <span>파일 없이 다른 브라우저에서 열기</span></summary><div class="parts-inner"><p>링크를 가진 사람은 현재 방 배치와 두 캐릭터 조합을 열 수 있어요. 작업 이름·저장 목록·직접 그린 소품·캐릭터의 현재 위치는 링크에 담지 않아요.</p><button type="button" class="secondary" id="recipe-make">현재 작업 링크 만들기</button><div id="recipe-out" hidden><label for="recipe-field" class="sr-only">현재 작업 링크</label><input type="url" id="recipe-field" readonly><button type="button" id="recipe-copy" class="secondary">링크 복사</button></div><p id="recipe-status" role="status"></p></div></details><details class="shelf-backup" id="shelf-backup"><summary>보관함 백업 <span>저장한 작업 최대 8개</span></summary><div class="parts-inner"><p>보관함에 저장한 작업만 한 파일로 옮겨요. 복원은 새 작업을 추가하고, 이미 있는 작업은 그대로 둡니다.</p><div class="room-exports"><button type="button" class="secondary" id="shelf-backup-save">보관함 백업 JSON</button><button type="button" class="secondary" id="shelf-backup-open">백업 읽기</button><input type="file" id="shelf-backup-file" accept=".json,application/json" hidden></div><div id="backup-preview" hidden><p id="backup-count"></p><div id="backup-rows"></div><div class="room-exports"><button type="button" class="primary" id="shelf-backup-apply" disabled>선택한 작업 추가</button><button type="button" class="secondary" id="shelf-backup-cancel">취소</button></div></div><p id="shelf-backup-status" role="status"></p></div></details><p id="shelf-status" role="status"></p><div id="shelf-entries"></div></div>
       </details>
       <details class="prop-controls paint-panel" id="paint-panel" tabindex="-1"><summary>소품 그리기 <span>24×24 도트 · 투명 PNG</span></summary>
@@ -1028,7 +1029,7 @@ function initRoomPackage(){
 
 /* Owner's workspace stays in this browser unless the user downloads a file. */
 const shelfKey='kairosoft-style-dot-generator:workspace:v1', shelfLimit=8;
-let shelf=[], shelfAvailable=true, pendingDelete=null,shelfImportEpoch=0;
+let shelf=[], shelfAvailable=true, pendingDelete=null,shelfImportEpoch=0,pendingShelfImport=null;
 function shelfMessage(text,error=false){$('shelf-status').textContent=text;$('shelf-status').toggleAttribute('data-error',error);}
 function readCode(text){
  const input=typeof text==='string'?text.trim().toUpperCase():'';let index,dye=null;
@@ -1109,14 +1110,27 @@ function initShelf(){
    if(persistShelf([{id,doc},...shelf])){$('shelf-name').value='';pendingDelete=null;renderShelf();shelfMessage(`“${doc.name}” 작업을 이 브라우저에 저장했어요.`);}
   });
   $('shelf-export').addEventListener('click',()=>{try{const doc=buildProject($('shelf-name').value.trim());validateProject(doc);download(new Blob([toJSON(doc)],{type:'application/json'}),'dot-pixel-project.json');shelfMessage('작업 JSON 다운로드를 요청했어요.');}catch(e){shelfMessage('작업 JSON을 만들지 못했어요.',true);}});
-  $('shelf-import').addEventListener('click',()=>$('shelf-file').click());
+  function clearShelfImport(){pendingShelfImport=null;$('shelf-import-review').hidden=true;$('shelf-import-preview').replaceChildren();$('shelf-import-title').textContent='';}
+  $('shelf-import').addEventListener('click',()=>{++shelfImportEpoch;clearShelfImport();shelfMessage('');$('shelf-file').click();});
   $('shelf-file').addEventListener('change',async e=>{
-   const file=e.target.files?.[0],epoch=++shelfImportEpoch;e.target.value='';if(!file)return;
+   const file=e.target.files?.[0],epoch=++shelfImportEpoch;e.target.value='';clearShelfImport();if(!file)return;
    if(file.size>65536){shelfMessage('작업 JSON은 64KB 이하여야 해요.',true);return;}
-   let doc;try{doc=JSON.parse(await file.text());}catch(_){if(epoch===shelfImportEpoch)shelfMessage('올바른 작업 JSON이 아니에요.',true);return;}
-   if(epoch!==shelfImportEpoch)return;
-   try{commitProject(doc);}catch(e){shelfMessage(e.message,true);}
+   shelfMessage('파일을 읽는 중이에요.');
+   try{
+    let doc;try{doc=JSON.parse(await file.text());}catch(_){throw Error('올바른 작업 JSON이 아니에요.');}
+    if(epoch!==shelfImportEpoch)return;
+    const checked=validateProject(doc),room=DATA.scenes[checked.layout.theme];
+    drawShelfPreview(doc,$('shelf-import-preview'));pendingShelfImport=doc;
+    const title=$('shelf-import-title');title.textContent=`파일 미리보기: ${checked.name} · ${room.label}`;$('shelf-import-review').hidden=false;
+    shelfMessage('파일을 읽었어요. 열기 전에는 현재 작업을 바꾸지 않아요.');title.focus({preventScroll:true});
+   }catch(e){if(epoch===shelfImportEpoch){clearShelfImport();shelfMessage(e.message||'작업 파일을 확인하지 못했어요.',true);}}
   });
+  $('shelf-import-apply').addEventListener('click',()=>{
+   if(!pendingShelfImport)return;
+   try{commitProject(pendingShelfImport);clearShelfImport();$('shelf-import').focus({preventScroll:true});}
+   catch(e){shelfMessage(e.message||'작업을 열지 못했어요.',true);}
+  });
+  $('shelf-import-cancel').addEventListener('click',()=>{++shelfImportEpoch;clearShelfImport();shelfMessage('파일을 열지 않았어요.');$('shelf-import').focus({preventScroll:true});});
 }
 
 /* Optional garment-only dye. Preset coat palettes keep their older behavior. */
@@ -2748,7 +2762,7 @@ function drawShelfPreview(project,target){
   const preview=canvas(34,44),figure=document.createElement('figure'),label=document.createElement('figcaption');
   paintPairCard(preview,m,style[m]);label.textContent=shortNames[m];preview.dataset.shelfActor=m;figure.append(preview,label);cast.append(figure);
  }
- const note=document.createElement('p');note.textContent='저장된 방과 외형만 미리 보여요. 열기 전에는 현재 작업이 바뀌지 않아요.';
+ const note=document.createElement('p');note.textContent='이 방의 배치와 두 캐릭터 외형을 미리 보여요. 열기 전에는 현재 작업이 바뀌지 않아요.';
  target.append(meta,painted,cast,note);
 }
 
