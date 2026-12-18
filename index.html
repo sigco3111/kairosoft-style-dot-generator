@@ -94,13 +94,17 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
 .prop-backup{margin-top:8px;border-top:1px dotted #ad8d6f}.prop-backup #prop-backup-note:empty{display:none}.prop-backup #prop-backup-list label{padding:4px;min-height:44px;gap:5px;display:flex;align-items:center;overflow-wrap:anywhere;border-bottom:1px dotted #a78362}.prop-backup input[type=checkbox]{width:19px;height:19px;accent-color:#417b6d}
 
 .tile-custom{margin-top:6px;padding-top:4px;border-top:1px dotted #ab8866}.tile-custom input[type=color]{width:100%;min-width:0;height:44px;border:1px solid #a78362;background:#fff0d2;padding:4px}.tile-custom #tile-custom-reset{margin-top:5px}
+
+.swatch-panel .swatch-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(116px,1fr));gap:4px;margin-top:4px}.swatch-panel #swatch-options{max-height:196px;overflow:auto;overscroll-behavior:contain}.swatch-panel button.swatch-button{width:100%;min-height:44px;display:flex;align-items:center;gap:4px;padding:3px;font-size:10px;max-width:none}.swatch-panel button.swatch-button::before,.swatch-sample{content:'';width:17px;height:17px;border:1px solid #544a3c;background:var(--tone);flex:none}.swatch-sample:not([hidden]){display:inline-block;vertical-align:middle}.swatch-panel .swatch-row{display:flex;min-width:0;gap:3px}.swatch-panel .swatch-row button:last-child{font-size:10px;padding:3px;min-height:44px;flex:none}.swatch-panel #swatch-status:empty{display:none}
+
+.shade-panel #shade-message:empty{display:none}.shade-panel input[type=color]{width:100%;min-width:0;height:44px;border:1px solid #a78362;background:#fff0d2;padding:4px}.shade-panel #shade-pen{align-self:end;min-height:44px;padding:3px}.shade-panel canvas{max-width:120px}
 </style></head>
 <body>
 <main class="sheet">
   <noscript><p class="no-script">첨부 미리 보기에서는 실행되지 않을 수 있어요. HTML을 저장한 뒤 데스크톱 Chrome에서 열어주세요.</p></noscript>
   <header class="mast">
     <svg class="mark" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#a94f46" d="M2 5h20v14H2z"/><path fill="#f4d6a6" d="M4 7h16v2h-2v2h-2v2h-2v2h-4v-2H8v-2H6V9H4zM4 11h2v2H4zm14 0h2v2h-2zM4 16h5v1H4zm11 0h5v1h-5z"/></svg>
-    <div><p class="kicker">PIXEL ASSET STUDIO</p><h1>카이로소프트 스타일 도트 생성기</h1></div><span class="stamp">제작실 <b>48</b></span>
+    <div><p class="kicker">PIXEL ASSET STUDIO</p><h1>카이로소프트 스타일 도트 생성기</h1></div><span class="stamp">제작실 <b>50</b></span>
   </header>
   <p class="subtitle">도트 캐릭터를 만들고, 꾸민 방을 직접 걸어보세요.</p>
   <nav class="quick-nav" aria-label="제작실 바로가기">
@@ -151,11 +155,11 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
       <details class="prop-controls paint-panel" id="paint-panel" tabindex="-1"><summary>소품 그리기 <span>24×24 도트 · 투명 PNG</span></summary>
         <div class="props-inner"><p id="paint-guide">빈 칸에 그리거나 밑그림을 불러오세요. 마우스와 손가락을 쓰거나, 그림에 초점을 둔 뒤 방향키로 이동하고 스페이스로 그릴 수 있어요.</p>
         <details id="prop-builder" class="prop-builder"><summary>입체 소품 만들기 <span>크기 · 높이 · 색</span></summary><div class="parts-inner"><p>정해진 형태의 크기와 색을 바꿔 새 밑그림을 만들어요. 그림판에 옮기기 전에는 지금 그림은 그대로예요.</p><label class="builder-shape" for="builder-shape">형태 <select id="builder-shape"></select></label><div class="builder-body"><canvas id="builder-preview" width="24" height="24" aria-label="만들 소품 미리보기"></canvas><div class="builder-ranges"><label for="builder-w">가로 <output id="builder-w-val">9</output></label><input type="range" id="builder-w" min="6" max="12" value="9"><label for="builder-d">깊이 <output id="builder-d-val">6</output></label><input type="range" id="builder-d" min="4" max="8" value="6"><label for="builder-h">높이 <output id="builder-h-val">7</output></label><input type="range" id="builder-h" min="5" max="10" value="7"></div></div><div class="paint-tools"><label for="builder-base">재질색</label><input type="color" id="builder-base" value="#ae8863"><label for="builder-edge">포인트색</label><input type="color" id="builder-edge" value="#739987"></div><button type="button" class="secondary" id="builder-apply">그림판으로 옮기기</button></div></details>
-        <div class="paint-stage"><canvas id="paint-canvas" width="240" height="240" tabindex="0" aria-label="소품 그림판 24 × 24" aria-describedby="paint-guide paint-cursor"></canvas></div>
+        <details class="prop-builder swatch-panel" id="swatch-panel"><summary>색 가져오기 <span>방 · 캐릭터 · 소품 · 파일</span></summary><div class="parts-inner"><p>지금 쓰는 색이나 팔레트 JSON에서 색을 골라, 펜이나 새 소품·타일에 쓸 수 있어요. 기존 그림은 바뀌지 않아요.</p><div class="paint-tools"><label class="sr-only" for="swatch-sources">팔레트 출처</label><select id="swatch-sources"></select><button type="button" class="secondary" id="swatch-refresh">다시 읽기</button><button type="button" class="secondary" id="swatch-import">팔레트 JSON 열기</button><input type="file" id="swatch-file" accept=".json,application/json" hidden></div><p id="swatch-result"></p><div id="swatch-options" class="swatch-list"></div><p>선택한 색 <span id="swatch-picked-sample" class="swatch-sample" hidden></span> <code id="swatch-picked">없음</code></p><div class="paint-tools"><label class="sr-only" for="swatch-target">적용할 곳</label><select id="swatch-target"></select><button type="button" class="secondary" id="swatch-apply" disabled>이 색 적용</button><button type="button" class="secondary" id="swatch-save" disabled>색 보관</button></div><p id="swatch-status" role="status"></p><details><summary>보관한 색 <span id="swatch-count">0 / 12</span></summary><div class="swatch-list" id="swatch-saved"></div></details></div></details>        <div class="paint-stage"><canvas id="paint-canvas" width="240" height="240" tabindex="0" aria-label="소품 그림판 24 × 24" aria-describedby="paint-guide paint-cursor"></canvas></div>
         <p id="paint-cursor" aria-live="off"></p><div class="paint-colors" id="paint-colors" aria-label="색 팔레트"></div>
         <div class="paint-tools"><label for="paint-ink">직접 고르기</label><input type="color" id="paint-ink"><button type="button" class="secondary" data-paint-mode="draw" aria-pressed="true">그리기</button><button type="button" class="secondary" data-paint-mode="erase" aria-pressed="false">지우개</button></div>
         <div class="paint-tools"><button type="button" class="secondary" data-paint-mode="fill" aria-pressed="false">채우기</button><button type="button" class="secondary" data-paint-mode="sample" aria-pressed="false">색 집기</button><label class="paint-mirror"><input type="checkbox" id="paint-mirror"> 좌우 대칭으로 그리기</label></div>
-        <div class="paint-tools"><button type="button" class="secondary" id="paint-flip">좌우 뒤집기</button><button type="button" class="secondary" id="paint-rotate">90° 돌리기</button></div>
+        <details class="prop-builder shade-panel" id="shade-panel"><summary>같은 색 한 번에 바꾸기</summary><div class="parts-inner"><p>그림판에서 같은 RGB 색만 골라 바꿔요. 이미 방에 놓은 복사본은 그대로예요.</p><div class="rug-settings"><label for="shade-from">지금 색<select id="shade-from"></select></label><label for="shade-to">바꿀 색<input type="color" id="shade-to"></label><button type="button" class="secondary" id="shade-pen">펜 색 쓰기</button></div><div class="paint-tools"><button type="button" class="secondary" id="shade-stage" disabled>미리보기</button><button type="button" class="secondary" id="shade-apply" disabled>그림에 적용</button></div><div id="shade-preview-wrap" hidden><canvas id="shade-preview" width="24" height="24" aria-label="색을 바꾼 그림 미리보기"></canvas></div><p id="shade-message" role="status"></p></div></details>        <div class="paint-tools"><button type="button" class="secondary" id="paint-flip">좌우 뒤집기</button><button type="button" class="secondary" id="paint-rotate">90° 돌리기</button></div>
         <div class="paint-tools"><button type="button" class="secondary" id="paint-undo" disabled>되돌리기</button><button type="button" class="secondary" id="paint-redo" disabled>다시 실행</button><button type="button" class="secondary" id="paint-clear">비우기</button></div>
         <div class="paint-tools"><label class="sr-only" for="paint-template">밑그림 선택</label><select id="paint-template"></select><button type="button" class="secondary" id="paint-apply-template">밑그림 적용</button></div>
         <div class="paint-tools"><label class="sr-only" for="paint-scale">PNG 크기</label><select id="paint-scale"><option value="1">24×24 원본</option><option value="3">72×72 확대</option></select><button type="button" class="primary" id="paint-download" disabled>투명 PNG</button><button type="button" class="secondary" id="prop-kit" disabled>소품 ZIP</button></div>
@@ -724,7 +728,7 @@ async function init(){
     ...models.flatMap(m=>hats.flatMap(([hat])=>hairs.map(([hair])=>Promise.all(['walk','idle'].map(kind=>decode(DATA.art[m][hat][hair][kind]))).then(([walk,idle])=>{decoded[m][hat][hair]={walk,idle};})))),
     ...models.flatMap(m=>Object.entries(DATA.parts[m]).flatMap(([category,styles])=>Object.entries(styles).map(([style,frames])=>Promise.all(frames.map(decode)).then(ims=>{decodedParts[m][category][style]=ims;}))))
   ]);
-  addControls();switchTheme(initialTheme);renderSelection();initDraftUI();initActions();initRoomPackage();initShelf();initDye();initFloorTiles();initTileCustom();initGameKit();initGIF();initDemo();initQuickNav();initRoomMood();initLooks();initAtlas();initRecipe();initNavGrid();initFrameLab();initPaint();initPaintFiles();initDecoration();initPaintDraft();initRoomGIF();initShelfBackup();initPaletteExport();initResumeWork();initRoomCheck();initPropBuilder();initPropKit();initRug();initPropLibrary();initPropLibraryBackup();initPropLibrarySheet();lastTick=performance.now();requestAnimationFrame(loop);
+  addControls();switchTheme(initialTheme);renderSelection();initDraftUI();initActions();initRoomPackage();initShelf();initDye();initFloorTiles();initTileCustom();initGameKit();initGIF();initDemo();initQuickNav();initRoomMood();initLooks();initAtlas();initRecipe();initNavGrid();initFrameLab();initPaint();initPaintFiles();initDecoration();initPaintDraft();initRoomGIF();initShelfBackup();initPaletteExport();initResumeWork();initRoomCheck();initPropBuilder();initPropKit();initRug();initPropLibrary();initPropLibraryBackup();initPropLibrarySheet();initSwatches();initReplaceShade();lastTick=performance.now();requestAnimationFrame(loop);
 }
 init().catch(e=>{console.error(e);setStatus('미리보기를 열지 못했어요. 이 파일을 웹 브라우저에서 열어주세요.',true);});
 
@@ -1617,7 +1621,7 @@ function paintRender(){
  c.fillStyle='#7a594528';for(let i=1;i<paintSize;i++){c.fillRect(i*paintCell,0,1,paintViewport);c.fillRect(0,i*paintCell,paintViewport,1);}
  if(document.activeElement===node){const [x,y]=paintCursor;c.fillStyle='#422e38';c.fillRect(x*paintCell,y*paintCell,paintCell,2);c.fillRect(x*paintCell,(y+1)*paintCell-2,paintCell,2);c.fillRect(x*paintCell,y*paintCell,2,paintCell);c.fillRect((x+1)*paintCell-2,y*paintCell,2,paintCell);c.strokeStyle='#fff1c4';c.strokeRect(x*paintCell+1.5,y*paintCell+1.5,7,7);}
  decoControls();$('paint-undo').disabled=!paintUndo.length;$('paint-redo').disabled=!paintRedo.length;$('paint-download').disabled=$('prop-kit').disabled=!paintPixels.some(Boolean);
- $('paint-cursor').textContent=`가로 ${paintCursor[0]+1} · 세로 ${paintCursor[1]+1}`;
+ renderShadeOptions();$('paint-cursor').textContent=`가로 ${paintCursor[0]+1} · 세로 ${paintCursor[1]+1}`;
 }
 function paintStep(before){
  if(before.every((v,i)=>v===paintPixels[i]))return false;
@@ -2453,6 +2457,92 @@ function initTileCustom(){
  }
  for(const key of ['base','joint','texture'])$('tile-custom-'+key).addEventListener('input',edit);
  $('tile-custom-reset').addEventListener('click',()=>{tileCustomState.delete(scene.id);renderFloorTiles();tileMessage('테마 기본 타일로 돌아왔어요.');});renderTileCustom();
+}
+
+/* Exact colors shared across the drawing pen, prop generator and tile exporter. */
+const swatchKey='kairosoft-style-dot-generator:swatches:v1',swatchCap=12,swatchLimit=1024*1024;
+let swatchSelection=null,swatchEpoch=0;
+const colorHex=x=>typeof x==='string'&&/^#[a-fA-F\d]{6}$/.test(x)?x.toLowerCase():null;
+function swatchRead(){
+ const raw=localStorage.getItem(swatchKey);if(!raw)return [];
+ const rows=JSON.parse(raw);if(!Array.isArray(rows)||rows.length>swatchCap||rows.some(x=>!colorHex(x))||new Set(rows.map(colorHex)).size!==rows.length)throw Error('저장된 색상 목록을 읽을 수 없어요. 기존 목록은 지우지 않았어요.');
+ return rows.map(colorHex);
+}
+function swatchColorsFromFile(doc){
+ if(!doc||doc.schema!=='dot-pixel-palette:v1'||!Array.isArray(doc.colors)||!doc.colors.length||doc.colors.length>4096)throw Error('생성기에서 내보낸 팔레트 JSON을 확인해주세요.');
+ const rows=doc.colors.map(x=>colorHex(x?.hex));if(rows.some(x=>!x))throw Error('팔레트에 올바른 RGB 색이 아닌 값이 있어요.');
+ return [...new Set(rows)];
+}
+function swatchMessage(s){$('swatch-status').textContent=s;}
+function swatchPick(hex){swatchSelection=hex;$('swatch-picked').textContent=hex.toUpperCase();$('swatch-picked-sample').style.setProperty('--tone',hex);$('swatch-picked-sample').hidden=false;$('swatch-apply').disabled=false;$('swatch-save').disabled=false;for(const b of document.querySelectorAll('[data-swatch]'))b.setAttribute('aria-pressed',b.dataset.swatch===hex);}
+function colorButton(hex){const btn=document.createElement('button');btn.type='button';btn.className='secondary swatch-button';btn.dataset.swatch=hex;btn.style.setProperty('--tone',hex);btn.textContent=hex.toUpperCase();btn.setAttribute('aria-pressed',String(swatchSelection===hex));btn.addEventListener('click',()=>{swatchPick(hex);swatchMessage('아직 다른 도구에는 적용하지 않았어요.');});return btn;}
+function showSwatchSaved(){
+ const list=$('swatch-saved');list.replaceChildren();let rows;try{rows=swatchRead();}catch(e){swatchMessage(e.message);return;}
+ $('swatch-count').textContent=`${rows.length} / ${swatchCap}`;
+ for(const hex of rows){const item=document.createElement('div');item.className='swatch-row';const remove=document.createElement('button');remove.type='button';remove.className='secondary';remove.textContent='빼기';remove.setAttribute('aria-label',hex.toUpperCase()+' 보관에서 빼기');remove.addEventListener('click',()=>{
+    try{localStorage.setItem(swatchKey,JSON.stringify(swatchRead().filter(x=>x!==hex)));showSwatchSaved();swatchMessage(hex.toUpperCase()+' 색을 목록에서만 뺐어요.');$('swatch-sources').focus({preventScroll:true});}catch(e){swatchMessage(e.message||'목록을 바꾸지 못했어요.');}
+  });item.append(colorButton(hex),remove);list.append(item);}
+}
+function showSwatchCandidates(rows){
+ const list=$('swatch-options'),n=Math.min(64,rows.length);list.replaceChildren(...rows.slice(0,n).map(colorButton));$('swatch-result').textContent=`${rows.length}색${rows.length>n?' 중 앞 '+n+'색 표시':''}`;
+}
+const swatchTargets={pen:['그림판 펜','paint-ink'],material:['입체 소품 재질','builder-base'],accent:['입체 소품 포인트','builder-edge'],tile:['내 타일 바탕','tile-custom-base'],joint:['내 타일 줄눈','tile-custom-joint'],replace:['그림의 바꿀 색','shade-to']};
+function initSwatches(){
+ const source=$('swatch-sources'),destination=$('swatch-target');
+ for(const [key,label] of Object.entries(paletteSources)){const o=document.createElement('option');o.value=key;o.textContent=label;source.append(o);}
+ for(const [key,[label]] of Object.entries(swatchTargets)){const o=document.createElement('option');o.value=key;o.textContent=label;destination.append(o);}
+ function sample(){++swatchEpoch;try{showSwatchCandidates(samplePalette(source.value).map(r=>r.hex.toLowerCase()));swatchMessage('미리 보고 쓸 색을 고르세요.');}catch(e){swatchMessage(e.message||'색을 읽지 못했어요.');}}
+ $('swatch-panel').addEventListener('toggle',()=>{if($('swatch-panel').open){sample();showSwatchSaved();}});
+ source.addEventListener('change',sample);$('swatch-refresh').addEventListener('click',sample);
+ $('swatch-import').addEventListener('click',()=>$('swatch-file').click());
+ $('swatch-file').addEventListener('change',async e=>{
+  const epoch=++swatchEpoch,file=e.target.files?.[0];e.target.value='';if(!file)return;
+  try{if(file.size>swatchLimit)throw Error('1MB 이하 팔레트 JSON만 확인할 수 있어요.');const text=await file.text();if(epoch!==swatchEpoch)return;let doc;try{doc=JSON.parse(text);}catch(_){throw Error('올바른 팔레트 JSON을 선택해주세요.');}showSwatchCandidates(swatchColorsFromFile(doc));swatchMessage('파일에서 읽었어요. 선택하기 전에는 색이 바뀌지 않아요.');}
+  catch(e){if(epoch===swatchEpoch)swatchMessage(e.message||'파일을 읽지 못했어요.');}
+ });
+ $('swatch-save').addEventListener('click',()=>{
+  if(!swatchSelection)return;
+  try{const rows=swatchRead();if(rows.includes(swatchSelection)){swatchMessage('이미 보관한 색이에요.');return;}if(rows.length>=swatchCap){swatchMessage('12칸이 모두 찼어요. 기존 색은 그대로예요.');return;}
+   localStorage.setItem(swatchKey,JSON.stringify([swatchSelection,...rows]));showSwatchSaved();swatchMessage('이 브라우저에 색을 보관했어요.');}
+  catch(e){swatchMessage(e.message||'이 브라우저에 색을 보관하지 못했어요.');}
+ });
+ $('swatch-apply').addEventListener('click',()=>{
+  if(!swatchSelection)return;const [label,id]=swatchTargets[destination.value];
+  if(id==='paint-ink')paintPick(swatchSelection);else{const input=$(id);input.value=swatchSelection;input.dispatchEvent(new Event('input'));}
+  swatchMessage(`${swatchSelection.toUpperCase()}을(를) ${label}에 적용했어요. 기존 그림 픽셀은 그대로예요.`);
+ });
+ addEventListener('storage',e=>{if(e.key===swatchKey&&$('swatch-panel').open)showSwatchSaved();});
+}
+
+/* Replace one exact RGB shade in the drawing, never the placed copy in a room. */
+let shadePending=null,shadeOptionsKey=null;
+function shadeState(){return {old:$('shade-from').value,next:$('shade-to').value,pixels:paintPixels.slice()};}
+function clearShadePreview(){shadePending=null;$('shade-preview-wrap').hidden=true;$('shade-apply').disabled=true;}
+function renderShadeOptions(){
+ const panel=$('shade-panel');if(!panel?.open)return;
+ const select=$('shade-from'),old=select.value,palette=[...new Set(paintPixels.filter(Boolean))].sort(),key=palette.join('|');
+ if(shadeOptionsKey!==key){shadeOptionsKey=key;select.replaceChildren();for(const hex of palette){const o=document.createElement('option');o.value=hex;o.textContent=hex.toUpperCase();select.append(o);}
+ if(palette.includes(old))select.value=old;}
+ $('shade-stage').disabled=!palette.length;
+ if(shadePending&&(shadePending.old!==select.value||shadePending.pixels.some((pixel,i)=>pixel!==paintPixels[i]))){clearShadePreview();$('shade-message').textContent='그림이 바뀌었어요. 미리보기를 다시 만들어주세요.';}
+}
+function initReplaceShade(){
+ $('shade-to').value=paintInk;
+ $('shade-panel').addEventListener('toggle',()=>{if($('shade-panel').open)renderShadeOptions();});
+ for(const id of ['shade-from','shade-to'])$(id).addEventListener('input',()=>{clearShadePreview();$('shade-message').textContent='';});
+ $('shade-pen').addEventListener('click',()=>{$('shade-to').value=paintInk;$('shade-to').dispatchEvent(new Event('input'));});
+ $('shade-stage').addEventListener('click',()=>{
+  const state=shadeState();clearShadePreview();if(!colorHex(state.old)||!colorHex(state.next)||state.old===state.next){$('shade-message').textContent='지금 색과 다른 색을 골라주세요.';return;}
+  let count=0;const result=state.pixels.map(p=>{if(p!==state.old)return p;count++;return state.next;});
+  if(!count){$('shade-message').textContent='그림에 이 색이 없어요.';return;}
+  const output=$('shade-preview'),c=output.getContext('2d');c.clearRect(0,0,24,24);result.forEach((p,i)=>{if(p){c.fillStyle=p;c.fillRect(i%24,Math.floor(i/24),1,1);}});
+  shadePending={...state,result};$('shade-preview-wrap').hidden=false;$('shade-apply').disabled=false;$('shade-message').textContent=`${count}픽셀을 바꾼 미리보기예요. 아직 그림에 적용하지 않았어요.`;
+ });
+ $('shade-apply').addEventListener('click',()=>{
+  const pending=shadePending;if(!pending||paintTrail)return;
+  const now=shadeState();if(now.old!==pending.old||now.next!==pending.next||now.pixels.some((x,i)=>x!==pending.pixels[i])){clearShadePreview();$('shade-message').textContent='그림이나 색이 바뀌었어요. 미리보기를 다시 만들어주세요.';return;}
+  clearShadePreview();const before=paintPixels;paintPixels=pending.result.slice();paintStep(before);$('shade-message').textContent='그림판의 색을 바꿨어요. 되돌리기를 쓸 수 있어요.';
+ });
 }
 
 </script></body></html>
