@@ -132,6 +132,8 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
 .prop-pin[aria-pressed=true]{background:#d8e6ce;border-color:#55776a;color:#315b55}#room-pins-summary{color:#315b55;font-weight:bold}
 
 #look-all-angles{flex:1 0 100%;min-width:0;border:1px solid var(--line);background:#f8ebcf;margin-top:3px}#look-all-angles summary{padding:9px;min-height:38px}#look-angle-grid{padding:0 8px 7px}#look-angle-grid section h4{margin:3px 0 5px;color:#655145;font-size:12px}#look-angle-grid section+section{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}#look-angle-grid section>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#looks-panel #look-angle-grid canvas{width:min(100%,68px);height:auto;aspect-ratio:34/44}#look-angle-grid figcaption{font-size:12px;min-height:14px}
+
+#random-style-locks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}#random-style-locks label{display:flex;min-height:37px;align-items:center;gap:5px;border:1px solid var(--line);padding:3px 6px;font-size:12px;background:#f5e6c8}#random-style-locks label:has(:checked){background:#dae6cb;color:#315b55}#random-style-note:empty{display:none}
 </style></head>
 <body>
 <main class="sheet">
@@ -214,6 +216,7 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
       <header class="panel-head"><h2 id="actor-title"><span>02</span> 캐릭터 조합</h2><button type="button" id="random" class="flat">무작위</button></header>
       <div class="actor-body">
       <fieldset class="bases"><legend class="sr-only">조작할 캐릭터</legend><div id="bases" class="bases-grid"></div></fieldset>
+      <details class="extra" id="random-style-panel"><summary>무작위 설정 <span id="random-style-count">유지할 파츠 선택</span></summary><div class="parts-inner"><p>유지할 파츠를 체크하면 위의 ‘무작위’를 눌러도 바뀌지 않아요. 직원과 손님에 따로 설정할 수 있어요.</p><fieldset><legend class="sr-only">무작위에서 유지할 파츠</legend><div id="random-style-locks"></div></fieldset><div class="look-actions"><button type="button" class="secondary" id="random-style-run">이 설정으로 무작위</button><button type="button" class="secondary" id="random-style-reset">체크 풀기</button><button type="button" class="secondary" id="random-style-undo">무작위 되돌리기</button></div><p id="random-style-note" role="status"></p></div></details>
       <details class="extra looks actor-pair" id="pair-panel"><summary>두 캐릭터 조합 파일 <span>직원 · 손님 외형만</span></summary><div class="parts-inner"><p>외형 코드 두 개로 다른 방에서 같은 조합을 쓸 수 있어요. 방, 이름, 저장 목록, 캐릭터 위치는 파일에 넣지 않아요.</p><div class="paint-tools"><button type="button" class="secondary" id="pair-save">두 캐릭터 JSON 받기</button><button type="button" class="secondary" id="pair-open">조합 파일 열기</button><input type="file" id="pair-file" hidden accept=".json,application/json"><button type="button" class="secondary" id="pair-undo" disabled>조합 적용 되돌리기</button><button type="button" class="secondary" id="pair-kit">두 캐릭터 에셋 ZIP</button></div><div id="pair-review" hidden><div class="pair-compare"><span></span><strong>지금</strong><strong>파일</strong><span>직원</span><canvas id="pair-before-clerk" width="34" height="44" aria-label="현재 직원"></canvas><canvas id="pair-after-clerk" width="34" height="44" aria-label="파일 속 직원"></canvas><span>손님</span><canvas id="pair-before-customer" width="34" height="44" aria-label="현재 손님"></canvas><canvas id="pair-after-customer" width="34" height="44" aria-label="파일 속 손님"></canvas></div><div class="paint-tools"><button type="button" class="secondary" id="pair-apply">외형 둘 다 적용</button><button type="button" class="secondary" id="pair-cancel">취소</button></div></div><p id="pair-note" role="status"></p></div></details>
       <details class="extra looks" id="looks-panel"><summary>추천 조합 <span>직원 · 손님 따로 바꾸기</span></summary><div class="parts-inner">
         <p>지금 선택된 캐릭터만 바뀌어요. 그림을 골라 먼저 비교해보세요.</p><div class="look-grid" id="look-options"></div>
@@ -597,7 +600,42 @@ function drawPoses(){
   for(let i=0;i<4;i++){const target=$(`pose-${i}`).getContext('2d');target.clearRect(0,0,34,44);drawCell(target,layer,i,col);}
 }
 function drawHeads(){for(const m of models){const target=$(`head-${m}`).getContext('2d');target.clearRect(0,0,34,44);drawCell(target,sourceFor(m,'idle'),0,0);}}
+const randomStyleLabels={hat:'모자',coat:'옷 색',skin:'피부색',hair:'머리',outfit:'옷 형태',accessory:'장식',body:'체형',face:'얼굴'};
+const randomStyleLocks=Object.fromEntries(models.map(m=>[m,new Set()])),randomStyleUndo=new Map();
+function renderRandomStyle(){
+ const locked=randomStyleLocks[selected],all=locked.size===Object.keys(selectors).length,last=randomStyleUndo.get(selected);
+ $('random-style-count').textContent=locked.size?`${locked.size}개 유지 중`:'유지할 파츠 선택';
+ for(const box of $('random-style-locks').querySelectorAll('input'))box.checked=locked.has(box.value);
+ $('random').disabled=$('random-style-run').disabled=all;$('random-style-reset').disabled=!locked.size;
+ $('random-style-note').textContent=all?'모두 유지 중이에요. 바꾸려는 파츠의 체크를 풀어주세요.':'';
+ $('random-style-undo').disabled=!last||last.after!==codeFor(selected,config[selected]);
+}
+function rollRandomStyle(){
+ const old=config[selected],locked=randomStyleLocks[selected];
+ const free=Object.entries(selectors).filter(([key])=>!locked.has(key));if(!free.length)return;
+ const next={...old,...Object.fromEntries(free.map(([key,options])=>[key,options[randomInt(options.length)][0]]))};
+ if(!locked.has('coat'))next.customCoat=null;
+ const before=codeFor(selected,old);if(before===codeFor(selected,next)){
+  const [key,options]=free[randomInt(free.length)],alternatives=options.filter(([id])=>id!==old[key]);
+  next[key]=alternatives[randomInt(alternatives.length)][0];
+ }
+ randomStyleUndo.set(selected,{old:{...old},after:codeFor(selected,next)});config[selected]=next;setStatus('');dyeMessage('');renderSelection();
+ $('random-style-note').textContent=locked.size?`고른 파츠 ${locked.size}개는 그대로 두고 나머지를 섞었어요.`:'새 무작위 조합을 만들었어요.';
+}
+function initRandomStyle(){
+ for(const [key,title] of Object.entries(randomStyleLabels)){
+  const label=document.createElement('label'),box=document.createElement('input');box.type='checkbox';box.value=key;label.append(box,title);$('random-style-locks').append(label);
+  box.addEventListener('change',()=>{const locks=randomStyleLocks[selected];if(box.checked)locks.add(key);else locks.delete(key);renderRandomStyle();});
+ }
+ $('random').addEventListener('click',rollRandomStyle);$('random-style-run').addEventListener('click',rollRandomStyle);
+ $('random-style-reset').addEventListener('click',()=>{randomStyleLocks[selected].clear();renderRandomStyle();});
+ $('random-style-undo').addEventListener('click',()=>{
+  const last=randomStyleUndo.get(selected);if(!last||last.after!==codeFor(selected,config[selected]))return;
+  randomStyleUndo.delete(selected);config[selected]=last.old;dyeMessage('');renderSelection();$('random-style-note').textContent='무작위로 바꾸기 전의 조합으로 돌아왔어요.';
+ });
+}
 function renderSelection(){
+  renderRandomStyle();
   for(const m of models)$(`pick-${m}`).setAttribute('aria-pressed',m===selected);
   const c=config[selected];for(const kind of Object.keys(selectors))document.querySelectorAll(`[data-kind=${kind}]`).forEach(b=>b.setAttribute('aria-pressed',b.value===c[kind]));
   $('coat-label').textContent=coats[entries(coats,c.coat)][1];$('skin-label').textContent=skins[entries(skins,c.skin)][1];
@@ -711,11 +749,7 @@ function addControls(){
   $('room').addEventListener('pointerleave',()=>{if(ghost){ghost=null;drawRoom();}});
   updateRoomUI();
   $('recenter').addEventListener('click',()=>{clearInput();reset();drawRoom();});
-  $('random').addEventListener('click',()=>{
-    const before=codeFor(selected,config[selected]);let c;
-    do{c={...defaultConfig(),...Object.fromEntries(Object.entries(selectors).map(([key,arr])=>[key,arr[randomInt(arr.length)][0]]))};}while(codeFor(selected,c)===before);
-    config[selected]=c;setStatus('');renderSelection();
-  });
+  initRandomStyle();
   function apply(){
     dyeMessage('');
     const a=readCode($('code').value);
