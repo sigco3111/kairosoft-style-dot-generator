@@ -146,6 +146,10 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
 #catalog-results{grid-auto-rows:minmax(98px,max-content)}#catalog-results .catalog-card{min-height:98px;height:auto}#catalog-results .catalog-card small,#catalog-results .catalog-card strong{max-width:100%;overflow-wrap:anywhere}
 
 #catalog-zip-note:empty{display:none}#catalog-zip-note{font-size:11px;color:#315b55}
+
+.look-browser{display:grid;grid-template-columns:max-content minmax(72px,1fr);align-items:center;gap:5px 7px;margin:6px 0 8px;padding:7px;background:#f2e2c1;border:1px solid var(--line);color:var(--ink);font-size:12px}.look-browser select{width:100%;min-width:0;min-height:42px;padding:4px 7px;background:#fcf0d5;color:inherit;border:1px solid #a78360}.look-browser output{grid-column:1/-1;color:var(--muted);text-align:right}
+@media(min-width:1120px){.look-browser{grid-template-columns:max-content minmax(68px,1fr) max-content minmax(68px,1fr)}}
+#looks-panel .look-grid button{-webkit-tap-highlight-color:transparent}#looks-panel .look-grid button:active{box-shadow:inset 0 0 0 2px #66846d}
 </style></head>
 <body>
 <main class="sheet">
@@ -231,7 +235,9 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
       <details class="extra" id="random-style-panel"><summary>무작위 설정 <span id="random-style-count">유지할 파츠 선택</span></summary><div class="parts-inner"><p>유지할 파츠를 체크하면 위의 ‘무작위’를 눌러도 바뀌지 않아요. 직원과 손님에 따로 설정할 수 있어요.</p><fieldset><legend class="sr-only">무작위에서 유지할 파츠</legend><div id="random-style-locks"></div></fieldset><div class="look-actions"><button type="button" class="secondary" id="random-style-run">이 설정으로 무작위</button><button type="button" class="secondary" id="random-style-reset">체크 풀기</button><button type="button" class="secondary" id="random-style-undo">무작위 되돌리기</button></div><p id="random-style-note" role="status"></p></div></details>
       <details class="extra looks actor-pair" id="pair-panel"><summary>두 캐릭터 조합 파일 <span>직원 · 손님 외형만</span></summary><div class="parts-inner"><p>외형 코드 두 개로 다른 방에서 같은 조합을 쓸 수 있어요. 방, 이름, 저장 목록, 캐릭터 위치는 파일에 넣지 않아요.</p><div class="paint-tools"><button type="button" class="secondary" id="pair-save">두 캐릭터 JSON 받기</button><button type="button" class="secondary" id="pair-open">조합 파일 열기</button><input type="file" id="pair-file" hidden accept=".json,application/json"><button type="button" class="secondary" id="pair-undo" disabled>조합 적용 되돌리기</button><button type="button" class="secondary" id="pair-kit">두 캐릭터 에셋 ZIP</button></div><div id="pair-review" hidden><div class="pair-compare"><span></span><strong>지금</strong><strong>파일</strong><span>직원</span><canvas id="pair-before-clerk" width="34" height="44" aria-label="현재 직원"></canvas><canvas id="pair-after-clerk" width="34" height="44" aria-label="파일 속 직원"></canvas><span>손님</span><canvas id="pair-before-customer" width="34" height="44" aria-label="현재 손님"></canvas><canvas id="pair-after-customer" width="34" height="44" aria-label="파일 속 손님"></canvas></div><div class="paint-tools"><button type="button" class="secondary" id="pair-apply">외형 둘 다 적용</button><button type="button" class="secondary" id="pair-cancel">취소</button></div></div><p id="pair-note" role="status"></p></div></details>
       <details class="extra looks" id="looks-panel"><summary>추천 조합 <span>직원 · 손님 따로 바꾸기</span></summary><div class="parts-inner">
-        <p>지금 선택된 캐릭터만 바뀌어요. 그림을 골라 먼저 비교해보세요.</p><div class="look-grid" id="look-options"></div>
+        <p>지금 선택된 캐릭터만 바뀌어요. 그림을 골라 먼저 비교해보세요.</p>
+        <div class="look-browser"><label for="look-shape-filter">외형 분류</label><select id="look-shape-filter"><option value="all">전체</option><option value="hat">모자 쓴 조합</option><option value="hair">모자 없는 머리</option><option value="body">체형을 바꾼 조합</option><option value="outfit">옷을 바꾼 조합</option></select><label for="look-grid-angle">그림 방향</label><select id="look-grid-angle"><option value="0">↘ 오른쪽 아래</option><option value="1">↙ 왼쪽 아래</option><option value="2">↖ 왼쪽 위</option><option value="3">↗ 오른쪽 위</option></select><output id="look-visible-count" role="status"></output></div>
+        <div class="look-grid" id="look-options"></div>
         <div class="look-compare" id="look-compare" hidden><figure><canvas id="look-before" width="34" height="44"></canvas><figcaption>지금</figcaption></figure><span aria-hidden="true">→</span><figure><canvas id="look-after" width="34" height="44"></canvas><figcaption>미리보기</figcaption></figure><span id="look-description"></span><details id="look-all-angles"><summary>4방향 한눈에 <span>앞 · 뒤 비교</span></summary><div id="look-angle-grid"></div></details></div>
         <div class="look-actions"><button type="button" class="primary" id="look-apply" disabled>조합 적용</button><button type="button" class="secondary" id="look-cancel" disabled>미리보기 취소</button><button type="button" class="secondary" id="look-undo" disabled>적용 되돌리기</button></div><p id="look-note" role="status"></p></div></details>
       <details class="extra looks" id="saved-look-panel"><summary>내 캐릭터 조합 <span id="saved-look-count">0 / 6</span></summary><div class="parts-inner"><p>지금 외형을 이름과 함께 이 브라우저에 저장해요. 방과 다른 캐릭터는 저장하지 않아요.</p><div class="saved-look-input"><label for="saved-look-name">이름</label><input type="text" id="saved-look-name" maxlength="24" placeholder="예: 저녁 근무"><button type="button" class="secondary" id="saved-look-save">지금 외형 저장</button></div><div id="saved-look-list"></div><div class="look-compare" id="saved-look-preview" hidden><figure><canvas id="saved-look-before" width="34" height="44"></canvas><figcaption>지금</figcaption></figure><span aria-hidden="true">→</span><figure><canvas id="saved-look-after" width="34" height="44"></canvas><figcaption>저장한 외형</figcaption></figure><div class="look-actions"><button type="button" class="primary" id="saved-look-apply">선택한 외형 적용</button><button type="button" class="secondary" id="saved-look-cancel">취소</button></div></div><div class="look-actions"><button type="button" class="secondary" id="saved-look-undo" disabled>적용 되돌리기</button></div><p id="saved-look-note" role="status"></p><details class="extra" id="saved-look-backup"><summary>조합 보관 파일 <span>두 캐릭터 · JSON</span></summary><div class="parts-inner"><p>저장한 이름과 외형만 옮겨요. 이미 있는 이름이나 조합은 덮어쓰지 않아요.</p><div class="look-actions"><button type="button" class="secondary" id="saved-look-download">보관 파일 저장</button><button type="button" class="secondary" id="saved-look-import">보관 파일 열기</button><input type="file" id="saved-look-import-file" hidden accept=".json,application/json"></div><div id="saved-look-review" hidden><ul id="saved-look-review-list"></ul><div class="look-actions"><button type="button" class="primary" id="saved-look-import-apply">새 조합 추가</button><button type="button" class="secondary" id="saved-look-import-cancel">취소</button></div></div><p id="saved-look-import-note" role="status"></p></div></details></div></details>
@@ -1671,14 +1677,24 @@ function buildLookAngles(){
  }
  $('look-all-angles').addEventListener('toggle',renderLookAngles);
 }
+function lookInFilter(id,filter){
+ const c=lookConfig(id);
+ if(filter==='hat')return c.hat!=='native'&&c.hat!=='none';
+ if(filter==='hair')return c.hat==='none'&&c.hair!=='native';
+ if(filter==='body')return c.body!=='native';
+ if(filter==='outfit')return c.outfit!=='native';
+ return true;
+}
 function renderLooks(){
  if(!$('look-options').children.length)return;
  const current=config[selected],key=codeFor(selected,current);
  if(lookPending&&(lookPending.model!==selected||lookPending.beforeKey!==key)){lookPending=null;$('look-note').textContent='';}
  if(!$('looks-panel').open)return;
- for(const b of $('look-options').children){const id=b.dataset.look,active=lookPending?.id===id;b.setAttribute('aria-pressed',active);lookDraw(b.querySelector('canvas'),lookConfig(id));}
+ const filter=$('look-shape-filter').value,angle=Number($('look-grid-angle').value);let shown=0;
+ for(const b of $('look-options').children){const id=b.dataset.look,active=lookPending?.id===id;b.hidden=!lookInFilter(id,filter);b.setAttribute('aria-pressed',active);if(!b.hidden){lookDraw(b.querySelector('canvas'),lookConfig(id),angle);shown++;}}
+ const count=`${shown} / ${Object.keys(looks).length}개`;if($('look-visible-count').value!==count)$('look-visible-count').value=count;
  $('look-compare').hidden=!lookPending;$('look-apply').disabled=!lookPending;$('look-cancel').disabled=!lookPending;
- if(lookPending){lookDraw($('look-before'),current);lookDraw($('look-after'),lookConfig(lookPending.id));$('look-description').textContent=looks[lookPending.id].detail;renderLookAngles();}
+ if(lookPending){lookDraw($('look-before'),current,angle);lookDraw($('look-after'),lookConfig(lookPending.id),angle);$('look-description').textContent=looks[lookPending.id].detail;renderLookAngles();}
  $('look-undo').disabled=!lookUndo.has(selected)||lookUndo.get(selected).afterKey!==key;
 }
 function initLooks(){
@@ -1688,6 +1704,11 @@ function initLooks(){
   b.addEventListener('click',()=>{if(lookPending?.id===id){lookPending=null;$('look-note').textContent='';}else{lookPending={id,model:selected,beforeKey:codeFor(selected,config[selected])};$('look-note').textContent=kit.label+' 미리보기. 적용 전에는 바뀌지 않아요.';}renderLooks();});$('look-options').append(b);
  }
  $('looks-panel').addEventListener('toggle',renderLooks);
+ $('look-grid-angle').addEventListener('change',renderLooks);
+ $('look-shape-filter').addEventListener('change',e=>{
+  if(lookPending&&!lookInFilter(lookPending.id,e.target.value)){lookPending=null;$('look-note').textContent='선택한 조합은 이 분류에 없어요. 현재 외형은 그대로예요.';}
+  renderLooks();
+ });
  $('look-apply').addEventListener('click',()=>{
   if(!lookPending||lookPending.model!==selected||lookPending.beforeKey!==codeFor(selected,config[selected]))return;
   const {id}=lookPending,old={...config[selected]},next=lookConfig(id),afterKey=codeFor(selected,next);if(afterKey!==lookPending.beforeKey)lookUndo.set(selected,{old,afterKey});
