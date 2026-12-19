@@ -123,6 +123,11 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
 
 #random-whole-room{border-color:#876f3e;color:#594721;background:#f9e6af}#random-whole-room:hover{background:#f4db93}#random-whole-note{margin-top:5px;color:var(--muted);font-size:12px}
 #place-options{display:flex;flex-wrap:wrap;min-width:0}#place-options button{flex:0 1 auto;min-width:0;max-width:100%;white-space:normal;word-break:keep-all}
+
+.placed-prop-actions{display:flex;flex-wrap:wrap;gap:2px}.placed-prop-actions button{flex:1 1 auto;padding:2px 4px;min-width:0;white-space:normal;word-break:keep-all}
+
+#whole-random-box{display:grid;gap:4px;padding:8px;margin:0 0 8px;border:1px solid #9c7a41;background:#f6e4bd}#whole-random-box header{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:5px}#whole-random-box p{margin:0;font-size:12px}#whole-random-box #whole-source-summary{color:#55462d;overflow-wrap:anywhere}#whole-random-box #random-whole-room{flex:0 1 auto;min-height:44px;font-size:12px;padding-inline:8px}
+#whole-source-summary span{display:inline-block;white-space:nowrap;max-width:100%}
 </style></head>
 <body>
 <main class="sheet">
@@ -150,8 +155,8 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
         <div class="drive-note"><strong id="controlled">직원 조작 중</strong><p>바닥을 누르면 길을 찾아가요.<br>방향키 · WASD로 직접 움직일 수도 있어요.</p><p id="destination-status" role="status"></p></div>
         <div class="dpad" aria-label="이동 화살표"><button type="button" data-move="NW" aria-label="왼쪽 위로 이동">↖</button><button type="button" data-move="NE" aria-label="오른쪽 위로 이동">↗</button><button type="button" data-move="SW" aria-label="왼쪽 아래로 이동">↙</button><button type="button" data-move="SE" aria-label="오른쪽 아래로 이동">↘</button></div>
       </div>
-      <details class="prop-controls"><summary>방의 소품 <span>보기 · 내보내기</span></summary><div class="props-inner"><div id="props" class="props-grid"></div><p>표시 여부를 고르거나, 소품 배치에서 위치를 바꿔 보세요.</p><div class="room-exports"><button type="button" id="propszip" class="secondary">소품 3개 ZIP</button></div></div></details>
-      <details class="prop-controls" id="placement"><summary>소품 배치 <span>직접 · 무작위</span></summary><div class="props-inner"><div id="place-options" class="segments"></div><div class="place-actions"><button type="button" id="edit-toggle" class="primary" aria-pressed="false">배치 시작</button><button type="button" id="random-room" class="secondary" aria-describedby="random-room-note">무작위 배치</button><button type="button" id="random-whole-room" class="secondary" aria-describedby="random-whole-note">전체 소품 무작위</button><button type="button" id="undo-room" class="secondary" disabled>되돌리기</button><button type="button" id="redo-room" class="secondary" disabled>다시 실행</button><button type="button" id="reset-room" class="secondary">원래 배치</button></div><p id="random-room-note">보이는 소품만 섞어요. 출입구와 캐릭터가 오가는 길은 비워둬요.</p><p id="random-whole-note">전체 소품 무작위는 보기·출처·용도와 무관하게 모든 테마·공용 소품에서 골라 배치를 바꿔요. 한 번에 되돌릴 수 있어요.</p><p id="room-status" role="status"></p><div class="room-exports"><button type="button" id="layoutjson" class="secondary">배치 JSON 저장</button><button type="button" id="layout-import" class="secondary">JSON 불러오기</button><input type="file" id="layout-file" accept=".json,application/json" hidden></div><div class="room-catalog" aria-label="소품 카탈로그"><strong>소품 카탈로그</strong><div class="segments" id="catalog-scope"><button type="button" value="theme" aria-pressed="true">이 테마만 보기</button><button type="button" value="all" aria-pressed="false">전체 보기</button></div><div class="catalog-tools"><label for="catalog-kind">용도</label><select id="catalog-kind"><option value="all">모든 용도</option></select><span id="catalog-count" role="status"></span><span id="catalog-source-tool" hidden><label for="catalog-source">출처</label> <select id="catalog-source"><option value="all">모든 출처</option></select></span></div><p>소품을 고르고 방 바닥을 누르세요. 방에 놓은 다른 테마 소품은 ‘방의 소품’에서 치울 수 있어요.</p><div id="catalog-results"></div></div></div></details>
+      <details class="prop-controls"><summary>방의 소품 <span>보기 · 내보내기</span></summary><div class="props-inner"><div id="props" class="props-grid"></div><p>표시 여부를 고르거나 복제할 수 있어요. 추가한 소품은 치우기를 눌러 제거하세요.</p><div class="room-exports"><button type="button" id="propszip" class="secondary">소품 3개 ZIP</button></div></div></details>
+      <details class="prop-controls" id="placement"><summary>소품 배치 <span>직접 · 무작위</span></summary><div class="props-inner"><section id="whole-random-box" aria-label="모든 테마 섞기"><header><strong>모든 테마 섞기</strong><button type="button" id="random-whole-room" class="secondary" aria-describedby="random-whole-note">전체 테마 무작위</button></header><p id="random-whole-note">현재 보기·출처·용도 필터와 무관하게 모든 테마와 공용 소품을 섞어요.</p><p id="whole-source-summary" aria-live="polite"></p></section><div id="place-options" class="segments"></div><div class="place-actions"><button type="button" id="edit-toggle" class="primary" aria-pressed="false">배치 시작</button><button type="button" id="random-room" class="secondary" aria-describedby="random-room-note">이 테마만 무작위</button><button type="button" id="undo-room" class="secondary" disabled>되돌리기</button><button type="button" id="redo-room" class="secondary" disabled>다시 실행</button><button type="button" id="reset-room" class="secondary">원래 배치</button></div><p id="random-room-note">보이는 소품만 섞어요. 출입구와 캐릭터가 오가는 길은 비워둬요.</p><p id="room-status" role="status"></p><div class="room-exports"><button type="button" id="layoutjson" class="secondary">배치 JSON 저장</button><button type="button" id="layout-import" class="secondary">JSON 불러오기</button><input type="file" id="layout-file" accept=".json,application/json" hidden></div><div class="room-catalog" aria-label="소품 카탈로그"><strong>소품 카탈로그</strong><div class="segments" id="catalog-scope"><button type="button" value="theme" aria-pressed="true">이 테마만 보기</button><button type="button" value="all" aria-pressed="false">전체 보기</button></div><div class="catalog-tools"><label for="catalog-kind">용도</label><select id="catalog-kind"><option value="all">모든 용도</option></select><span id="catalog-count" role="status"></span><span id="catalog-source-tool" hidden><label for="catalog-source">출처</label> <select id="catalog-source"><option value="all">모든 출처</option></select></span></div><p>소품을 고르고 방 바닥을 누르세요. 추가하거나 복제한 소품은 ‘방의 소품’에서 치울 수 있어요.</p><div id="catalog-results"></div></div></div></details>
       <details class="prop-controls" id="draft-panel"><summary>문장으로 배치 <span>미리보기 후 적용</span></summary>
         <div class="props-inner draft-inner"><label for="draft-text">방 배치 지시</label><textarea id="draft-text" rows="3" maxlength="160" placeholder="꽃집: 꽃 작업대 왼쪽, 꽃 진열대 창가, 화분 숨김"></textarea>
           <div class="draft-examples" id="draft-examples"></div>
@@ -429,7 +434,7 @@ function validSpot(u,v,model,crowd=true){
 }
 function validPlacement(id,u,v){
   const prop=propByID(id),[,,w,h]=prop.footprint;
-  if(catalogForeign(id,scene)&&!layout.has(id)&&catalogExtras().length>=catalogCap)return '다른 테마 소품은 한 방에 12개까지 놓을 수 있어요.';
+  if(catalogForeign(id,scene)&&!layout.has(id)&&catalogExtras().length>=catalogCap)return '추가 소품은 한 방에 12개까지 놓을 수 있어요.';
   if(catalogForeign(id,scene)&&!catalogFitted(prop,u,v))return '그림이 방 화면을 벗어나지 않는 곳을 골라주세요.';
   if(u<.125||v<.125||u+w>scene.floor[0]-.125||v+h>scene.floor[1]-.125)return '바닥 안쪽에 놓아주세요.';
   const margin=.12;
@@ -454,7 +459,7 @@ function reset(){
 }
 function roomStatus(note,error=false){$('room-status').textContent=note;$('room-status').toggleAttribute('data-error',error);$('room-drive-status').textContent=note||'소품을 고른 뒤 방 바닥을 누르세요.';$('room-drive-status').toggleAttribute('data-error',error);}
 function updateRoomUI(){
-  $('undo-room').disabled=!layoutHistory.length;$('redo-room').disabled=!layoutFuture.length;
+  renderWholeSources();$('undo-room').disabled=!layoutHistory.length;$('redo-room').disabled=!layoutFuture.length;
   $('edit-toggle').setAttribute('aria-pressed',editMode);$('edit-toggle').textContent=editMode?'배치 끝내기':'배치 시작';
   $('room').classList.toggle('editing',editMode);document.querySelector('.edit-note').hidden=!editMode;document.querySelector('.drive-note').hidden=editMode;
   $('room').setAttribute('aria-label',editMode?'소품 위치 배치. 바닥을 누르거나 방향키로 선택한 소품을 옮기세요.':'작업대 장면. 바닥을 누르거나 방향키와 W A S D로 움직입니다.');
@@ -472,7 +477,7 @@ function restoreLayout(snapshot){
   ghost=null;if(catalogForeign(selectedProp,scene)&&!layout.has(selectedProp))selectedProp=scene.primary;
   if(models.some(m=>!controlled[m]||!validSpot(controlled[m].u,controlled[m].v,m,false)))reset();
   if(previousMood!==roomMood||previousCatalog!==JSON.stringify(catalogKeys(scene,layout)))renderPropControls();
-  for(const id of roomPropSet().map(p=>p.id)){const check=$(`show-${id}`);if(check)check.checked=visible.has(id);}
+  for(const id of roomPropSet().map(p=>p.id)){const check=$(`show-${id}`);if(check){check.checked=visible.has(id);const clone=document.querySelector(`[data-catalog-clone="${id}"]`);if(clone)clone.disabled=!check.checked;}}
   clearRoomExportPreview();updateRoomUI();decoControls();renderRugOptions();drawRoom();
 }
 function switchTheme(id){
@@ -635,14 +640,18 @@ function renderPropControls(){
   $('place-options').replaceChildren();$('props').replaceChildren();
   const art=currentPropLayers();propNames=Object.fromEntries(art.map(p=>[p.id,p.label]));
   for(const {id,png,label:name,sourceTheme} of art){
-    if(!sourceTheme||catalogScope==='all'){
+    if(!sourceTheme||sourceTheme===scene.id||catalogScope==='all'){
      const pick=document.createElement('button');pick.type='button';pick.dataset.place=id;pick.textContent=name;pick.addEventListener('click',()=>{selectedProp=id;catalogPicked=null;ghost=null;roomStatus('');updateRoomUI();drawRoom();});$('place-options').append(pick);
     }
     const holder=document.createElement('div');holder.className='catalog-placed';
     const label=document.createElement('label');label.className='prop-option';const check=document.createElement('input');check.type='checkbox';check.checked=visible.has(id);check.id=`show-${id}`;const im=document.createElement('img');im.src=png;im.alt='';
     check.addEventListener('change',()=>{cancelDestination();rememberLayout();if(check.checked){visible.add(id);if(models.some(m=>!validSpot(controlled[m].u,controlled[m].v,m,false)))reset();}else visible.delete(id);clearRoomExportPreview();updateRoomUI();drawRoom();});
     label.append(im,document.createTextNode(name),check);holder.append(label);
-    if(sourceTheme){const remove=document.createElement('button');remove.type='button';remove.className='secondary catalog-remove';remove.dataset.catalogRemove=id;remove.textContent='방에서 치우기';remove.setAttribute('aria-label',name+' 방에서 치우기');remove.addEventListener('click',()=>catalogRemove(id));holder.append(remove);}
+    const actions=document.createElement('div');actions.className='placed-prop-actions';
+    const clone=document.createElement('button');clone.type='button';clone.className='secondary catalog-remove';clone.dataset.catalogClone=id;clone.textContent='복제';clone.disabled=!visible.has(id);clone.setAttribute('aria-label',name+' 복제');clone.addEventListener('click',()=>catalogDuplicate(id));actions.append(clone);
+    check.addEventListener('change',()=>{clone.disabled=!check.checked;});
+    if(sourceTheme){const remove=document.createElement('button');remove.type='button';remove.className='secondary catalog-remove';remove.dataset.catalogRemove=id;remove.textContent='치우기';remove.setAttribute('aria-label',name+' 방에서 치우기');remove.addEventListener('click',()=>catalogRemove(id));actions.append(remove);}
+    holder.append(actions);
     $('props').append(holder);
   }
   $('propszip').textContent=`소품 ${art.length}개 ZIP`;renderCatalog();
@@ -774,7 +783,7 @@ function validateLayout(doc){
     const [u,v,w,h]=row.footprintUV;
     if(w!==prop.footprint[2]||h!==prop.footprint[3])fail('소품 크기는 바꿀 수 없어요.');
     const defaultPosition=!foreign&&u===prop.footprint[0]&&v===prop.footprint[1];
-    if(foreign&&!catalogFitted(prop,u,v))fail('다른 테마 소품이 화면을 벗어났어요.');
+    if(foreign&&!catalogFitted(prop,u,v))fail('추가 소품이 화면을 벗어났어요.');
     if(!defaultPosition&&(!Number.isInteger(u/grid)||!Number.isInteger(v/grid)))fail('소품 위치는 0.25칸 단위여야 해요.');
     if(u<.125||v<.125||u+w>room.floor[0]-.125||v+h>room.floor[1]-.125)fail('바닥을 벗어난 소품이 있어요.');
     if(rects.some(([x,y,a,b])=>u<x+a+.12&&u+w+.12>x&&v<y+b+.12&&v+h+.12>y))fail('서로 겹치는 소품이 있어요.');
@@ -2947,7 +2956,7 @@ function planRandomRoom(room,active,current,decoration,actors,props=room.props,s
 }
 function randomizeRoom(){
  const scopedAll=catalogScope==='all',props=roomPropSet(),actors=models.map(m=>[controlled[m].u,controlled[m].v]);
- const base=new Set(props.filter(p=>visible.has(p.id)&&(scopedAll||!p.sourceTheme)).map(p=>p.id));
+ const base=new Set(props.filter(p=>visible.has(p.id)&&(scopedAll||!p.sourceTheme||p.sourceTheme===scene.id)).map(p=>p.id));
  const current=new Map(props.map(p=>[p.id,footprintFor(p)]));
  const available=scopedAll?catalogItems.filter(p=>p.theme!==scene.id&&!layout.has(p.key)&&(catalogFilter==='all'||p.tag===catalogFilter)&&(catalogSource==='all'||p.theme===catalogSource)).map(item=>({item,order:randomInt(1024)})).sort((a,b)=>a.order-b.order).map(({item})=>catalogAsset(item,scene)):[];
  const count=Math.min(2,Math.max(0,5-visible.size),catalogCap-catalogExtras().length,available.length);
@@ -3015,10 +3024,15 @@ const catalogThemes={...DATA.scenes,common:DATA.catalogCommon};
 const catalogItems=Object.values(catalogThemes).flatMap(source=>source.props.map(prop=>({key:source.id+'--'+prop.id,theme:source.id,prop,tag:catalogUse[prop.id]})));
 const catalogByKey=new Map(catalogItems.map(item=>[item.key,item]));
 let catalogScope='theme',catalogFilter='all',catalogSource='all',catalogPicked=null;const catalogCap=12;
-function catalogForeign(id,room){const item=catalogByKey.get(id);return item&&item.theme!==room.id?item:null;}
+function catalogForeign(id,room){
+ const item=catalogByKey.get(id);if(item)return item.theme!==room.id?item:null;
+ if(typeof id!=='string')return null;
+ const m=/^([a-z0-9-]+)~([2-4])$/.exec(id);if(!m)return null;
+ const parent=catalogByKey.get(m[1]);return parent?{...parent,key:id,copy:Number(m[2])}:null;
+}
 function catalogAsset(item,room,mood){
  const source=catalogThemes[item.theme],p=mood?themeArt(source.id,mood).layers.find(x=>x.id===item.prop.id):item.prop;
- return {...p,id:item.key,rect:[p.rect[0]+room.origin[0]-source.origin[0],p.rect[1]+room.origin[1]-source.origin[1],...p.rect.slice(2)],sourceTheme:item.theme};
+ return {...p,id:item.key,label:item.copy?`${p.label} ${item.copy}`:p.label,rect:[p.rect[0]+room.origin[0]-source.origin[0],p.rect[1]+room.origin[1]-source.origin[1],...p.rect.slice(2)],sourceTheme:item.theme};
 }
 function catalogExtras(room=scene,pairs=layout,mood=null){return [...pairs.keys()].map(id=>catalogForeign(id,room)).filter(Boolean).map(item=>catalogAsset(item,room,mood));}
 function roomPropSet(room=scene,pairs=layout){return [...room.props,...catalogExtras(room,pairs)];}
@@ -3031,9 +3045,27 @@ function catalogStart(id){
  roomStatus(catalogProp(id).label+' 놓을 곳을 골라주세요.');updateRoomUI();drawRoom();
  $('room').scrollIntoView({block:'center'});
 }
+function catalogDuplicate(id){
+ const p=propByID(id);if(!p||!visible.has(id))return;
+ $('placement').open=true;
+ if(catalogExtras().length>=catalogCap){roomStatus('추가 소품은 한 방에 12개까지 놓을 수 있어요.',true);return;}
+ const base=(catalogForeign(id,scene)?.key||scene.id+'--'+id).split('~')[0];
+ const copy=[2,3,4].map(n=>base+'~'+n).find(key=>!layout.has(key));
+ if(!copy){roomStatus('같은 소품은 복제본 3개까지 놓을 수 있어요.',true);return;}
+ catalogStart(copy);roomStatus(`‘${p.label}’ 복제본을 놓을 바닥을 누르세요. 놓기 전에는 배치가 바뀌지 않아요.`);
+}
 function catalogRemove(id){
  if(!catalogForeign(id,scene)||!layout.has(id))return;
  const name=catalogProp(id).label;rememberLayout();clearInput();const state=roomSnapshot();state.pairs=state.pairs.filter(([key])=>key!==id);state.visible=state.visible.filter(key=>key!==id);restoreLayout(state);roomStatus(`‘${name}’ 소품을 방에서 치웠어요.`);
+}
+function renderWholeSources(){
+ const result=$('whole-source-summary');if(!result)return;
+ const counts={};for(const id of visible){const source=catalogForeign(id,scene)?.theme||scene.id;counts[source]=(counts[source]||0)+1;}
+ const rows=Object.entries(counts);
+ const text=rows.length?'지금 놓인 소품: '+rows.map(([source,n])=>catalogThemes[source].label+' '+n+'개').join(' · '):'지금 놓인 카탈로그 소품이 없어요.';
+ if(result.textContent===text)return;
+ result.replaceChildren();if(!rows.length){result.textContent=text;return;}
+ result.append('지금 놓인 소품: ');rows.forEach(([source,n],i)=>{if(i)result.append(' · ');const chip=document.createElement('span');chip.textContent=catalogThemes[source].label+' '+n+'개';result.append(chip);});
 }
 function renderCatalog(){
  const grid=$('catalog-results');if(!grid)return;
@@ -3041,7 +3073,8 @@ function renderCatalog(){
  $('catalog-kind').value=catalogFilter;$('catalog-source').value=catalogSource;$('catalog-source-tool').hidden=catalogScope!=='all';grid.replaceChildren();
  const house=catalogItems.filter(x=>catalogScope==='all'?(catalogSource==='all'||catalogSource===x.theme):x.theme===scene.id),items=house.filter(x=>catalogFilter==='all'||x.tag===catalogFilter);
  $('catalog-count').textContent=`소품 ${items.length}개${catalogScope==='all'?' · 테마와 공용에서 고르기':''}`;
- $('random-room-note').textContent=catalogScope==='all'?'현재 소품을 섞고 다른 테마 소품도 빈자리에 더해요. 출입구와 통로는 비워둬요.':'이 테마의 보이는 소품만 섞어요. 출입구와 통로는 비워둬요.';
+ $('random-room').textContent=catalogScope==='all'?'현재 보기 기준 무작위':'이 테마만 무작위';
+ $('random-room-note').textContent=catalogScope==='all'?'지금 놓인 소품을 섞어요. 새 소품은 현재 출처·용도에서만 더해요.':'이 테마의 보이는 소품만 섞어요. 출입구와 통로는 비워둬요.';
  if(!items.length){const note=document.createElement('p');note.className='catalog-empty';note.textContent='이 출처에 해당 용도의 소품이 없어요.';grid.append(note);}
  for(const item of items){
   const id=item.theme===scene.id?item.prop.id:item.key;
