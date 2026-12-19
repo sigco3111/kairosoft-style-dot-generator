@@ -98,7 +98,7 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
 
 .shade-panel #shade-message:empty{display:none}.shade-panel input[type=color]{width:100%;min-width:0;height:44px;border:1px solid #a78362;background:#fff0d2;padding:4px}.shade-panel #shade-pen{align-self:end;min-height:44px;padding:3px}.shade-panel canvas{max-width:120px}
 
-.actor-pair #pair-note:empty{display:none}.actor-pair .pair-compare{display:grid;grid-template-columns:46px 1fr 1fr;gap:4px;align-items:center;justify-items:center;font-size:11px;margin:6px 0}.actor-pair .pair-compare canvas{display:block;width:68px;height:88px;image-rendering:pixelated;background:#eedbb9;border:1px dotted #ab8269}
+.pair-theme{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px 8px;padding:7px;background:#eee0c1;border:1px solid var(--line)}.pair-theme>div{flex:1 1 174px;min-width:0}.pair-theme strong{display:block;font-size:13px}.pair-theme #pair-theme-roles{margin:3px 0 0;color:var(--muted);font-size:11px;word-break:keep-all;overflow-wrap:anywhere}.pair-theme button{min-height:44px;padding-inline:8px;font-size:12px}.pair-file-actions{padding-top:8px;border-top:1px solid var(--line)}.pair-file-actions>p{margin:0 0 5px}.actor-pair #pair-note:empty{display:none}.actor-pair .pair-compare{display:grid;grid-template-columns:46px 1fr 1fr;gap:4px;align-items:center;justify-items:center;font-size:11px;margin:6px 0}.actor-pair .pair-compare canvas{display:block;width:68px;height:88px;image-rendering:pixelated;background:#eedbb9;border:1px dotted #ab8269}
 
 #capture-note:empty{display:none}#capture-preview{display:block;width:100%;height:auto;image-rendering:pixelated;border:1px solid #a98465;background:conic-gradient(#ddc7a7 25%,#f6e6c8 0 50%,#ddc7a7 0 75%,#f6e6c8 0) 0 0/12px 12px}
 .export-routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.export-route{text-align:left;display:grid;align-content:start;gap:4px;width:100%;min-height:59px;padding:7px;border:1px solid #8a735d;background:#f7e8cd;color:#3f332b}.export-route:hover,.export-route:focus-visible{background:#d3dfca}.export-route span{color:#5e4c40;font-size:11px;line-height:1.3;word-break:keep-all}.export-route-target{scroll-margin-top:66px}.export-route-target:focus-visible{outline:2px solid #175b69;outline-offset:2px}
@@ -242,7 +242,7 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
       <div class="actor-body">
       <fieldset class="bases"><legend class="sr-only">조작할 캐릭터</legend><div id="bases" class="bases-grid"></div></fieldset>
       <details class="extra" id="random-style-panel"><summary>무작위 설정 <span id="random-style-count">유지할 파츠 선택</span></summary><div class="parts-inner"><p>유지할 파츠를 체크하면 위의 ‘무작위’를 눌러도 바뀌지 않아요. 직원과 손님에 따로 설정할 수 있어요.</p><fieldset><legend class="sr-only">무작위에서 유지할 파츠</legend><div id="random-style-locks"></div></fieldset><div class="look-actions"><button type="button" class="secondary" id="random-style-run">이 설정으로 무작위</button><button type="button" class="secondary" id="random-style-reset">체크 풀기</button><button type="button" class="secondary" id="random-style-undo">무작위 되돌리기</button></div><p id="random-style-note" role="status"></p></div></details>
-      <details class="extra looks actor-pair" id="pair-panel"><summary>두 캐릭터 조합 파일 <span>직원 · 손님 외형만</span></summary><div class="parts-inner"><p>외형 코드 두 개로 다른 방에서 같은 조합을 쓸 수 있어요. 방, 이름, 저장 목록, 캐릭터 위치는 파일에 넣지 않아요.</p><div class="paint-tools"><button type="button" class="secondary" id="pair-save">두 캐릭터 JSON 받기</button><button type="button" class="secondary" id="pair-open">조합 파일 열기</button><input type="file" id="pair-file" hidden accept=".json,application/json"><button type="button" class="secondary" id="pair-undo" disabled>조합 적용 되돌리기</button><button type="button" class="secondary" id="pair-kit">두 캐릭터 에셋 ZIP</button></div><div id="pair-review" hidden><div class="pair-compare"><span></span><strong>지금</strong><strong>파일</strong><span>직원</span><canvas id="pair-before-clerk" width="34" height="44" aria-label="현재 직원"></canvas><canvas id="pair-after-clerk" width="34" height="44" aria-label="파일 속 직원"></canvas><span>손님</span><canvas id="pair-before-customer" width="34" height="44" aria-label="현재 손님"></canvas><canvas id="pair-after-customer" width="34" height="44" aria-label="파일 속 손님"></canvas></div><div class="paint-tools"><button type="button" class="secondary" id="pair-apply">외형 둘 다 적용</button><button type="button" class="secondary" id="pair-cancel">취소</button></div></div><p id="pair-note" role="status"></p></div></details>
+      <details class="extra looks actor-pair" id="pair-panel"><summary>두 캐릭터 조합 <span>테마 추천 · 조합 파일</span></summary><div class="parts-inner"><div class="pair-theme"><div><strong id="pair-theme-label">현재 테마 추천</strong><p id="pair-theme-roles"></p></div><button type="button" class="secondary" id="pair-theme-preview">추천 둘 미리보기</button></div><div id="pair-review" hidden><div class="pair-compare"><span></span><strong>지금</strong><strong id="pair-incoming-label">파일</strong><span>직원</span><canvas id="pair-before-clerk" width="34" height="44" aria-label="현재 직원"></canvas><canvas id="pair-after-clerk" width="34" height="44" aria-label="파일 속 직원"></canvas><span>손님</span><canvas id="pair-before-customer" width="34" height="44" aria-label="현재 손님"></canvas><canvas id="pair-after-customer" width="34" height="44" aria-label="파일 속 손님"></canvas></div><div class="paint-tools"><button type="button" class="secondary" id="pair-apply">외형 둘 다 적용</button><button type="button" class="secondary" id="pair-cancel">취소</button></div></div><p id="pair-note" role="status"></p><div class="pair-file-actions"><p>외형 코드 두 개로 다른 방에서 같은 조합을 쓸 수 있어요. 방, 이름, 저장 목록, 캐릭터 위치는 파일에 넣지 않아요.</p><div class="paint-tools"><button type="button" class="secondary" id="pair-save">두 캐릭터 JSON 받기</button><button type="button" class="secondary" id="pair-open">조합 파일 열기</button><input type="file" id="pair-file" hidden accept=".json,application/json"><button type="button" class="secondary" id="pair-undo" disabled>조합 적용 되돌리기</button><button type="button" class="secondary" id="pair-kit">두 캐릭터 에셋 ZIP</button></div></div></div></details>
       <details class="extra looks" id="looks-panel"><summary>추천 조합 <span>직원 · 손님 따로 바꾸기</span></summary><div class="parts-inner">
         <p>지금 선택된 캐릭터만 바뀌어요. 그림을 골라 먼저 비교해보세요.</p>
         <div class="look-browser"><div class="look-search"><label for="look-query">조합 검색</label><input id="look-query" maxlength="48" inputmode="search" autocomplete="off" spellcheck="false" placeholder="이름 또는 파츠"><button id="look-query-clear" type="button" class="secondary" disabled>지우기</button></div><label for="look-shape-filter">외형 분류</label><select id="look-shape-filter"><option value="all">전체</option><option value="hat">모자 쓴 조합</option><option value="hair">모자 없는 머리</option><option value="body">체형을 바꾼 조합</option><option value="outfit">옷을 바꾼 조합</option><option value="accessory">장식을 바꾼 조합</option><option value="face">얼굴을 바꾼 조합</option></select><label for="look-grid-angle">그림 방향</label><select id="look-grid-angle"><option value="0">↘ 오른쪽 아래</option><option value="1">↙ 왼쪽 아래</option><option value="2">↖ 왼쪽 위</option><option value="3">↗ 오른쪽 위</option></select><output id="look-visible-count" role="status"></output></div>
@@ -525,7 +525,7 @@ function switchTheme(id){
   const session=roomSessions[id];layout=session.layout;layoutHistory=session.history;layoutFuture=session.future;visible=session.visible;
   bindMood(session.mood);propNames=Object.fromEntries(scene.props.map(p=>[p.id,p.label]));selectedProp=scene.primary;
   clearRoomExportPreview();destinationMessage('');renderFloorTiles();$('theme-title').textContent=scene.title;document.querySelectorAll('[data-theme]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.theme===id));
-  renderPropControls();reset();roomStatus('');updateRoomUI();decoControls();renderRugOptions();drawRoom();
+  renderPropControls();reset();roomStatus('');updateRoomUI();decoControls();renderRugOptions();renderPair();drawRoom();
 }
 function moveProp(u,v){
   const why=validPlacement(selectedProp,u,v);if(why){roomStatus(why,true);return false;}
@@ -3054,6 +3054,12 @@ function initReplaceShade(){
 /* Portable appearance-only pair; a room, positions, names and shelves never travel. */
 const pairSchema='dot-pixel-actor-pair:v1',pairLimit=8*1024;
 let pairPreview=null,pairLast=null,pairEpoch=0;
+const themePairLooks=Object.freeze({
+ 'post-office':['route','tourist'], 'flower-shop':['florist','river'], 'snack-bar':['cook','market'], 'book-shop':['archivist','courier'],
+ arcade:['dj','host'],station:['wintermail','traveler'],greenhouse:['grower','garden'],'radio-shop':['technician','luthier']
+});
+const pairThemeCurrent=()=>themePairLooks[scene.id];
+const pairWrite=(node,text)=>{if(node.textContent!==text)node.textContent=text;};
 function pairData(){return {schema:pairSchema,actors:models.map(model=>({model,code:codeFor(model,config[model])}))};}
 function pairFingerprint(){return models.map(m=>codeFor(m,config[m])).join('|');}
 function pairVerify(doc){
@@ -3066,26 +3072,40 @@ function pairClear(){pairPreview=null;$('pair-review').hidden=true;}
 function paintPairCard(target,model,style,dir=0){const c=target.getContext('2d');c.clearRect(0,0,34,44);drawCell(c,sourceFor(model,'idle',style),dir,0);}
 function renderPair(){
  const panel=$('pair-panel');if(!panel?.open)return;
- const current=pairFingerprint();$('pair-undo').disabled=!pairLast||pairLast.applied!==current;
+ const current=pairFingerprint(),recommendation=pairThemeCurrent();$('pair-undo').disabled=!pairLast||pairLast.applied!==current;
+ pairWrite($('pair-theme-label'),`${scene.label} 추천 두 캐릭터`);
+ pairWrite($('pair-theme-roles'),recommendation?recommendation.map(id=>looks[id].label).join(' · '):'이 테마에는 아직 추천 조합이 없어요.');
+ $('pair-theme-preview').disabled=!recommendation;
  if(!pairPreview)return;
- if(pairPreview.before!==current){pairClear();pairNote('현재 캐릭터가 바뀌었어요. JSON을 다시 열어 미리 보세요.');return;}
- for(const model of models){paintPairCard($(`pair-before-${model}`),model,config[model]);paintPairCard($(`pair-after-${model}`),model,pairPreview.next[model]);}
+ if(pairPreview.theme&&pairPreview.theme!==scene.id){pairClear();pairNote('테마가 바뀌었어요. 새 테마의 조합을 미리 보세요.');return;}
+ if(pairPreview.before!==current){const source=pairPreview.theme?'추천 조합을':'조합 파일을';pairClear();pairNote('현재 캐릭터가 바뀌었어요. '+source+' 다시 미리 보세요.');return;}
+ pairWrite($('pair-incoming-label'),pairPreview.theme?'테마 추천':'파일');
+ for(const [index,model] of models.entries()){
+  const after=$(`pair-after-${model}`);after.setAttribute('aria-label',pairPreview.theme?looks[recommendation[index]].label:`파일 속 ${shortNames[model]}`);
+  paintPairCard($(`pair-before-${model}`),model,config[model]);paintPairCard(after,model,pairPreview.next[model]);
+ }
 }
 function initActorPair(){
  $('pair-panel').addEventListener('toggle',renderPair);
+ $('pair-theme-preview').addEventListener('click',()=>{
+  const slots=pairThemeCurrent();if(!slots)return;
+  ++pairEpoch;pairPreview={before:pairFingerprint(),theme:scene.id,next:Object.fromEntries(models.map((model,index)=>[model,lookConfig(slots[index])]))};
+  $('pair-review').hidden=false;renderPair();pairNote('적용을 누르기 전에는 외형이 그대로예요.');
+  $('pair-review').scrollIntoView({block:'nearest',behavior:'instant'});
+ });
  $('pair-save').addEventListener('click',()=>{download(new Blob([toJSON(pairData())],{type:'application/json'}),'dot-pixel-actor-pair.json');pairNote('현재 직원·손님의 외형 코드만 다운로드를 요청했어요.');});
  $('pair-open').addEventListener('click',()=>$('pair-file').click());
  $('pair-file').addEventListener('change',async e=>{
   const file=e.target.files?.[0],epoch=++pairEpoch;e.target.value='';pairClear();if(!file)return;
-  try{if(file.size>pairLimit)throw Error('8KB 이하의 두 캐릭터 JSON만 열 수 있어요.');const text=await file.text();if(epoch!==pairEpoch)return;let doc;try{doc=JSON.parse(text);}catch(_){throw Error('올바른 JSON 파일을 열어주세요.');}pairPreview={before:pairFingerprint(),next:pairVerify(doc)};$('pair-review').hidden=false;renderPair();pairNote('두 캐릭터를 미리 보고 있어요. 적용 전에는 그대로예요.');}
+  try{if(file.size>pairLimit)throw Error('8KB 이하의 두 캐릭터 JSON만 열 수 있어요.');const text=await file.text();if(epoch!==pairEpoch)return;let doc;try{doc=JSON.parse(text);}catch(_){throw Error('올바른 JSON 파일을 열어주세요.');}pairPreview={before:pairFingerprint(),next:pairVerify(doc)};$('pair-review').hidden=false;renderPair();pairNote('두 캐릭터를 미리 보고 있어요. 적용 전에는 그대로예요.');$('pair-review').scrollIntoView({block:'nearest',behavior:'instant'});}
   catch(e){if(epoch===pairEpoch)pairNote(e.message||'두 캐릭터 JSON을 읽지 못했어요.');}
  });
- $('pair-cancel').addEventListener('click',()=>{++pairEpoch;pairClear();pairNote('적용하지 않았어요.');$('pair-open').focus({preventScroll:true});});
+ $('pair-cancel').addEventListener('click',()=>{const wasTheme=Boolean(pairPreview?.theme);++pairEpoch;pairClear();pairNote('적용하지 않았어요.');$(wasTheme?'pair-theme-preview':'pair-open').focus({preventScroll:true});});
  $('pair-apply').addEventListener('click',()=>{
-  if(!pairPreview||pairPreview.before!==pairFingerprint()){pairClear();pairNote('미리보기를 다시 열어주세요.');return;}
-  const old=Object.fromEntries(models.map(m=>[m,{...config[m]}])),next=pairPreview.next,before=pairPreview.before;pairClear();for(const m of models)config[m]={...next[m]};
+  if(!pairPreview||pairPreview.before!==pairFingerprint()||(pairPreview.theme&&pairPreview.theme!==scene.id)){pairClear();pairNote('미리보기를 다시 열어주세요.');return;}
+  const old=Object.fromEntries(models.map(m=>[m,{...config[m]}])),next=pairPreview.next,before=pairPreview.before,wasTheme=Boolean(pairPreview.theme);pairClear();for(const m of models)config[m]={...next[m]};
   if(pairFingerprint()!==before)pairLast={old,applied:pairFingerprint()};
-  renderSelection();pairNote('두 캐릭터의 외형만 바꿨어요. 방과 위치는 그대로예요.');
+  renderSelection();pairNote('두 캐릭터의 외형만 바꿨어요. 방과 위치는 그대로예요.');$(wasTheme?'pair-theme-preview':'pair-open').focus({preventScroll:true});
  });
  $('pair-undo').addEventListener('click',()=>{
   if(!pairLast||pairLast.applied!==pairFingerprint())return;pairClear();for(const m of models)config[m]={...pairLast.old[m]};pairLast=null;renderSelection();pairNote('직원·손님을 적용하기 전 외형으로 돌렸어요.');
