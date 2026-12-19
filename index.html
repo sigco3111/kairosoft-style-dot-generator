@@ -1220,15 +1220,26 @@ const actionMotions={
 const isAction=kind=>Object.hasOwn(actionMotions,kind);
 const actionCache=new Map();
 let playAction=null;
+function bowClearance(subject,cut){
+  // Check the actual current sprite, after the selected hair, hats and props are combined.
+  const sample=canvas(34,176),g=sample.getContext('2d',{willReadFrequently:true});
+  g.drawImage(subject,0,0,34,176,0,0,34,176);
+  const pixels=g.getImageData(0,0,34,176).data;
+  return dirs.map((_,row)=>{
+    let left=34,right=-1;
+    for(let y=0;y<cut;y++)for(let x=0;x<34;x++)if(pixels[4*((row*44+y)*34+x)+3]){left=Math.min(left,x);right=Math.max(right,x);}
+    return [-Math.max(0,left-1),Math.max(0,32-right)];
+  });
+}
 function actionSheet(m,kind,style=config[m]){
   const key=codeFor(m,style)+':'+kind;
   if(actionCache.has(key))return actionCache.get(key);
   const spec=actionMotions[kind], cols=spec.poseY.length, a=canvas(cols*34,176), ac=a.getContext('2d');ac.imageSmoothingEnabled=false;
-  const subject=sourceFor(m,'idle',style);
+  const subject=sourceFor(m,'idle',style),cut=32,clearance=kind==='bow'?bowClearance(subject,cut):null;
   for(let row=0;row<4;row++)for(let col=0;col<cols;col++){
     const placeX=col*34,placeY=row*44,srcY=row*44,y=spec.poseY[col];
     if(kind==='bow'){
-      const cut=32,shift=spec.poseX[col]*(dirs[row].endsWith('E')?1:-1);
+      const requested=spec.poseX[col]*(dirs[row].endsWith('E')?1:-1),[left,right]=clearance[row],shift=Math.max(left,Math.min(right,requested));
       // Shoes and the lower body hold their pixels. Only the head and upper chest lean.
       ac.drawImage(subject,0,srcY+cut,34,44-cut,placeX,placeY+cut,34,44-cut);
       ac.drawImage(subject,0,srcY,34,cut,placeX+shift,placeY+y,34,cut);
