@@ -164,6 +164,8 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
 
 /* Keep seven coat chips in their own column at desktop widths. */
 .selectors fieldset{min-width:0}#coats{flex-wrap:wrap}
+
+.outfit-angle{margin:0 0 5px;font-size:12px}#outfit-angle-options{margin-top:3px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}#outfit-angle-options button{min-height:44px;padding:2px;font-size:12px}#outfit-angle-options button[aria-pressed=true]{background:#d7e5ce;color:#315b55;border-color:#698278}
 </style></head>
 <body>
 <main class="sheet">
@@ -264,7 +266,7 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
       <details class="extra" id="parts-panel"><summary>세부 파츠 <span>체형 · 머리 · 옷 · 장식</span></summary><div class="parts-inner">
         <fieldset><legend>체형</legend><div id="body-styles" class="segments"></div></fieldset>
         <fieldset><legend>머리</legend><div id="hairs" class="segments"></div></fieldset>
-        <fieldset><legend>옷 형태</legend><div id="outfits" class="segments"></div></fieldset>
+        <fieldset><legend>옷 형태</legend><div class="outfit-angle" role="group" aria-labelledby="outfit-angle-label"><span id="outfit-angle-label">옷 미리보기 방향</span><div id="outfit-angle-options"></div></div><div id="outfits" class="face-options"></div></fieldset>
         <fieldset><legend>장식</legend><div class="part-angle"><label for="accessory-view">장식 미리보기 방향</label><select id="accessory-view"><option value="0">↘ 오른쪽 아래</option><option value="1">↙ 왼쪽 아래</option><option value="2">↖ 왼쪽 위</option><option value="3">↗ 오른쪽 위</option></select></div><div id="accessories" class="face-options"></div></fieldset><fieldset><legend>얼굴 <small>앞에서 보이는 표정과 수염</small></legend><div id="faces" class="face-options"></div></fieldset>
       </div></details>
       <details class="extra" id="dye-panel"><summary>옷 색 직접 고르기 <span id="dye-current">없음</span></summary>
@@ -847,16 +849,22 @@ function renderPropControls(){
   }
   $('propszip').textContent=`소품 ${art.length}개 ZIP`;renderCatalog();
 }
+let outfitAngle=0;
 function renderPartGalleries(){
  if(!$('parts-panel').open)return;
  const angle=Number($('accessory-view').value);
- for(const [id,key,dir] of [['faces','face',0],['accessories','accessory',angle]])
+ for(const [id,key,dir] of [['faces','face',0],['accessories','accessory',angle],['outfits','outfit',outfitAngle]])
   for(const b of $(id).children)paintPairCard(b.querySelector('canvas'),selected,{...config[selected],[key]:b.value},dir);
 }
 function addControls(){
  initSavedLooks();
  $('parts-panel').addEventListener('toggle',renderPartGalleries);
  $('accessory-view').addEventListener('change',renderPartGalleries);
+ const outfitAngles=$('outfit-angle-options');
+ for(const [i,arrow] of arrows.entries()){
+  const b=document.createElement('button');b.type='button';b.className='secondary';b.dataset.outfitAngle=i;b.textContent=`${arrow} ${i<2?'앞':'뒤'}`;b.setAttribute('aria-label',`옷 · ${directionLabels[i]}`);b.setAttribute('aria-pressed',i===0);outfitAngles.append(b);
+  b.addEventListener('click',()=>{outfitAngle=i;for(const btn of outfitAngles.children)btn.setAttribute('aria-pressed',btn===b);renderPartGalleries();});
+ }
   for(const [index,m] of models.entries()){
     const b=document.createElement('button');b.type='button';b.id=`pick-${m}`;b.className='base-choice';
     b.innerHTML=`<canvas width="34" height="44" id="head-${m}" aria-hidden="true"></canvas><span><strong>${shortNames[m]}</strong><small>기본형 0${index+1}</small></span>`;
@@ -864,7 +872,7 @@ function addControls(){
   }
   for(const [kind,list] of Object.entries(selectors))for(const [id,label,chip] of list){
     const b=document.createElement('button');b.type='button';b.id=`${kind}-${id}`;b.value=id;b.dataset.kind=kind;
-    if(kind==='face'||kind==='accessory'){const image=canvas(34,44),name=document.createElement('span');image.setAttribute('aria-hidden','true');name.textContent=label;b.append(image,name);}
+    if(['face','accessory','outfit'].includes(kind)){const image=canvas(34,44),name=document.createElement('span');image.setAttribute('aria-hidden','true');name.textContent=label;b.append(image,name);}
     else if(chip){b.style.setProperty('--chip',chip);b.title=label;b.setAttribute('aria-label',label);}else b.textContent=label;
     b.addEventListener('click',()=>{config[selected][kind]=id;if(kind==='coat'){config[selected].customCoat=null;dyeMessage('');}setStatus('');renderSelection();});$(kind==='accessory'?'accessories':kind==='body'?'body-styles':`${kind}s`).append(b);
   }
