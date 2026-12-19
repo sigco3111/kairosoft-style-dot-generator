@@ -137,6 +137,8 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
 
 .saved-look-input{display:flex;flex-wrap:wrap;align-items:center;gap:5px}.saved-look-input input{min-width:80px;flex:1;border:1px solid var(--line);padding:5px;min-height:38px;background:#faf0dc;color:var(--ink)}#saved-look-list{display:grid;gap:5px;margin:7px 0}.saved-look-card{display:flex;gap:5px}.saved-look-card button:first-child{min-width:0;flex:1;display:flex;align-items:center;gap:8px;text-align:start}.saved-look-card span{overflow-wrap:anywhere}.saved-look-card canvas{flex:none}.saved-look-card button[aria-pressed=true]{background:#d8e6ce}#saved-look-preview canvas{width:51px;height:66px}#saved-look-note:empty{display:none}
 #saved-look-panel,#saved-look-panel .parts-inner,.saved-look-input,#saved-look-list{min-width:0;max-width:100%}.saved-look-input input{width:84px;min-width:0;flex:1 1 84px;max-width:100%}
+
+#saved-look-review-list{padding-inline-start:18px;font-size:11px}#saved-look-review-list li{margin-block:4px;overflow-wrap:anywhere}#saved-look-import-note:empty{display:none}
 </style></head>
 <body>
 <main class="sheet">
@@ -225,7 +227,7 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
         <p>지금 선택된 캐릭터만 바뀌어요. 그림을 골라 먼저 비교해보세요.</p><div class="look-grid" id="look-options"></div>
         <div class="look-compare" id="look-compare" hidden><figure><canvas id="look-before" width="34" height="44"></canvas><figcaption>지금</figcaption></figure><span aria-hidden="true">→</span><figure><canvas id="look-after" width="34" height="44"></canvas><figcaption>미리보기</figcaption></figure><span id="look-description"></span><details id="look-all-angles"><summary>4방향 한눈에 <span>앞 · 뒤 비교</span></summary><div id="look-angle-grid"></div></details></div>
         <div class="look-actions"><button type="button" class="primary" id="look-apply" disabled>조합 적용</button><button type="button" class="secondary" id="look-cancel" disabled>미리보기 취소</button><button type="button" class="secondary" id="look-undo" disabled>적용 되돌리기</button></div><p id="look-note" role="status"></p></div></details>
-      <details class="extra looks" id="saved-look-panel"><summary>내 캐릭터 조합 <span id="saved-look-count">0 / 6</span></summary><div class="parts-inner"><p>지금 외형을 이름과 함께 이 브라우저에 저장해요. 방과 다른 캐릭터는 저장하지 않아요.</p><div class="saved-look-input"><label for="saved-look-name">이름</label><input type="text" id="saved-look-name" maxlength="24" placeholder="예: 저녁 근무"><button type="button" class="secondary" id="saved-look-save">지금 외형 저장</button></div><div id="saved-look-list"></div><div class="look-compare" id="saved-look-preview" hidden><figure><canvas id="saved-look-before" width="34" height="44"></canvas><figcaption>지금</figcaption></figure><span aria-hidden="true">→</span><figure><canvas id="saved-look-after" width="34" height="44"></canvas><figcaption>저장한 외형</figcaption></figure><div class="look-actions"><button type="button" class="primary" id="saved-look-apply">선택한 외형 적용</button><button type="button" class="secondary" id="saved-look-cancel">취소</button></div></div><div class="look-actions"><button type="button" class="secondary" id="saved-look-undo" disabled>적용 되돌리기</button></div><p id="saved-look-note" role="status"></p></div></details>
+      <details class="extra looks" id="saved-look-panel"><summary>내 캐릭터 조합 <span id="saved-look-count">0 / 6</span></summary><div class="parts-inner"><p>지금 외형을 이름과 함께 이 브라우저에 저장해요. 방과 다른 캐릭터는 저장하지 않아요.</p><div class="saved-look-input"><label for="saved-look-name">이름</label><input type="text" id="saved-look-name" maxlength="24" placeholder="예: 저녁 근무"><button type="button" class="secondary" id="saved-look-save">지금 외형 저장</button></div><div id="saved-look-list"></div><div class="look-compare" id="saved-look-preview" hidden><figure><canvas id="saved-look-before" width="34" height="44"></canvas><figcaption>지금</figcaption></figure><span aria-hidden="true">→</span><figure><canvas id="saved-look-after" width="34" height="44"></canvas><figcaption>저장한 외형</figcaption></figure><div class="look-actions"><button type="button" class="primary" id="saved-look-apply">선택한 외형 적용</button><button type="button" class="secondary" id="saved-look-cancel">취소</button></div></div><div class="look-actions"><button type="button" class="secondary" id="saved-look-undo" disabled>적용 되돌리기</button></div><p id="saved-look-note" role="status"></p><details class="extra" id="saved-look-backup"><summary>조합 보관 파일 <span>두 캐릭터 · JSON</span></summary><div class="parts-inner"><p>저장한 이름과 외형만 옮겨요. 이미 있는 이름이나 조합은 덮어쓰지 않아요.</p><div class="look-actions"><button type="button" class="secondary" id="saved-look-download">보관 파일 저장</button><button type="button" class="secondary" id="saved-look-import">보관 파일 열기</button><input type="file" id="saved-look-import-file" hidden accept=".json,application/json"></div><div id="saved-look-review" hidden><ul id="saved-look-review-list"></ul><div class="look-actions"><button type="button" class="primary" id="saved-look-import-apply">새 조합 추가</button><button type="button" class="secondary" id="saved-look-import-cancel">취소</button></div></div><p id="saved-look-import-note" role="status"></p></div></details></div></details>
       <div class="selectors">
         <fieldset><legend>모자</legend><div id="hats" class="segments"></div></fieldset>
         <fieldset><legend>옷 색 <span id="coat-label"></span></legend><div id="coats" class="swatches"></div></fieldset>
@@ -1726,11 +1728,11 @@ function renderSavedLooks(){
  $('saved-look-undo').disabled=!last||last.after!==code;
 }
 function initSavedLooks(){
- loadSavedLooks();$('saved-look-panel').addEventListener('toggle',renderSavedLooks);
+ loadSavedLooks();initSavedLookBackup();$('saved-look-panel').addEventListener('toggle',renderSavedLooks);
  $('saved-look-save').addEventListener('click',()=>{
   const field=$('saved-look-name'),name=field.value.trim(),rows=savedLooks[selected];if(!name){field.focus();savedLookMessage('저장할 이름을 입력하세요.');return;}if(rows.length>=savedLookLimit)return;
   if(rows.some(r=>r.name.normalize()===name.normalize())){field.focus();savedLookMessage('같은 이름이 있어요. 다른 이름을 정해주세요.');return;}
-  const id=[...crypto.getRandomValues(new Uint32Array(2))].map(n=>n.toString(16).padStart(8,'0')).join('');
+  const id=newSavedLookId();
   if(!writeSavedLooks({...savedLooks,[selected]:[...rows,{id,name,code:codeFor(selected,config[selected])}]}))return;
   field.value='';renderSavedLooks();savedLookMessage(`‘${name}’ 외형을 저장했어요.`);
  });
@@ -1745,6 +1747,60 @@ function initSavedLooks(){
   const last=savedLookUndo.get(selected);if(!last||last.after!==codeFor(selected,config[selected]))return;
   savedLookUndo.delete(selected);savedLookTarget=null;config[selected]=last.old;dyeMessage('');renderSelection();savedLookMessage('적용 전 외형으로 돌아왔어요.');
  });
+}
+
+const savedLookBackupSchema='dot-pixel-saved-looks:v1';
+let savedLookImportTicket=0,pendingSavedLookBackup=null,pendingSavedLookPlan=null;
+function newSavedLookId(){return [...crypto.getRandomValues(new Uint32Array(2))].map(n=>n.toString(16).padStart(8,'0')).join('');}
+function savedLookBackupNote(note){$('saved-look-import-note').textContent=note;}
+function validateLookBackup(doc){
+ if(!doc||doc.schema!==savedLookBackupSchema||!Array.isArray(doc.looks)||!doc.looks.length||doc.looks.length>2*savedLookLimit)throw Error('지원하는 조합 보관 파일이 아니에요.');
+ const rows=doc.looks.map(row=>{
+  const name=typeof row?.name==='string'?row.name.trim():'',coded=typeof row?.code==='string'&&row.code.length<=32?readCode(row.code):null;
+  if(!name||name.length>24||!coded||coded.model!==row.model)throw Error('이름 또는 캐릭터 조합 코드가 맞지 않아요.');
+  return {name,model:coded.model,code:codeFor(coded.model,coded.config)};
+ });
+ if(models.some(m=>rows.filter(x=>x.model===m).length>savedLookLimit))throw Error('캐릭터 한 명당 조합은 여섯 개까지 읽을 수 있어요.');
+ return rows;
+}
+function planLookBackup(rows){
+ const held=Object.fromEntries(models.map(m=>[m,[...savedLooks[m]]]));
+ return rows.map(r=>{
+  const items=held[r.model];let why='';
+  if(items.some(x=>x.name.normalize()===r.name.normalize()))why='같은 이름';
+  else if(items.some(x=>x.code===r.code))why='이미 저장한 외형';
+  else if(items.length>=savedLookLimit)why='빈 칸 없음';
+  if(!why)items.push(r);return {...r,why};
+ });
+}
+function reviewLookBackup(rows){
+ const planned=planLookBackup(rows),list=$('saved-look-review-list');list.replaceChildren();
+ for(const r of planned){const li=document.createElement('li');li.textContent=`${shortNames[r.model]} · ${r.name} · ${r.why||'추가 가능'}`;list.append(li);}
+ $('saved-look-review').hidden=false;$('saved-look-import-apply').disabled=planned.every(r=>r.why);return planned;
+}
+function initSavedLookBackup(){
+ $('saved-look-download').addEventListener('click',()=>{
+  const looks=models.flatMap(model=>savedLooks[model].map(({name,code})=>({model,name,code})));
+  if(!looks.length){savedLookBackupNote('먼저 이름을 붙여 외형을 저장하세요.');return;}
+  try{download(new Blob([toJSON({schema:savedLookBackupSchema,looks})],{type:'application/json'}),'dot-pixel-saved-looks.json');savedLookBackupNote('조합 보관 파일 다운로드를 요청했어요.');}
+  catch(_){savedLookBackupNote('파일을 저장하지 못했어요. 다시 시도해주세요.');}
+ });
+ const field=$('saved-look-import-file');$('saved-look-import').addEventListener('click',()=>field.click());
+ field.addEventListener('change',async()=>{
+  const file=field.files?.[0],ticket=++savedLookImportTicket;field.value='';pendingSavedLookBackup=null;$('saved-look-review').hidden=true;if(!file)return;
+  if(file.size>8192){savedLookBackupNote('조합 보관 파일은 8KB 이하여야 해요.');return;}
+  try{const raw=await file.text();if(ticket!==savedLookImportTicket)return;const rows=validateLookBackup(JSON.parse(raw));pendingSavedLookBackup=rows;pendingSavedLookPlan=JSON.stringify(reviewLookBackup(rows));savedLookBackupNote('확인 후 새 조합만 추가할 수 있어요. 현재 외형은 바뀌지 않아요.');}
+  catch(e){if(ticket===savedLookImportTicket)savedLookBackupNote(e instanceof SyntaxError?'올바른 JSON 파일을 열어주세요.':e.message||'보관 파일을 읽지 못했어요.');}
+ });
+ $('saved-look-import-apply').addEventListener('click',()=>{
+  if(!pendingSavedLookBackup)return;const planned=reviewLookBackup(pendingSavedLookBackup),signature=JSON.stringify(planned);
+  if(signature!==pendingSavedLookPlan){pendingSavedLookPlan=signature;savedLookBackupNote('보관함이 바뀌었어요. 새 목록을 확인한 뒤 다시 눌러주세요.');return;}
+  const added=planned.filter(r=>!r.why);if(!added.length)return;
+  const next=Object.fromEntries(models.map(m=>[m,[...savedLooks[m],...added.filter(r=>r.model===m).map(({name,code})=>({id:newSavedLookId(),name,code}))]]));
+  if(!writeSavedLooks(next)){savedLookBackupNote('새 조합을 저장하지 못했어요. 기존 조합은 그대로예요.');return;}
+  pendingSavedLookBackup=null;$('saved-look-review').hidden=true;renderSavedLooks();savedLookBackupNote(`조합 ${added.length}개를 추가했어요. 기존 조합과 현재 외형은 그대로예요.`);
+ });
+ $('saved-look-import-cancel').addEventListener('click',()=>{savedLookImportTicket++;pendingSavedLookBackup=null;$('saved-look-review').hidden=true;savedLookBackupNote('추가하지 않았어요.');});
 }
 
 /* Uniform row packing. Upscaling is integer nearest-neighbor only. */
