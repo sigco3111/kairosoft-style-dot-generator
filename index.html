@@ -242,7 +242,7 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
       <div class="actor-body">
       <fieldset class="bases"><legend class="sr-only">조작할 캐릭터</legend><div id="bases" class="bases-grid"></div></fieldset>
       <details class="extra" id="random-style-panel"><summary>무작위 설정 <span id="random-style-count">유지할 파츠 선택</span></summary><div class="parts-inner"><p>유지할 파츠를 체크하면 위의 ‘무작위’를 눌러도 바뀌지 않아요. 직원과 손님에 따로 설정할 수 있어요.</p><fieldset><legend class="sr-only">무작위에서 유지할 파츠</legend><div id="random-style-locks"></div></fieldset><div class="look-actions"><button type="button" class="secondary" id="random-style-run">이 설정으로 무작위</button><button type="button" class="secondary" id="random-style-reset">체크 풀기</button><button type="button" class="secondary" id="random-style-undo">무작위 되돌리기</button></div><p id="random-style-note" role="status"></p></div></details>
-      <details class="extra looks actor-pair" id="pair-panel"><summary>두 캐릭터 조합 <span>테마 추천 · 조합 파일</span></summary><div class="parts-inner"><div class="pair-theme"><div><strong id="pair-theme-label">현재 테마 추천</strong><p id="pair-theme-roles"></p></div><button type="button" class="secondary" id="pair-theme-preview">추천 둘 미리보기</button></div><div id="pair-review" hidden><div class="pair-compare"><span></span><strong>지금</strong><strong id="pair-incoming-label">파일</strong><span>직원</span><canvas id="pair-before-clerk" width="34" height="44" aria-label="현재 직원"></canvas><canvas id="pair-after-clerk" width="34" height="44" aria-label="파일 속 직원"></canvas><span>손님</span><canvas id="pair-before-customer" width="34" height="44" aria-label="현재 손님"></canvas><canvas id="pair-after-customer" width="34" height="44" aria-label="파일 속 손님"></canvas></div><div class="paint-tools"><button type="button" class="secondary" id="pair-apply">외형 둘 다 적용</button><button type="button" class="secondary" id="pair-cancel">취소</button></div></div><p id="pair-note" role="status"></p><div class="pair-file-actions"><p>외형 코드 두 개로 다른 방에서 같은 조합을 쓸 수 있어요. 방, 이름, 저장 목록, 캐릭터 위치는 파일에 넣지 않아요.</p><div class="paint-tools"><button type="button" class="secondary" id="pair-save">두 캐릭터 JSON 받기</button><button type="button" class="secondary" id="pair-open">조합 파일 열기</button><input type="file" id="pair-file" hidden accept=".json,application/json"><button type="button" class="secondary" id="pair-undo" disabled>조합 적용 되돌리기</button><button type="button" class="secondary" id="pair-kit">두 캐릭터 에셋 ZIP</button></div></div></div></details>
+      <details class="extra looks actor-pair" id="pair-panel"><summary>두 캐릭터 조합 <span>테마 추천 · 조합 파일</span></summary><div class="parts-inner"><div class="pair-theme"><div><strong id="pair-theme-label">현재 테마 추천</strong><p id="pair-theme-roles"></p></div><button type="button" class="secondary" id="pair-theme-preview">추천 둘 미리보기</button></div><div id="pair-review" hidden><div class="pair-compare"><span></span><strong>지금</strong><strong id="pair-incoming-label">파일</strong><span>직원</span><canvas id="pair-before-clerk" width="34" height="44" aria-label="현재 직원"></canvas><canvas id="pair-after-clerk" width="34" height="44" aria-label="파일 속 직원"></canvas><span>손님</span><canvas id="pair-before-customer" width="34" height="44" aria-label="현재 손님"></canvas><canvas id="pair-after-customer" width="34" height="44" aria-label="파일 속 손님"></canvas></div><div class="paint-tools"><button type="button" class="secondary" id="pair-apply">외형 둘 다 적용</button><button type="button" class="secondary" id="pair-preview-kit">미리보기 에셋 ZIP</button><button type="button" class="secondary" id="pair-cancel">취소</button></div></div><p id="pair-note" role="status"></p><div class="pair-file-actions"><p>외형 코드 두 개로 다른 방에서 같은 조합을 쓸 수 있어요. 방, 이름, 저장 목록, 캐릭터 위치는 파일에 넣지 않아요.</p><div class="paint-tools"><button type="button" class="secondary" id="pair-save">두 캐릭터 JSON 받기</button><button type="button" class="secondary" id="pair-open">조합 파일 열기</button><input type="file" id="pair-file" hidden accept=".json,application/json"><button type="button" class="secondary" id="pair-undo" disabled>조합 적용 되돌리기</button><button type="button" class="secondary" id="pair-kit">두 캐릭터 에셋 ZIP</button></div></div></div></details>
       <details class="extra looks" id="looks-panel"><summary>추천 조합 <span>직원 · 손님 따로 바꾸기</span></summary><div class="parts-inner">
         <p>지금 선택된 캐릭터만 바뀌어요. 그림을 골라 먼저 비교해보세요.</p>
         <div class="look-browser"><div class="look-search"><label for="look-query">조합 검색</label><input id="look-query" maxlength="48" inputmode="search" autocomplete="off" spellcheck="false" placeholder="이름 또는 파츠"><button id="look-query-clear" type="button" class="secondary" disabled>지우기</button></div><label for="look-shape-filter">외형 분류</label><select id="look-shape-filter"><option value="all">전체</option><option value="hat">모자 쓴 조합</option><option value="hair">모자 없는 머리</option><option value="body">체형을 바꾼 조합</option><option value="outfit">옷을 바꾼 조합</option><option value="accessory">장식을 바꾼 조합</option><option value="face">얼굴을 바꾼 조합</option></select><label for="look-grid-angle">그림 방향</label><select id="look-grid-angle"><option value="0">↘ 오른쪽 아래</option><option value="1">↙ 왼쪽 아래</option><option value="2">↖ 왼쪽 위</option><option value="3">↗ 오른쪽 위</option></select><output id="look-visible-count" role="status"></output></div>
@@ -1074,11 +1074,11 @@ const actionMotions={
 const isAction=kind=>Object.hasOwn(actionMotions,kind);
 const actionCache=new Map();
 let playAction=null;
-function actionSheet(m,kind){
-  const key=codeFor(m,config[m])+':'+kind;
+function actionSheet(m,kind,style=config[m]){
+  const key=codeFor(m,style)+':'+kind;
   if(actionCache.has(key))return actionCache.get(key);
   const spec=actionMotions[kind], cols=spec.poseY.length, a=canvas(cols*34,176), ac=a.getContext('2d');ac.imageSmoothingEnabled=false;
-  const subject=sourceFor(m,'idle');
+  const subject=sourceFor(m,'idle',style);
   for(let row=0;row<4;row++)for(let col=0;col<cols;col++){
     const placeX=col*34,placeY=row*44,srcY=row*44,y=spec.poseY[col];
     if(kind==='bow'){
@@ -1391,14 +1391,14 @@ function initFloorTiles(){
 }
 
 /* A project-scale, deterministic set of engine-neutral art assets and metadata. */
-function kitActor(model){
- const id=codeFor(model,config[model]),actor=controlled[model], [x,y]=project(actor.u,actor.v), files=[], modes={};
+function kitActor(model,style=config[model]){
+ const id=codeFor(model,style),actor=controlled[model], [x,y]=project(actor.u,actor.v), files=[], modes={};
  for(const kind of ['walk','idle',...Object.keys(actionMotions)]){
   const action=actionMotions[kind], n=action?action.poseY.length:kind==='walk'?12:4, fps=action?action.fps:kind==='walk'?14:3.5;
-  const file=`actors/${model}/${kind}.png`, source=action?actionSheet(model,kind):sourceFor(model,kind);files.push([file,pngBytes(source)]);
+  const file=`actors/${model}/${kind}.png`, source=action?actionSheet(model,kind,style):sourceFor(model,kind,style);files.push([file,pngBytes(source)]);
   modes[kind]={file,fps,loop:!action,atlasSize:[n*34,176],frames:dirs.flatMap((direction,row)=>Array.from({length:n},(_,f)=>({direction,index:f,rect:[f*34,row*44,34,44],...(kind==='walk'?{feet:DATA.feet[direction][f]}:kind==='hop'?{liftPx:-action.poseY[f]}:{})})))};
  }
- return {manifest:{model,code:id,active:model===selected,appearance:{...config[model]},worldUV:[actor.u,actor.v],worldPx:[x,y],facing:actor.dir,frameSize:[34,44],pivot:[17,38],directionRows:dirs,motions:modes},files};
+ return {manifest:{model,code:id,active:model===selected,appearance:{...style},worldUV:[actor.u,actor.v],worldPx:[x,y],facing:actor.dir,frameSize:[34,44],pivot:[17,38],directionRows:dirs,motions:modes},files};
 }
 function kitScene(){
  const sceneLayout=layoutData(),{shell,composition}=exportRoomComposition(),stage=canvas(275,205),cx=stage.getContext('2d'),props=placedProps(true);
@@ -1417,7 +1417,7 @@ function kitTiles(){
 }
 const KIT_README=`도트 생성기 게임 에셋 팩\n\nmanifest.json이 전체 파일의 목록과 좌표를 담고 있습니다. stage/room.png는 현재 방과 보이는 소품을 투명 한 장에 합친 것입니다. stage/room-shell.png와 개별 소품을 사용하면 가려지는 순서를 엔진에서 다시 만들 수 있습니다. stage/standing-preview.png는 캐릭터 둘을 첫 대기 프레임으로 배치한 참고 이미지입니다.\n\nactors/의 각 PNG는 프레임 34×44, 발 기준점 (17,38), 방향 행 ↘ ↙ ↖ ↗입니다. walk/idle은 반복용, bow/hop은 1회 재생용입니다. 바닥 타일은 별개의 32×16 타일이고 좌표축은 U=(16,8), V=(-16,8)입니다. 이 팩은 엔진 플러그인이나 독립 게임이 아닙니다. 기본 아트는 생성기용으로 제작했습니다. 내 소품은 편집기나 가져온 파일에서 기록되며 같은 출처로 간주하지 않습니다.\n`;
 function exportGameKit(engine=false){
- const room=kitScene(),sprites=models.map(kitActor),tiles=kitTiles();
+ const room=kitScene(),sprites=models.map(model=>kitActor(model)),tiles=kitTiles();
  const doc={schema:'dot-pixel-game-kit:v1',provenance:'Built-in art was authored for this generator; no original Kairosoft pixels or logo were used for built-in art. Custom prop pixels are supplied through the editor and their origin is not verified. Includes no font file.',coordinates:{imageOrigin:'top-left',alpha:'binary',gaitFootFields:['dx from pivot','dy from pivot','lift above ground','planted']},stage:room.manifest,actors:sprites.map(x=>x.manifest),tiles:tiles.manifest};
  const files=[['README.txt',utf.encode(KIT_README)],['manifest.json',toJSON(doc)],...room.files,...sprites.flatMap(s=>s.files),...tiles.files];
  if(engine)for(const [name,text] of Object.entries(DATA.engine))files.push([name,utf.encode(text)]);
@@ -3060,8 +3060,9 @@ const themePairLooks=Object.freeze({
 });
 const pairThemeCurrent=()=>themePairLooks[scene.id];
 const pairWrite=(node,text)=>{if(node.textContent!==text)node.textContent=text;};
-function pairData(){return {schema:pairSchema,actors:models.map(model=>({model,code:codeFor(model,config[model])}))};}
+function pairData(styles=config){return {schema:pairSchema,actors:models.map(model=>({model,code:codeFor(model,styles[model])}))};}
 function pairFingerprint(){return models.map(m=>codeFor(m,config[m])).join('|');}
+function currentPairPreview(){return pairPreview&&pairPreview.before===pairFingerprint()&&(!pairPreview.theme||pairPreview.theme===scene.id)?pairPreview:null;}
 function pairVerify(doc){
  if(!doc||doc.schema!==pairSchema||!Array.isArray(doc.actors)||doc.actors.length!==2)throw Error('생성기의 두 캐릭터 JSON을 확인해주세요.');
  const next={};for(const model of models){const matches=doc.actors.filter(x=>x?.model===model);const record=matches.length===1&&typeof matches[0].code==='string'&&matches[0].code.length<=32?readCode(matches[0].code):null;if(!record||record.model!==model)throw Error('직원과 손님 조합 코드가 맞지 않아요.');next[model]=record.config;}
@@ -3102,7 +3103,7 @@ function initActorPair(){
  });
  $('pair-cancel').addEventListener('click',()=>{const wasTheme=Boolean(pairPreview?.theme);++pairEpoch;pairClear();pairNote('적용하지 않았어요.');$(wasTheme?'pair-theme-preview':'pair-open').focus({preventScroll:true});});
  $('pair-apply').addEventListener('click',()=>{
-  if(!pairPreview||pairPreview.before!==pairFingerprint()||(pairPreview.theme&&pairPreview.theme!==scene.id)){pairClear();pairNote('미리보기를 다시 열어주세요.');return;}
+  if(!currentPairPreview()){pairClear();pairNote('미리보기를 다시 열어주세요.');return;}
   const old=Object.fromEntries(models.map(m=>[m,{...config[m]}])),next=pairPreview.next,before=pairPreview.before,wasTheme=Boolean(pairPreview.theme);pairClear();for(const m of models)config[m]={...next[m]};
   if(pairFingerprint()!==before)pairLast={old,applied:pairFingerprint()};
   renderSelection();pairNote('두 캐릭터의 외형만 바꿨어요. 방과 위치는 그대로예요.');$(wasTheme?'pair-theme-preview':'pair-open').focus({preventScroll:true});
@@ -3113,15 +3114,20 @@ function initActorPair(){
 }
 
 /* The two actors' engine assets without room placement or other work data. */
-function actorPairKit(){
- const sprites=models.map(kitActor),portrait=canvas(138,88),cx=portrait.getContext('2d');
- for(const [i,m] of models.entries())for(let row=0;row<dirs.length;row++)drawCell(cx,sourceFor(m,'idle'),row,0,1+row*34,i*44);
+function actorPairKit(styles=config){
+ const sprites=models.map(model=>kitActor(model,styles[model])),portrait=canvas(138,88),cx=portrait.getContext('2d');
+ for(const [i,m] of models.entries())for(let row=0;row<dirs.length;row++)drawCell(cx,sourceFor(m,'idle',styles[m]),row,0,1+row*34,i*44);
  const preview='cast-preview.png',appearance='actor-pair.json';
  const actors=sprites.map(({manifest})=>{const {model,code,appearance,frameSize,pivot,directionRows,motions}=manifest;return {model,code,appearance,frameSize,pivot,directionRows,motions};});
  const manifest={schema:'dot-pixel-cast-kit:v1',origin:'top-left',alpha:'binary',appearance,preview:{file:preview,size:[portrait.width,portrait.height],rows:models,columns:dirs,frameSize:[34,44],startPx:[1,0]},actors};
- return {portrait,files:[['manifest.json',toJSON(manifest)],[appearance,toJSON(pairData())],[preview,pngBytes(portrait)],...sprites.flatMap(x=>x.files)]};
+ return {portrait,files:[['manifest.json',toJSON(manifest)],[appearance,toJSON(pairData(styles))],[preview,pngBytes(portrait)],...sprites.flatMap(x=>x.files)]};
 }
 function initActorPairKit(){
+ $('pair-preview-kit').addEventListener('click',()=>{
+  const preview=currentPairPreview();if(!preview){pairClear();pairNote('미리보기를 다시 열어주세요.');return;}
+  try{const {files}=actorPairKit(preview.next);download(zip(files),'dot-pixel-cast-preview.zip');pairNote('미리보기 ZIP 다운로드 요청 · 현재 외형 유지');}
+  catch(e){pairNote('미리보기 에셋 ZIP을 만들지 못했어요.');}
+ });
  $('pair-kit').addEventListener('click',()=>{
   try{const {files}=actorPairKit();download(zip(files),'dot-pixel-cast-kit.zip');pairNote('두 캐릭터의 네 동작·네 방향과 외형 파일을 ZIP으로 요청했어요. 방은 넣지 않았어요.');}
   catch(e){pairNote(e.message||'캐릭터 묶음을 만들지 못했어요.');}
