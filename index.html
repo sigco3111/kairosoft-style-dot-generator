@@ -130,6 +130,8 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
 #whole-source-summary span{display:inline-block;white-space:nowrap;max-width:100%}
 
 .prop-pin[aria-pressed=true]{background:#d8e6ce;border-color:#55776a;color:#315b55}#room-pins-summary{color:#315b55;font-weight:bold}
+
+#look-all-angles{flex:1 0 100%;min-width:0;border:1px solid var(--line);background:#f8ebcf;margin-top:3px}#look-all-angles summary{padding:9px;min-height:38px}#look-angle-grid{padding:0 8px 7px}#look-angle-grid section h4{margin:3px 0 5px;color:#655145;font-size:12px}#look-angle-grid section+section{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}#look-angle-grid section>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#looks-panel #look-angle-grid canvas{width:min(100%,68px);height:auto;aspect-ratio:34/44}#look-angle-grid figcaption{font-size:12px;min-height:14px}
 </style></head>
 <body>
 <main class="sheet">
@@ -215,7 +217,7 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
       <details class="extra looks actor-pair" id="pair-panel"><summary>두 캐릭터 조합 파일 <span>직원 · 손님 외형만</span></summary><div class="parts-inner"><p>외형 코드 두 개로 다른 방에서 같은 조합을 쓸 수 있어요. 방, 이름, 저장 목록, 캐릭터 위치는 파일에 넣지 않아요.</p><div class="paint-tools"><button type="button" class="secondary" id="pair-save">두 캐릭터 JSON 받기</button><button type="button" class="secondary" id="pair-open">조합 파일 열기</button><input type="file" id="pair-file" hidden accept=".json,application/json"><button type="button" class="secondary" id="pair-undo" disabled>조합 적용 되돌리기</button><button type="button" class="secondary" id="pair-kit">두 캐릭터 에셋 ZIP</button></div><div id="pair-review" hidden><div class="pair-compare"><span></span><strong>지금</strong><strong>파일</strong><span>직원</span><canvas id="pair-before-clerk" width="34" height="44" aria-label="현재 직원"></canvas><canvas id="pair-after-clerk" width="34" height="44" aria-label="파일 속 직원"></canvas><span>손님</span><canvas id="pair-before-customer" width="34" height="44" aria-label="현재 손님"></canvas><canvas id="pair-after-customer" width="34" height="44" aria-label="파일 속 손님"></canvas></div><div class="paint-tools"><button type="button" class="secondary" id="pair-apply">외형 둘 다 적용</button><button type="button" class="secondary" id="pair-cancel">취소</button></div></div><p id="pair-note" role="status"></p></div></details>
       <details class="extra looks" id="looks-panel"><summary>추천 조합 <span>직원 · 손님 따로 바꾸기</span></summary><div class="parts-inner">
         <p>지금 선택된 캐릭터만 바뀌어요. 그림을 골라 먼저 비교해보세요.</p><div class="look-grid" id="look-options"></div>
-        <div class="look-compare" id="look-compare" hidden><figure><canvas id="look-before" width="34" height="44"></canvas><figcaption>지금</figcaption></figure><span aria-hidden="true">→</span><figure><canvas id="look-after" width="34" height="44"></canvas><figcaption>미리보기</figcaption></figure><span id="look-description"></span></div>
+        <div class="look-compare" id="look-compare" hidden><figure><canvas id="look-before" width="34" height="44"></canvas><figcaption>지금</figcaption></figure><span aria-hidden="true">→</span><figure><canvas id="look-after" width="34" height="44"></canvas><figcaption>미리보기</figcaption></figure><span id="look-description"></span><details id="look-all-angles"><summary>4방향 한눈에 <span>앞 · 뒤 비교</span></summary><div id="look-angle-grid"></div></details></div>
         <div class="look-actions"><button type="button" class="primary" id="look-apply" disabled>조합 적용</button><button type="button" class="secondary" id="look-cancel" disabled>미리보기 취소</button><button type="button" class="secondary" id="look-undo" disabled>적용 되돌리기</button></div><p id="look-note" role="status"></p></div></details>
       <div class="selectors">
         <fieldset><legend>모자</legend><div id="hats" class="segments"></div></fieldset>
@@ -1595,7 +1597,27 @@ const looks=Object.freeze({
 });
 let lookPending=null;const lookUndo=new Map();
 function lookConfig(key){return {...defaultConfig(),...looks[key].parts};}
-function lookDraw(canvasNode,c){const ctx=canvasNode.getContext('2d');ctx.clearRect(0,0,34,44);drawCell(ctx,sourceFor(selected,'idle',c),0,0);}
+function lookDraw(canvasNode,c,dir=0){const ctx=canvasNode.getContext('2d');ctx.clearRect(0,0,34,44);drawCell(ctx,sourceFor(selected,'idle',c),dir,0);}
+function renderLookAngles(){
+ if(!lookPending||!$('look-all-angles').open)return;
+ const candidate=lookConfig(lookPending.id);
+ for(const [i,row] of [...$('look-angle-grid').children].entries()){
+  const next=i===1?candidate:config[selected];
+  for(const [direction,preview] of [...row.querySelectorAll('canvas')].entries())lookDraw(preview,next,direction);
+ }
+}
+function buildLookAngles(){
+ for(const title of ['지금','미리보기']){
+  const row=document.createElement('section'),label=document.createElement('h4'),grid=document.createElement('div');label.textContent=title;row.append(label,grid);
+  for(const [i,dir] of dirs.entries()){
+   const figure=document.createElement('figure'),preview=canvas(34,44),caption=document.createElement('figcaption');
+   caption.textContent=arrows[i];caption.setAttribute('aria-label',directionLabels[i]);preview.setAttribute('aria-hidden','true');preview.dataset.lookDirection=dir;
+   figure.append(preview,caption);grid.append(figure);
+  }
+  $('look-angle-grid').append(row);
+ }
+ $('look-all-angles').addEventListener('toggle',renderLookAngles);
+}
 function renderLooks(){
  if(!$('look-options').children.length)return;
  const current=config[selected],key=codeFor(selected,current);
@@ -1603,10 +1625,11 @@ function renderLooks(){
  if(!$('looks-panel').open)return;
  for(const b of $('look-options').children){const id=b.dataset.look,active=lookPending?.id===id;b.setAttribute('aria-pressed',active);lookDraw(b.querySelector('canvas'),lookConfig(id));}
  $('look-compare').hidden=!lookPending;$('look-apply').disabled=!lookPending;$('look-cancel').disabled=!lookPending;
- if(lookPending){lookDraw($('look-before'),current);lookDraw($('look-after'),lookConfig(lookPending.id));$('look-description').textContent=looks[lookPending.id].detail;}
+ if(lookPending){lookDraw($('look-before'),current);lookDraw($('look-after'),lookConfig(lookPending.id));$('look-description').textContent=looks[lookPending.id].detail;renderLookAngles();}
  $('look-undo').disabled=!lookUndo.has(selected)||lookUndo.get(selected).afterKey!==key;
 }
 function initLooks(){
+ buildLookAngles();
  for(const [id,kit] of Object.entries(looks)){
   const b=document.createElement('button'),pic=canvas(34,44),caption=document.createElement('span');b.type='button';b.dataset.look=id;b.setAttribute('aria-pressed',false);caption.textContent=kit.label;pic.setAttribute('aria-hidden','true');b.append(pic,caption);
   b.addEventListener('click',()=>{if(lookPending?.id===id){lookPending=null;$('look-note').textContent='';}else{lookPending={id,model:selected,beforeKey:codeFor(selected,config[selected])};$('look-note').textContent=kit.label+' 미리보기. 적용 전에는 바뀌지 않아요.';}renderLooks();});$('look-options').append(b);
