@@ -134,6 +134,9 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
 #look-all-angles{flex:1 0 100%;min-width:0;border:1px solid var(--line);background:#f8ebcf;margin-top:3px}#look-all-angles summary{padding:9px;min-height:38px}#look-angle-grid{padding:0 8px 7px}#look-angle-grid section h4{margin:3px 0 5px;color:#655145;font-size:12px}#look-angle-grid section+section{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}#look-angle-grid section>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#looks-panel #look-angle-grid canvas{width:min(100%,68px);height:auto;aspect-ratio:34/44}#look-angle-grid figcaption{font-size:12px;min-height:14px}
 
 #random-style-locks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}#random-style-locks label{display:flex;min-height:37px;align-items:center;gap:5px;border:1px solid var(--line);padding:3px 6px;font-size:12px;background:#f5e6c8}#random-style-locks label:has(:checked){background:#dae6cb;color:#315b55}#random-style-note:empty{display:none}
+
+.saved-look-input{display:flex;flex-wrap:wrap;align-items:center;gap:5px}.saved-look-input input{min-width:80px;flex:1;border:1px solid var(--line);padding:5px;min-height:38px;background:#faf0dc;color:var(--ink)}#saved-look-list{display:grid;gap:5px;margin:7px 0}.saved-look-card{display:flex;gap:5px}.saved-look-card button:first-child{min-width:0;flex:1;display:flex;align-items:center;gap:8px;text-align:start}.saved-look-card span{overflow-wrap:anywhere}.saved-look-card canvas{flex:none}.saved-look-card button[aria-pressed=true]{background:#d8e6ce}#saved-look-preview canvas{width:51px;height:66px}#saved-look-note:empty{display:none}
+#saved-look-panel,#saved-look-panel .parts-inner,.saved-look-input,#saved-look-list{min-width:0;max-width:100%}.saved-look-input input{width:84px;min-width:0;flex:1 1 84px;max-width:100%}
 </style></head>
 <body>
 <main class="sheet">
@@ -222,6 +225,7 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
         <p>지금 선택된 캐릭터만 바뀌어요. 그림을 골라 먼저 비교해보세요.</p><div class="look-grid" id="look-options"></div>
         <div class="look-compare" id="look-compare" hidden><figure><canvas id="look-before" width="34" height="44"></canvas><figcaption>지금</figcaption></figure><span aria-hidden="true">→</span><figure><canvas id="look-after" width="34" height="44"></canvas><figcaption>미리보기</figcaption></figure><span id="look-description"></span><details id="look-all-angles"><summary>4방향 한눈에 <span>앞 · 뒤 비교</span></summary><div id="look-angle-grid"></div></details></div>
         <div class="look-actions"><button type="button" class="primary" id="look-apply" disabled>조합 적용</button><button type="button" class="secondary" id="look-cancel" disabled>미리보기 취소</button><button type="button" class="secondary" id="look-undo" disabled>적용 되돌리기</button></div><p id="look-note" role="status"></p></div></details>
+      <details class="extra looks" id="saved-look-panel"><summary>내 캐릭터 조합 <span id="saved-look-count">0 / 6</span></summary><div class="parts-inner"><p>지금 외형을 이름과 함께 이 브라우저에 저장해요. 방과 다른 캐릭터는 저장하지 않아요.</p><div class="saved-look-input"><label for="saved-look-name">이름</label><input type="text" id="saved-look-name" maxlength="24" placeholder="예: 저녁 근무"><button type="button" class="secondary" id="saved-look-save">지금 외형 저장</button></div><div id="saved-look-list"></div><div class="look-compare" id="saved-look-preview" hidden><figure><canvas id="saved-look-before" width="34" height="44"></canvas><figcaption>지금</figcaption></figure><span aria-hidden="true">→</span><figure><canvas id="saved-look-after" width="34" height="44"></canvas><figcaption>저장한 외형</figcaption></figure><div class="look-actions"><button type="button" class="primary" id="saved-look-apply">선택한 외형 적용</button><button type="button" class="secondary" id="saved-look-cancel">취소</button></div></div><div class="look-actions"><button type="button" class="secondary" id="saved-look-undo" disabled>적용 되돌리기</button></div><p id="saved-look-note" role="status"></p></div></details>
       <div class="selectors">
         <fieldset><legend>모자</legend><div id="hats" class="segments"></div></fieldset>
         <fieldset><legend>옷 색 <span id="coat-label"></span></legend><div id="coats" class="swatches"></div></fieldset>
@@ -641,7 +645,7 @@ function renderSelection(){
   $('coat-label').textContent=coats[entries(coats,c.coat)][1];$('skin-label').textContent=skins[entries(skins,c.skin)][1];
   $('code').value=codeFor(selected,c);$('controlled').textContent=shortNames[selected]+' 조작 중';
   if(selected==='customer'){$('coat-native').style.setProperty('--chip','#cf845a');$('skin-native').style.setProperty('--chip','#da9d79');}else{$('coat-native').style.setProperty('--chip','#4f9389');$('skin-native').style.setProperty('--chip','#ecc09b');}
-  syncDyeControl();renderLooks();renderPair();renderFaceGallery();drawHeads();drawPoses();drawRoom();
+  syncDyeControl();renderLooks();renderSavedLooks();renderPair();renderFaceGallery();drawHeads();drawPoses();drawRoom();
 }
 function step(direction){
   if(editMode){
@@ -706,6 +710,7 @@ function renderFaceGallery(){
  for(const b of $('faces').children)paintPairCard(b.querySelector('canvas'),selected,{...config[selected],face:b.value});
 }
 function addControls(){
+ initSavedLooks();
  $('parts-panel').addEventListener('toggle',renderFaceGallery);
   for(const [index,m] of models.entries()){
     const b=document.createElement('button');b.type='button';b.id=`pick-${m}`;b.className='base-choice';
@@ -1678,6 +1683,67 @@ function initLooks(){
  $('look-undo').addEventListener('click',()=>{
   const last=lookUndo.get(selected);if(!last||last.afterKey!==codeFor(selected,config[selected]))return;
   lookUndo.delete(selected);lookPending=null;config[selected]=last.old;dyeMessage('');renderSelection();$('look-note').textContent='적용하기 전의 조합으로 돌아왔어요.';
+ });
+}
+
+/* Local named looks contain only existing character codes. */
+const savedLookKey='kairosoft-style-dot-generator:saved-looks:v1',savedLookLimit=6;
+let savedLooks={clerk:[],customer:[]},savedLookTarget=null,savedLookDelete=null;
+const savedLookUndo=new Map();
+function savedLookMessage(message){$('saved-look-note').textContent=message;}
+function loadSavedLooks(){
+ try{
+  const all=JSON.parse(localStorage.getItem(savedLookKey)||'{}');
+  for(const m of models){if(!Array.isArray(all?.[m]))continue;const seen=new Set();savedLooks[m]=all[m].filter(row=>{
+   if(!row||typeof row.id!=='string'||!/^\w{1,24}$/.test(row.id)||seen.has(row.id)||typeof row.name!=='string'||!row.name.trim()||row.name.length>24||typeof row.code!=='string'||row.code.length>32||readCode(row.code)?.model!==m)return false;
+   seen.add(row.id);return true;
+  }).slice(0,savedLookLimit);}
+ }catch(_){}
+}
+function writeSavedLooks(next){
+ try{localStorage.setItem(savedLookKey,JSON.stringify(next));savedLooks=next;return true;}
+ catch(_){savedLookMessage('이 브라우저에 저장하지 못했어요. 조합 코드는 따로 복사할 수 있어요.');return false;}
+}
+function renderSavedLooks(){
+ const rows=savedLooks[selected],code=codeFor(selected,config[selected]),last=savedLookUndo.get(selected),panel=$('saved-look-panel');
+ if(savedLookDelete?.model!==selected)savedLookDelete=null;
+ if(savedLookTarget&&(savedLookTarget.model!==selected||savedLookTarget.before!==code||!rows.some(r=>r.id===savedLookTarget.id)))savedLookTarget=null;
+ $('saved-look-count').textContent=`${rows.length} / ${savedLookLimit}`;if(!panel.open)return;
+ const list=$('saved-look-list');list.replaceChildren();$('saved-look-save').disabled=rows.length>=savedLookLimit;
+ if(!rows.length){const p=document.createElement('p');p.textContent='저장한 조합이 없어요.';list.append(p);}
+ for(const r of rows){
+  const item=document.createElement('div'),preview=document.createElement('button'),pic=canvas(34,44),name=document.createElement('span'),del=document.createElement('button');item.className='saved-look-card';preview.className='secondary';preview.type='button';preview.dataset.savedLook=r.id;preview.setAttribute('aria-pressed',String(savedLookTarget?.id===r.id));name.textContent=r.name;pic.setAttribute('aria-hidden','true');lookDraw(pic,readCode(r.code).config);preview.append(pic,name);
+  preview.addEventListener('click',()=>{savedLookTarget={model:selected,id:r.id,before:code};savedLookDelete=null;renderSavedLooks();savedLookMessage('적용하기 전에는 현재 외형이 그대로예요.');});
+  const ask=savedLookDelete?.id===r.id;del.type='button';del.className='secondary';del.dataset.savedLookDelete=r.id;del.textContent=ask?'삭제 확인':'삭제';del.setAttribute('aria-label',r.name+' '+del.textContent);
+  del.addEventListener('click',()=>{
+   if(savedLookDelete?.id!==r.id||savedLookDelete.model!==selected){savedLookDelete={model:selected,id:r.id};renderSavedLooks();const next=$('saved-look-list').querySelector(`[data-saved-look-delete="${r.id}"]`);next?.focus();savedLookMessage('삭제 확인을 누르면 저장본만 지워져요.');return;}
+   if(!writeSavedLooks({...savedLooks,[selected]:rows.filter(row=>row.id!==r.id)}))return;
+   savedLookDelete=null;renderSavedLooks();savedLookMessage('저장본만 삭제했어요. 지금 외형은 그대로예요.');
+  });item.append(preview,del);if(ask){const cancel=document.createElement('button');cancel.type='button';cancel.className='secondary';cancel.textContent='취소';cancel.dataset.cancelLookDelete=r.id;cancel.addEventListener('click',()=>{savedLookDelete=null;renderSavedLooks();$('saved-look-list').querySelector(`[data-saved-look-delete="${r.id}"]`)?.focus();savedLookMessage('삭제하지 않았어요.');});item.append(cancel);}list.append(item);
+ }
+ const preview=rows.find(r=>r.id===savedLookTarget?.id);$('saved-look-preview').hidden=!preview;
+ if(preview){lookDraw($('saved-look-before'),config[selected]);lookDraw($('saved-look-after'),readCode(preview.code).config);}
+ $('saved-look-undo').disabled=!last||last.after!==code;
+}
+function initSavedLooks(){
+ loadSavedLooks();$('saved-look-panel').addEventListener('toggle',renderSavedLooks);
+ $('saved-look-save').addEventListener('click',()=>{
+  const field=$('saved-look-name'),name=field.value.trim(),rows=savedLooks[selected];if(!name){field.focus();savedLookMessage('저장할 이름을 입력하세요.');return;}if(rows.length>=savedLookLimit)return;
+  if(rows.some(r=>r.name.normalize()===name.normalize())){field.focus();savedLookMessage('같은 이름이 있어요. 다른 이름을 정해주세요.');return;}
+  const id=[...crypto.getRandomValues(new Uint32Array(2))].map(n=>n.toString(16).padStart(8,'0')).join('');
+  if(!writeSavedLooks({...savedLooks,[selected]:[...rows,{id,name,code:codeFor(selected,config[selected])}]}))return;
+  field.value='';renderSavedLooks();savedLookMessage(`‘${name}’ 외형을 저장했어요.`);
+ });
+ $('saved-look-cancel').addEventListener('click',()=>{savedLookTarget=null;renderSavedLooks();savedLookMessage('미리보기를 닫았어요.');});
+ $('saved-look-apply').addEventListener('click',()=>{
+  const current=codeFor(selected,config[selected]);if(savedLookTarget?.model!==selected||savedLookTarget.before!==current)return;
+  const r=savedLooks[selected].find(row=>row.id===savedLookTarget.id);if(!r)return;
+  const next=readCode(r.code).config,after=codeFor(selected,next);if(current!==after)savedLookUndo.set(selected,{old:{...config[selected]},after});
+  savedLookTarget=null;config[selected]=next;dyeMessage('');renderSelection();savedLookMessage(`‘${r.name}’ 외형을 적용했어요.`);
+ });
+ $('saved-look-undo').addEventListener('click',()=>{
+  const last=savedLookUndo.get(selected);if(!last||last.after!==codeFor(selected,config[selected]))return;
+  savedLookUndo.delete(selected);savedLookTarget=null;config[selected]=last.old;dyeMessage('');renderSelection();savedLookMessage('적용 전 외형으로 돌아왔어요.');
  });
 }
 
