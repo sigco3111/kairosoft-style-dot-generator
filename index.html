@@ -152,6 +152,10 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
 #looks-panel .look-grid button{-webkit-tap-highlight-color:transparent}#looks-panel .look-grid button:active{box-shadow:inset 0 0 0 2px #66846d}
 
 .look-basis{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px;padding:3px 7px;margin:0 0 8px;background:#eee2bb;border:1px solid #a69269}.look-basis p{margin:0;color:#584d38;font-size:12px}.look-basis button{padding:3px 5px;min-height:36px;font-size:11px}.look-grid button.look-is-basis{border-color:#967940;box-shadow:inset 0 0 0 1px #a78a54}.look-compare figcaption{max-width:110px;text-align:center}
+
+.look-angle-actions{padding:0 8px 8px}.look-angle-actions button{font-size:12px;min-height:42px;padding-inline:7px}
+
+.look-angle-actions button{-webkit-tap-highlight-color:transparent}.look-angle-actions button:active{box-shadow:inset 0 0 0 2px #66846d}
 </style></head>
 <body>
 <main class="sheet">
@@ -241,7 +245,7 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
         <div class="look-browser"><label for="look-shape-filter">외형 분류</label><select id="look-shape-filter"><option value="all">전체</option><option value="hat">모자 쓴 조합</option><option value="hair">모자 없는 머리</option><option value="body">체형을 바꾼 조합</option><option value="outfit">옷을 바꾼 조합</option></select><label for="look-grid-angle">그림 방향</label><select id="look-grid-angle"><option value="0">↘ 오른쪽 아래</option><option value="1">↙ 왼쪽 아래</option><option value="2">↖ 왼쪽 위</option><option value="3">↗ 오른쪽 위</option></select><output id="look-visible-count" role="status"></output></div>
         <div class="look-basis" id="look-basis" hidden><p id="look-basis-label" role="status"></p><button type="button" id="look-basis-clear" class="secondary">지금 모습으로 비교</button></div>
         <div class="look-grid" id="look-options"></div>
-        <div class="look-compare" id="look-compare" hidden><figure><canvas id="look-before" width="34" height="44"></canvas><figcaption id="look-before-caption">지금</figcaption></figure><span aria-hidden="true">→</span><figure><canvas id="look-after" width="34" height="44"></canvas><figcaption id="look-after-caption">미리보기</figcaption></figure><span id="look-description"></span><details id="look-all-angles"><summary>4방향 한눈에 <span>앞 · 뒤 비교</span></summary><div id="look-angle-grid"></div></details></div>
+        <div class="look-compare" id="look-compare" hidden><figure><canvas id="look-before" width="34" height="44"></canvas><figcaption id="look-before-caption">지금</figcaption></figure><span aria-hidden="true">→</span><figure><canvas id="look-after" width="34" height="44"></canvas><figcaption id="look-after-caption">미리보기</figcaption></figure><span id="look-description"></span><details id="look-all-angles"><summary>4방향 한눈에 <span>앞 · 뒤 비교</span></summary><div id="look-angle-grid"></div><div class="look-angle-actions"><button type="button" class="secondary" id="look-angle-png">4방향 비교표 PNG</button></div></details></div>
         <div class="look-actions"><button type="button" class="primary" id="look-apply" disabled>조합 적용</button><button type="button" class="secondary" id="look-pin" disabled>이 조합을 비교 기준으로</button><button type="button" class="secondary" id="look-cancel" disabled>미리보기 취소</button><button type="button" class="secondary" id="look-undo" disabled>적용 되돌리기</button></div><p id="look-note" role="status"></p></div></details>
       <details class="extra looks" id="saved-look-panel"><summary>내 캐릭터 조합 <span id="saved-look-count">0 / 6</span></summary><div class="parts-inner"><p>지금 외형을 이름과 함께 이 브라우저에 저장해요. 방과 다른 캐릭터는 저장하지 않아요.</p><div class="saved-look-input"><label for="saved-look-name">이름</label><input type="text" id="saved-look-name" maxlength="24" placeholder="예: 저녁 근무"><button type="button" class="secondary" id="saved-look-save">지금 외형 저장</button></div><div id="saved-look-list"></div><div class="look-compare" id="saved-look-preview" hidden><figure><canvas id="saved-look-before" width="34" height="44"></canvas><figcaption>지금</figcaption></figure><span aria-hidden="true">→</span><figure><canvas id="saved-look-after" width="34" height="44"></canvas><figcaption>저장한 외형</figcaption></figure><div class="look-actions"><button type="button" class="primary" id="saved-look-apply">선택한 외형 적용</button><button type="button" class="secondary" id="saved-look-cancel">취소</button></div></div><div class="look-actions"><button type="button" class="secondary" id="saved-look-undo" disabled>적용 되돌리기</button></div><p id="saved-look-note" role="status"></p><details class="extra" id="saved-look-backup"><summary>조합 보관 파일 <span>두 캐릭터 · JSON</span></summary><div class="parts-inner"><p>저장한 이름과 외형만 옮겨요. 이미 있는 이름이나 조합은 덮어쓰지 않아요.</p><div class="look-actions"><button type="button" class="secondary" id="saved-look-download">보관 파일 저장</button><button type="button" class="secondary" id="saved-look-import">보관 파일 열기</button><input type="file" id="saved-look-import-file" hidden accept=".json,application/json"></div><div id="saved-look-review" hidden><ul id="saved-look-review-list"></ul><div class="look-actions"><button type="button" class="primary" id="saved-look-import-apply">새 조합 추가</button><button type="button" class="secondary" id="saved-look-import-cancel">취소</button></div></div><p id="saved-look-import-note" role="status"></p></div></details></div></details>
       <div class="selectors">
@@ -1670,6 +1674,27 @@ function renderLookAngles(){
   for(const [direction,preview] of [...row.querySelectorAll('canvas')].entries())lookDraw(preview,next,direction);
  }
 }
+function lookComparePNG(){
+ if(!lookPending||lookPending.model!==selected||lookPending.beforeKey!==codeFor(selected,config[selected]))return;
+ const reference=lookReference(selected),candidate=lookConfig(lookPending.id),id=lookPending.id,model=selected,image=canvas(600,465),g=image.getContext('2d');
+ const label=reference.id?reference.label:'지금 모습',rows=[[label,reference.config],[looks[id].label,candidate]];
+ const ink='#473a3d',font=getComputedStyle(document.body).fontFamily;
+ function panel(y,fill){g.fillStyle=fill;g.fillRect(16,y,568,164);g.strokeStyle='#c9b69a';g.strokeRect(16.5,y+.5,567,163);}
+ g.fillStyle='#faf1d9';g.fillRect(0,0,600,465);g.strokeStyle='#6d5a4c';g.strokeRect(.5,.5,599,464);
+ g.fillStyle=ink;g.font='25px '+font;g.textBaseline='middle';g.fillText('캐릭터 조합 · 네 방향',23,32);
+ g.font='16px '+font;g.fillText(`${shortNames[model]} · 외형 미리보기`,23,63);
+ g.textAlign='center';g.font='15px '+font;
+ for(const [i,text] of directionLabels.entries())g.fillText(text,77+147*i,91);
+ for(const [r,[name,style]] of rows.entries()){
+  const top=111+170*r;panel(top,r===0?'#efe1c3':'#e4e5c5');g.fillStyle=ink;g.textAlign='left';g.font='18px '+font;g.fillText(name,27,top+15);
+  const source=sourceFor(model,'idle',style);g.imageSmoothingEnabled=false;
+  for(let i=0;i<4;i++)g.drawImage(source,0,44*i,34,44,26+147*i,top+27,102,132);
+ }
+ image.toBlob(blob=>{
+  if(!blob){$('look-note').textContent='이 브라우저에서 비교표를 만들지 못했어요.';return;}
+  download(blob,`dot-${model}-look-compare.png`);$('look-note').textContent='4방향 비교표 PNG를 만들었어요. 캐릭터 외형은 바뀌지 않아요.';
+ },'image/png');
+}
 function buildLookAngles(){
  for(const title of ['지금','미리보기']){
   const row=document.createElement('section'),label=document.createElement('h4'),grid=document.createElement('div');label.textContent=title;row.append(label,grid);
@@ -1680,7 +1705,7 @@ function buildLookAngles(){
   }
   $('look-angle-grid').append(row);
  }
- $('look-all-angles').addEventListener('toggle',renderLookAngles);
+ $('look-all-angles').addEventListener('toggle',renderLookAngles);$('look-angle-png').addEventListener('click',lookComparePNG);
 }
 function lookInFilter(id,filter){
  const c=lookConfig(id);
