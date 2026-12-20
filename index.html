@@ -195,6 +195,8 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
 #body-angle-options button[aria-pressed=true]{background:#cedfca;border-color:#577564}
 
 #face-zoom-angles[hidden]{display:none}#face-zoom-directions{display:flex;gap:4px}#face-zoom-directions button{min-height:36px}#face-zoom-directions button[aria-pressed=true]{background:#cedfca;border-color:#577564}#faces.face-zoom{grid-template-columns:repeat(3,minmax(0,1fr))}#faces.face-zoom canvas{max-width:96px;aspect-ratio:1}
+
+#look-walk-preview[aria-pressed=true]{background:#cedfca;border-color:#577564}#look-walk-preview{min-height:44px}#look-walk-preview+span{font-size:12px;color:var(--muted);align-self:center}
 </style></head>
 <body>
 <main class="sheet">
@@ -285,7 +287,7 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
         <details class="look-part-filter" id="look-part-filter"><summary>파츠로 좁히기 <span id="look-part-count">조건 없음</span></summary><div class="look-filter-body"><p>파츠를 최대 2개 골라 둘 다 쓰는 조합만 볼 수 있어요.</p><div id="look-part-rows"></div><button type="button" class="secondary" id="look-part-reset" disabled>파츠 조건 지우기</button></div></details>
         <div class="look-basis" id="look-basis" hidden><p id="look-basis-label" role="status"></p><button type="button" id="look-basis-clear" class="secondary">지금 모습으로 비교</button></div>
         <div class="look-random-tools"><button type="button" id="look-random" class="secondary" aria-controls="look-compare" disabled>목록에서 하나 뽑기</button><span>지금 검색 결과에서 미리보기</span></div><p id="look-search-empty" hidden>맞는 조합이 없어요. 검색어를 줄이거나 외형 분류·파츠 조건을 바꿔보세요.</p><div class="look-pack"><span id="look-pack-info"></span><div class="look-pack-controls"><label for="look-pack-mode">에셋 동작</label><select id="look-pack-mode"><option value="idle">대기 · 16컷</option><option value="walk">걷기 · 48컷</option><option value="walk-idle">걷기 + 대기 · 64컷</option><option value="all-motions">4동작 · 148컷</option></select><button type="button" class="secondary" id="look-pack-download" disabled>검색 결과 대기 ZIP</button></div><p id="look-pack-note" role="status"></p></div><details id="look-pick-list"><summary>ZIP에 담은 조합 <span id="look-pick-count">0개</span></summary><p>검색 조건을 바꿔도 담은 조합은 이 탭에 남아요. ZIP은 지금 선택한 직원 또는 손님 기준이에요.</p><div id="look-pick-items"></div><div class="look-pick-actions"><button type="button" class="secondary" id="look-pick-download" disabled>담은 조합 ZIP</button><button type="button" class="secondary" id="look-pick-clear" disabled>담은 목록 비우기</button></div><p id="look-pick-note" role="status"></p></details><div class="look-grid" id="look-options"></div>
-        <div class="look-compare" id="look-compare" hidden><figure><canvas id="look-before" width="34" height="44"></canvas><figcaption id="look-before-caption">지금</figcaption></figure><span aria-hidden="true">→</span><figure><canvas id="look-after" width="34" height="44"></canvas><figcaption id="look-after-caption">미리보기</figcaption></figure><span id="look-description" tabindex="-1"></span><details id="look-all-angles"><summary>4방향 한눈에 <span>앞 · 뒤 비교</span></summary><div id="look-angle-grid"></div><div class="look-angle-actions"><button type="button" class="secondary" id="look-angle-png">4방향 비교표 PNG</button></div></details></div>
+        <div class="look-compare" id="look-compare" hidden><figure><canvas id="look-before" width="34" height="44"></canvas><figcaption id="look-before-caption">지금</figcaption></figure><span aria-hidden="true">→</span><figure><canvas id="look-after" width="34" height="44"></canvas><figcaption id="look-after-caption">미리보기</figcaption></figure><span id="look-description" tabindex="-1"></span><details id="look-all-angles"><summary>4방향 한눈에 <span>앞 · 뒤 비교</span></summary><div class="look-angle-actions"><button type="button" class="secondary" id="look-walk-preview" aria-pressed="false" aria-controls="look-angle-grid">걷기 미리보기</button><span>두 외형을 같은 속도로 비교</span></div><div id="look-angle-grid"></div><div class="look-angle-actions"><button type="button" class="secondary" id="look-angle-png">정지 비교표 PNG</button></div></details></div>
         <div class="look-actions"><button type="button" class="primary" id="look-apply" disabled>조합 적용</button><button type="button" class="secondary" id="look-pin" disabled>이 조합을 비교 기준으로</button><button type="button" class="secondary" id="look-pick-toggle" aria-pressed="false" disabled>이 조합을 ZIP에 담기</button><button type="button" class="secondary" id="look-cancel" disabled>미리보기 취소</button><button type="button" class="secondary" id="look-undo" disabled>적용 되돌리기</button><button type="button" class="secondary" id="look-random-again" hidden>목록에서 다시 뽑기</button></div><p id="look-note" role="status"></p></div></details>
       <details class="extra looks" id="saved-look-panel"><summary>내 캐릭터 조합 <span id="saved-look-count">0 / 6</span></summary><div class="parts-inner"><p>지금 외형을 이름과 함께 이 브라우저에 저장해요. 방과 다른 캐릭터는 저장하지 않아요.</p><div class="saved-look-input"><label for="saved-look-name">이름</label><input type="text" id="saved-look-name" maxlength="24" placeholder="예: 저녁 근무"><button type="button" class="secondary" id="saved-look-save">지금 외형 저장</button></div><div id="saved-look-list"></div><div class="look-compare" id="saved-look-preview" hidden><figure><canvas id="saved-look-before" width="34" height="44"></canvas><figcaption>지금</figcaption></figure><span aria-hidden="true">→</span><figure><canvas id="saved-look-after" width="34" height="44"></canvas><figcaption>저장한 외형</figcaption></figure><div class="look-actions"><button type="button" class="primary" id="saved-look-apply">선택한 외형 적용</button><button type="button" class="secondary" id="saved-look-cancel">취소</button></div></div><div class="look-actions"><button type="button" class="secondary" id="saved-look-undo" disabled>적용 되돌리기</button></div><p id="saved-look-note" role="status"></p><details class="extra" id="saved-look-backup"><summary>조합 보관 파일 <span>두 캐릭터 · JSON</span></summary><div class="parts-inner"><p>저장한 이름과 외형만 옮겨요. 이미 있는 이름이나 조합은 덮어쓰지 않아요.</p><div class="look-actions"><button type="button" class="secondary" id="saved-look-download">보관 파일 저장</button><button type="button" class="secondary" id="saved-look-import">보관 파일 열기</button><input type="file" id="saved-look-import-file" hidden accept=".json,application/json"></div><div id="saved-look-review" hidden><ul id="saved-look-review-list"></ul><div class="look-actions"><button type="button" class="primary" id="saved-look-import-apply">새 조합 추가</button><button type="button" class="secondary" id="saved-look-import-cancel">취소</button></div></div><p id="saved-look-import-note" role="status"></p></div></details></div></details>
       <div class="selectors">
@@ -2030,14 +2032,32 @@ function downloadLookPack(picked=false){
 }
 const lookReference=model=>{const id=lookPinned.get(model);return id?{id,label:looks[id].label,config:lookConfig(id)}:{id:null,label:'지금',config:config[model]};};
 function lookDraw(canvasNode,c,dir=0){const ctx=canvasNode.getContext('2d');ctx.clearRect(0,0,34,44);drawCell(ctx,sourceFor(selected,'idle',c),dir,0);}
+let lookWalkPreview=false,lookWalkAF=0,lookWalkStart=0,lookWalkFrame=-1;
+function stopLookWalk(){
+ if(lookWalkAF)cancelAnimationFrame(lookWalkAF);
+ lookWalkAF=0;lookWalkPreview=false;lookWalkFrame=-1;
+ const b=$('look-walk-preview');if(b.getAttribute('aria-pressed')==='false')return;b.setAttribute('aria-pressed','false');b.textContent='걷기 미리보기';
+}
+function drawLookAngleFrame(styles,kind,frame){
+ for(const [i,row] of [...$('look-angle-grid').children].entries()){
+  const sprite=sourceFor(selected,kind,styles[i]);
+  for(const [direction,preview] of [...row.querySelectorAll('canvas')].entries()){
+   const g=preview.getContext('2d');g.clearRect(0,0,34,44);drawCell(g,sprite,direction,frame);
+  }
+ }
+}
+function tickLookWalk(now){
+ lookWalkAF=0;
+ if(!lookWalkPreview||!lookPending||!$('looks-panel').open||!$('look-all-angles').open){stopLookWalk();return;}
+ const frame=Math.floor(Math.max(0,now-lookWalkStart)*14/1000)%12;
+ if(frame!==lookWalkFrame){lookWalkFrame=frame;drawLookAngleFrame([lookReference(selected).config,lookConfig(lookPending.id)],'walk',frame);}
+ lookWalkAF=requestAnimationFrame(tickLookWalk);
+}
 function renderLookAngles(){
- if(!lookPending||!$('look-all-angles').open)return;
+ if(!lookPending||!$('looks-panel').open||!$('look-all-angles').open){stopLookWalk();return;}
  const candidate=lookConfig(lookPending.id),reference=lookReference(selected);
  const headers=$('look-angle-grid').querySelectorAll('h4');headers[0].textContent=reference.label;headers[1].textContent=reference.id||lookPending.drawn?looks[lookPending.id].label:'미리보기';
- for(const [i,row] of [...$('look-angle-grid').children].entries()){
-  const next=i===1?candidate:reference.config;
-  for(const [direction,preview] of [...row.querySelectorAll('canvas')].entries())lookDraw(preview,next,direction);
- }
+ drawLookAngleFrame([reference.config,candidate],lookWalkPreview?'walk':'idle',lookWalkPreview?Math.max(0,lookWalkFrame):0);
 }
 function lookComparePNG(){
  if(!lookPending||lookPending.model!==selected||lookPending.beforeKey!==codeFor(selected,config[selected]))return;
@@ -2071,6 +2091,11 @@ function buildLookAngles(){
   $('look-angle-grid').append(row);
  }
  $('look-all-angles').addEventListener('toggle',renderLookAngles);$('look-angle-png').addEventListener('click',lookComparePNG);
+ $('look-walk-preview').addEventListener('click',()=>{
+  if(lookWalkPreview){stopLookWalk();renderLookAngles();return;}
+  if(!lookPending||!$('looks-panel').open||!$('look-all-angles').open)return;
+  lookWalkPreview=true;lookWalkStart=performance.now();$('look-walk-preview').setAttribute('aria-pressed','true');$('look-walk-preview').textContent='걷기 미리보기 끄기';lookWalkAF=requestAnimationFrame(tickLookWalk);
+ });
 }
 function renderLookPicks(rebuild=false){
  const n=lookPacked.size,mode=lookPackModes[$('look-pack-mode').value]||lookPackModes.idle;
@@ -2110,7 +2135,7 @@ function renderLooks(){
  if(!$('look-options').children.length)return;
  const current=config[selected],key=codeFor(selected,current),reference=lookReference(selected);
  if(lookPending&&(lookPending.model!==selected||lookPending.beforeKey!==key)){lookPending=null;$('look-note').textContent='';}
- if(!$('looks-panel').open)return;
+ if(!$('looks-panel').open){stopLookWalk();return;}
  renderActiveLookFacets();
  const angle=Number($('look-grid-angle').value),ids=matchingLooks(),visibleIds=new Set(ids),shown=ids.length;
  $('look-query-clear').disabled=!$('look-query').value;
@@ -2128,7 +2153,7 @@ function renderLooks(){
  renderLookPack(shown);
  const count=`${shown} / ${Object.keys(looks).length}개`;if($('look-visible-count').value!==count)$('look-visible-count').value=count;
  $('look-compare').hidden=!lookPending;$('look-apply').disabled=!lookPending;$('look-cancel').disabled=!lookPending;$('look-pin').disabled=!lookPending||lookPending.id===reference.id;
- if(lookPending){$('look-after-caption').textContent=reference.id||lookPending.drawn?looks[lookPending.id].label:'미리보기';lookDraw($('look-before'),reference.config,angle);lookDraw($('look-after'),lookConfig(lookPending.id),angle);$('look-description').textContent=looks[lookPending.id].detail;renderLookAngles();}
+ if(lookPending){$('look-after-caption').textContent=reference.id||lookPending.drawn?looks[lookPending.id].label:'미리보기';lookDraw($('look-before'),reference.config,angle);lookDraw($('look-after'),lookConfig(lookPending.id),angle);$('look-description').textContent=looks[lookPending.id].detail;}renderLookAngles();
  $('look-undo').disabled=!lookUndo.has(selected)||lookUndo.get(selected).afterKey!==key;
 }
 function initLooks(){
