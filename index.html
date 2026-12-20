@@ -193,6 +193,8 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
 #body-angle-options{display:flex;flex-wrap:wrap;gap:4px}
 #body-angle-options button{min-height:40px}
 #body-angle-options button[aria-pressed=true]{background:#cedfca;border-color:#577564}
+
+#face-zoom-angles[hidden]{display:none}#face-zoom-directions{display:flex;gap:4px}#face-zoom-directions button{min-height:36px}#face-zoom-directions button[aria-pressed=true]{background:#cedfca;border-color:#577564}#faces.face-zoom{grid-template-columns:repeat(3,minmax(0,1fr))}#faces.face-zoom canvas{max-width:96px;aspect-ratio:1}
 </style></head>
 <body>
 <main class="sheet">
@@ -295,7 +297,7 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
         <fieldset><legend>체형</legend><div class="hair-gallery-bar"><button type="button" id="body-gallery-toggle" class="secondary" aria-controls="body-styles body-gallery-angles" aria-pressed="false">체형 그림 보기</button><span>옷과 다른 파츠를 그대로 두고 비교</span></div><div id="body-gallery-angles" class="outfit-angle" role="group" aria-labelledby="body-angle-label" hidden><span id="body-angle-label">체형 미리보기 방향</span><div id="body-angle-options"></div></div><div id="body-styles" class="segments"></div></fieldset>
         <fieldset><legend>머리</legend><div class="hair-gallery-bar"><button type="button" class="secondary" id="hair-gallery-toggle" aria-controls="hairs hair-gallery-angles" aria-pressed="false">머리 그림 보기</button><span>같은 모자와 외형으로 비교</span></div><div id="hair-gallery-angles" class="outfit-angle" role="group" aria-labelledby="hair-angle-label" hidden><span id="hair-angle-label">머리 미리보기 방향</span><div id="hair-angle-options"></div></div><div id="hairs" class="segments"></div></fieldset>
         <fieldset><legend>옷 형태</legend><div class="outfit-angle" role="group" aria-labelledby="outfit-angle-label"><span id="outfit-angle-label">옷 미리보기 방향</span><div id="outfit-angle-options"></div></div><div id="outfits" class="face-options"></div></fieldset>
-        <fieldset><legend>장식</legend><div class="part-angle"><label for="accessory-view">장식 미리보기 방향</label><select id="accessory-view"><option value="0">↘ 오른쪽 아래</option><option value="1">↙ 왼쪽 아래</option><option value="2">↖ 왼쪽 위</option><option value="3">↗ 오른쪽 위</option></select></div><div id="accessories" class="face-options"></div></fieldset><fieldset><legend>얼굴 <small>앞에서 보이는 표정과 수염</small></legend><div id="faces" class="face-options"></div></fieldset>
+        <fieldset><legend>장식</legend><div class="part-angle"><label for="accessory-view">장식 미리보기 방향</label><select id="accessory-view"><option value="0">↘ 오른쪽 아래</option><option value="1">↙ 왼쪽 아래</option><option value="2">↖ 왼쪽 위</option><option value="3">↗ 오른쪽 위</option></select></div><div id="accessories" class="face-options"></div></fieldset><fieldset><legend>얼굴 <small>앞에서 보이는 표정과 수염</small></legend><div class="hair-gallery-bar"><button type="button" id="face-zoom-toggle" class="secondary" aria-controls="faces face-zoom-angles" aria-pressed="false">얼굴 확대 보기</button><span>지금 모자·머리는 그대로</span></div><div class="outfit-angle" id="face-zoom-angles" role="group" aria-labelledby="face-zoom-label" hidden><span id="face-zoom-label">얼굴 미리보기 방향</span><div id="face-zoom-directions"><button type="button" class="secondary" data-face-zoom-direction="0" aria-label="얼굴 · 오른쪽 아래" aria-pressed="true">↘ 앞</button><button type="button" class="secondary" data-face-zoom-direction="1" aria-label="얼굴 · 왼쪽 아래" aria-pressed="false">↙ 앞</button></div></div><div id="faces" class="face-options"></div></fieldset>
       </div></details>
       <details class="extra" id="dye-panel"><summary>옷 색 직접 고르기 <span id="dye-current">없음</span></summary>
         <div class="parts-inner"><p>옷만 염색해요. 모자와 피부는 바뀌지 않아요. 색은 조합 코드와 ZIP에 담깁니다.</p>
@@ -904,11 +906,15 @@ function renderPropControls(){
   }
   $('propszip').textContent=`소품 ${art.length}개 ZIP`;renderCatalog();
 }
-let outfitAngle=0,hairAngle=0,hairGallery=false,hatAngle=0,hatGallery=false,skinAngle=0,skinGallery=false,bodyAngle=0,bodyGallery=false,coatAngle=0,coatGallery=false;
+let outfitAngle=0,hairAngle=0,hairGallery=false,hatAngle=0,hatGallery=false,skinAngle=0,skinGallery=false,bodyAngle=0,bodyGallery=false,coatAngle=0,coatGallery=false,faceZoom=false,faceZoomDirection=0;
+const faceZoomFrame=[5,3,24,24],faceBuffer=canvas(34,44);
 function renderPartGalleries(){
  const views=[];
  if($('parts-panel').open){
-  views.push(['faces','face',0],['accessories','accessory',Number($('accessory-view').value)],['outfits','outfit',outfitAngle]);
+  if(faceZoom){
+   for(const b of $('faces').children){const pic=b.querySelector('canvas'),g=pic.getContext('2d');paintPairCard(faceBuffer,selected,{...config[selected],face:b.value},faceZoomDirection);g.clearRect(0,0,pic.width,pic.height);g.drawImage(faceBuffer,...faceZoomFrame,0,0,pic.width,pic.height);}
+  }else views.push(['faces','face',0]);
+  views.push(['accessories','accessory',Number($('accessory-view').value)],['outfits','outfit',outfitAngle]);
   if(hairGallery)views.push(['hairs','hair',hairAngle]);
   if(bodyGallery)views.push(['body-styles','body',bodyAngle]);
  }
@@ -923,6 +929,11 @@ function addControls(){
  initSavedLooks();
  $('parts-panel').addEventListener('toggle',renderPartGalleries);
  $('accessory-view').addEventListener('change',renderPartGalleries);
+ $('face-zoom-toggle').addEventListener('click',()=>{
+  faceZoom=!faceZoom;$('face-zoom-angles').hidden=!faceZoom;$('face-zoom-toggle').setAttribute('aria-pressed',faceZoom);$('face-zoom-toggle').textContent=faceZoom?'전신 그림 보기':'얼굴 확대 보기';$('faces').classList.toggle('face-zoom',faceZoom);
+  for(const pic of $('faces').querySelectorAll('canvas')){pic.width=faceZoom?faceZoomFrame[2]:34;pic.height=faceZoom?faceZoomFrame[3]:44;}renderPartGalleries();
+ });
+ for(const b of $('face-zoom-directions').children)b.addEventListener('click',()=>{faceZoomDirection=Number(b.dataset.faceZoomDirection);for(const item of $('face-zoom-directions').children)item.setAttribute('aria-pressed',item===b);renderPartGalleries();});
  const outfitAngles=$('outfit-angle-options');
  for(const [i,arrow] of arrows.entries()){
   const b=document.createElement('button');b.type='button';b.className='secondary';b.dataset.outfitAngle=i;b.textContent=`${arrow} ${i<2?'앞':'뒤'}`;b.setAttribute('aria-label',`옷 · ${directionLabels[i]}`);b.setAttribute('aria-pressed',i===0);outfitAngles.append(b);
