@@ -188,6 +188,11 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
 .look-random-tools button,#look-random-again{min-height:40px}
 .look-random-tools span{font-size:11px;color:var(--muted)}
 #look-compare{scroll-margin-top:62px}
+
+#body-styles.segments canvas,#body-gallery-angles[hidden]{display:none}
+#body-angle-options{display:flex;flex-wrap:wrap;gap:4px}
+#body-angle-options button{min-height:40px}
+#body-angle-options button[aria-pressed=true]{background:#cedfca;border-color:#577564}
 </style></head>
 <body>
 <main class="sheet">
@@ -287,7 +292,7 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
         <fieldset><legend>피부색 <span id="skin-label"></span></legend><div class="hair-gallery-bar"><button type="button" id="skin-gallery-toggle" class="secondary" aria-controls="skins skin-gallery-angles" aria-pressed="false">피부색 그림 보기</button><span>같은 외형으로 비교</span></div><div id="skin-gallery-angles" class="outfit-angle" role="group" aria-labelledby="skin-angle-label" hidden><span id="skin-angle-label">피부색 미리보기 방향</span><div id="skin-angle-options"></div></div><div id="skins" class="swatches"></div></fieldset>
       </div>
       <details class="extra" id="parts-panel"><summary>세부 파츠 <span>체형 · 머리 · 옷 · 장식</span></summary><div class="parts-inner">
-        <fieldset><legend>체형</legend><div id="body-styles" class="segments"></div></fieldset>
+        <fieldset><legend>체형</legend><div class="hair-gallery-bar"><button type="button" id="body-gallery-toggle" class="secondary" aria-controls="body-styles body-gallery-angles" aria-pressed="false">체형 그림 보기</button><span>옷과 다른 파츠를 그대로 두고 비교</span></div><div id="body-gallery-angles" class="outfit-angle" role="group" aria-labelledby="body-angle-label" hidden><span id="body-angle-label">체형 미리보기 방향</span><div id="body-angle-options"></div></div><div id="body-styles" class="segments"></div></fieldset>
         <fieldset><legend>머리</legend><div class="hair-gallery-bar"><button type="button" class="secondary" id="hair-gallery-toggle" aria-controls="hairs hair-gallery-angles" aria-pressed="false">머리 그림 보기</button><span>같은 모자와 외형으로 비교</span></div><div id="hair-gallery-angles" class="outfit-angle" role="group" aria-labelledby="hair-angle-label" hidden><span id="hair-angle-label">머리 미리보기 방향</span><div id="hair-angle-options"></div></div><div id="hairs" class="segments"></div></fieldset>
         <fieldset><legend>옷 형태</legend><div class="outfit-angle" role="group" aria-labelledby="outfit-angle-label"><span id="outfit-angle-label">옷 미리보기 방향</span><div id="outfit-angle-options"></div></div><div id="outfits" class="face-options"></div></fieldset>
         <fieldset><legend>장식</legend><div class="part-angle"><label for="accessory-view">장식 미리보기 방향</label><select id="accessory-view"><option value="0">↘ 오른쪽 아래</option><option value="1">↙ 왼쪽 아래</option><option value="2">↖ 왼쪽 위</option><option value="3">↗ 오른쪽 위</option></select></div><div id="accessories" class="face-options"></div></fieldset><fieldset><legend>얼굴 <small>앞에서 보이는 표정과 수염</small></legend><div id="faces" class="face-options"></div></fieldset>
@@ -899,12 +904,13 @@ function renderPropControls(){
   }
   $('propszip').textContent=`소품 ${art.length}개 ZIP`;renderCatalog();
 }
-let outfitAngle=0,hairAngle=0,hairGallery=false,hatAngle=0,hatGallery=false,skinAngle=0,skinGallery=false;
+let outfitAngle=0,hairAngle=0,hairGallery=false,hatAngle=0,hatGallery=false,skinAngle=0,skinGallery=false,bodyAngle=0,bodyGallery=false;
 function renderPartGalleries(){
  const views=[];
  if($('parts-panel').open){
   views.push(['faces','face',0],['accessories','accessory',Number($('accessory-view').value)],['outfits','outfit',outfitAngle]);
   if(hairGallery)views.push(['hairs','hair',hairAngle]);
+  if(bodyGallery)views.push(['body-styles','body',bodyAngle]);
  }
  // These two controls live outside the collapsible detailed part panel.
  if(hatGallery)views.push(['hats','hat',hatAngle]);
@@ -934,6 +940,7 @@ function addControls(){
  };
  mountGallery('hair','hairs','머리',()=>[hairGallery,hairAngle],(open,angle)=>{hairGallery=open;hairAngle=angle;});
  mountGallery('hat','hats','모자',()=>[hatGallery,hatAngle],(open,angle)=>{hatGallery=open;hatAngle=angle;});
+ mountGallery('body','body-styles','체형',()=>[bodyGallery,bodyAngle],(open,angle)=>{bodyGallery=open;bodyAngle=angle;});
  mountGallery('skin','skins','피부색',()=>[skinGallery,skinAngle],(open,angle)=>{skinGallery=open;skinAngle=angle;},'swatches','색상 칸으로 보기');
   for(const [index,m] of models.entries()){
     const b=document.createElement('button');b.type='button';b.id=`pick-${m}`;b.className='base-choice';
@@ -942,7 +949,7 @@ function addControls(){
   }
   for(const [kind,list] of Object.entries(selectors))for(const [id,label,chip] of list){
     const b=document.createElement('button');b.type='button';b.id=`${kind}-${id}`;b.value=id;b.dataset.kind=kind;
-    const hasPortrait=['face','accessory','outfit','hair','hat','skin'].includes(kind);
+    const hasPortrait=['face','accessory','outfit','hair','hat','skin','body'].includes(kind);
     if(hasPortrait){const image=canvas(34,44),name=document.createElement('span');image.setAttribute('aria-hidden','true');name.textContent=label;b.append(image,name);}
     if(chip){b.style.setProperty('--chip',chip);b.title=label;b.setAttribute('aria-label',label);}else if(!hasPortrait)b.textContent=label;
     b.addEventListener('click',()=>{config[selected][kind]=id;if(kind==='coat'){config[selected].customCoat=null;dyeMessage('');}setStatus('');renderSelection();});$(kind==='accessory'?'accessories':kind==='body'?'body-styles':`${kind}s`).append(b);
