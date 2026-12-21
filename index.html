@@ -3588,8 +3588,8 @@ function initPropKit(){
 }
 
 /* Low-profile floor decals. Draw underneath props and actors; they never alter collision. */
-const rugs={none:'없음',border:'테두리',check:'격자',stripe:'줄무늬',petal:'꽃송이',kilim:'마름모 직조'},rugPlaces={center:'가운데',entry:'입구 쪽',window:'창가 쪽'};
-const rugColors={clay:{label:'벽돌색',tones:['#764c59','#b17876','#d6a794','#a36368']},fern:{label:'숲색',tones:['#596f61','#7a9077','#a7af86','#657f6d']},lake:{label:'호수색',tones:['#4c6175','#718e9c','#a6b6ad','#638291']},wine:{label:'오디색',tones:['#573c58','#866384','#d6a8b3','#a87a9e']},wheat:{label:'밀짚색',tones:['#745744','#ab885c','#e6c58b','#c3a171']}};
+const rugs={none:'없음',border:'테두리',check:'격자',stripe:'줄무늬',petal:'꽃송이',kilim:'마름모 직조',rosette:'로제트 문양',wave:'물결 직조'},rugPlaces={center:'가운데',entry:'입구 쪽',window:'창가 쪽'};
+const rugColors={clay:{label:'벽돌색',tones:['#764c59','#b17876','#d6a794','#a36368']},fern:{label:'숲색',tones:['#596f61','#7a9077','#a7af86','#657f6d']},lake:{label:'호수색',tones:['#4c6175','#718e9c','#a6b6ad','#638291']},wine:{label:'오디색',tones:['#573c58','#866384','#d6a8b3','#a87a9e']},jade:{label:'청옥색',tones:['#304d54','#678f87','#c6d0ab','#719c99']},ember:{label:'감빛',tones:['#643e42','#a35852','#e8bb91','#c77a63']},wheat:{label:'밀짚색',tones:['#745744','#ab885c','#e6c58b','#c3a171']}};
 const rugCache=new Map();
 function currentRug(){return roomSessions[scene.id]?.rug||null;}
 function normalizeRug(r){
@@ -3609,6 +3609,14 @@ function rugMotif(style,u,v){
  if(style==='petal'){
   const x=((u*1.55)%1)-.5,y=((v*1.55)%1)-.5,d=Math.min(Math.hypot(x-.18,y),Math.hypot(x+.18,y),Math.hypot(x,y-.18),Math.hypot(x,y+.18));
   return x*x+y*y<.017?0:d<.14?2:d<.19?3:1;
+ }
+ if(style==='rosette'){
+  const x=u*1.45-Math.floor(u*1.45)-.5,y=v*1.45-Math.floor(v*1.45)-.5,d=Math.hypot(x,y),a=Math.atan2(y,x);
+  return d<.115?2:d<.19?0:d<.27+.085*Math.cos(a*8)?2:d<.41?3:1;
+ }
+ if(style==='wave'){
+  const band=v+.22*Math.cos(u*2*Math.PI);const y=band-Math.floor(band);
+  return y<.075?0:y<.20?2:y<.27?0:y<.58?3:1;
  }
  if(style==='kilim'){
   const x=Math.abs(((u*1.55)%1)-.5),y=Math.abs(((v*1.55)%1)-.5),d=x+y;
@@ -3648,7 +3656,7 @@ function renderRugOptions(){
 function initRug(){
  const options=(id,values)=>{for(const [key,text] of Object.entries(values)){const o=document.createElement('option');o.value=key;o.textContent=text;$('rug-'+id).append(o);}};
  options('style',rugs);options('place',rugPlaces);options('color',Object.fromEntries(Object.entries(rugColors).map(([key,v])=>[key,v.label])));
- for(const id of ['petal','kilim']){const b=document.createElement('button'),text=document.createElement('span'),pic=canvas(44,24);b.type='button';b.id='rug-design-'+id;b.value=id;b.className='secondary';pic.setAttribute('aria-hidden','true');text.textContent=rugs[id];b.append(pic,text);b.addEventListener('click',()=>{if(currentRug()?.style===id)return;$('rug-style').value=id;$('rug-style').dispatchEvent(new Event('change'));});$('rug-gallery').append(b);}
+ for(const id of ['petal','kilim','rosette','wave']){const b=document.createElement('button'),text=document.createElement('span'),pic=canvas(44,24);b.type='button';b.id='rug-design-'+id;b.value=id;b.className='secondary';pic.setAttribute('aria-hidden','true');text.textContent=rugs[id];b.append(pic,text);b.addEventListener('click',()=>{if(currentRug()?.style===id)return;$('rug-style').value=id;$('rug-style').dispatchEvent(new Event('change'));});$('rug-gallery').append(b);}
  for(const id of ['style','place','color'])$('rug-'+id).addEventListener('change',()=>{
    const style=$('rug-style').value;const next=style==='none'?null:normalizeRug({style,place:$('rug-place').value,color:$('rug-color').value});
    rememberLayout();roomSessions[scene.id].rug=next;renderRugOptions();updateRoomUI();clearRoomExportPreview();$('rug-status').textContent=next?'걸어 다니는 길은 그대로예요.':'깔개를 뺐어요.';drawRoom();
