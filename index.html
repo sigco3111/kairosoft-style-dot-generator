@@ -219,6 +219,8 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
 #look-options .look-distance-badge[hidden]{display:none}
 
 .look-part-diff{border:1px solid var(--line);margin:5px 0;font-size:12px}.look-part-diff>summary{padding:12px 8px;min-height:44px;box-sizing:border-box}.look-part-diff>summary span{color:var(--muted);margin-left:6px}.look-part-diff-body{padding:0 8px 7px;word-break:keep-all;overflow-wrap:anywhere}.look-part-diff-body dl{margin:5px 0}.look-part-diff-body dl div{display:grid;grid-template-columns:54px minmax(0,1fr);gap:6px;border-top:1px solid #c2a580;padding:7px 0}.look-part-diff-body dt{font-weight:700}.look-part-diff-body dd{margin:0}
+
+.look-rank-row{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:5px 8px;padding:5px 7px;border:1px solid var(--line);background:#f2e2c1;color:var(--ink);font-size:12px}.look-rank-row select{width:100%;min-width:0;min-height:44px;border:1px solid #a78360;background:#fcf0d5;color:inherit;padding:4px 7px}#look-distance-info{margin:6px 0 8px;font-size:12px}
 </style></head>
 <body>
 <main class="sheet">
@@ -305,7 +307,8 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
       <details class="extra looks actor-pair" id="pair-panel"><summary>두 캐릭터 조합 <span>테마 추천 · 조합 파일</span></summary><div class="parts-inner"><div class="pair-theme"><div><strong id="pair-theme-label">현재 테마 추천</strong><p id="pair-theme-roles"></p><div id="pair-cast-choices" role="group" aria-label="테마 추천 조합 선택"><button type="button" class="secondary" data-cast-choice="primary" aria-pressed="true">기본 추천</button><button type="button" class="secondary" data-cast-choice="alternate" aria-pressed="false">다른 추천</button><button type="button" class="secondary" data-cast-choice="fresh" aria-pressed="false">새 추천</button></div></div><button type="button" class="secondary" id="pair-theme-preview">추천 둘 미리보기</button></div><div id="pair-review" hidden><div class="outfit-angle" id="pair-angle" role="group" aria-labelledby="pair-angle-label"><span id="pair-angle-label">직원·손님 미리보기 방향</span><div id="pair-angle-options"></div></div><div class="pair-compare"><span></span><strong>지금</strong><strong id="pair-incoming-label">파일</strong><span>직원</span><canvas id="pair-before-clerk" width="34" height="44" aria-label="현재 직원"></canvas><canvas id="pair-after-clerk" width="34" height="44" aria-label="파일 속 직원"></canvas><span>손님</span><canvas id="pair-before-customer" width="34" height="44" aria-label="현재 손님"></canvas><canvas id="pair-after-customer" width="34" height="44" aria-label="파일 속 손님"></canvas></div><div class="paint-tools"><button type="button" class="secondary" id="pair-apply">외형 둘 다 적용</button><button type="button" class="secondary" id="pair-preview-kit">미리보기 에셋 ZIP</button><button type="button" class="secondary" id="pair-cancel">취소</button></div></div><p id="pair-note" role="status"></p><div class="pair-file-actions"><p>외형 코드 두 개로 다른 방에서 같은 조합을 쓸 수 있어요. 방, 이름, 저장 목록, 캐릭터 위치는 파일에 넣지 않아요.</p><div class="paint-tools"><button type="button" class="secondary" id="pair-save">두 캐릭터 JSON 받기</button><button type="button" class="secondary" id="pair-open">조합 파일 열기</button><input type="file" id="pair-file" hidden accept=".json,application/json"><button type="button" class="secondary" id="pair-undo" disabled>조합 적용 되돌리기</button><button type="button" class="secondary" id="pair-kit">두 캐릭터 에셋 ZIP</button></div></div></div></details>
       <details class="extra looks" id="looks-panel"><summary>추천 조합 <span id="look-total-count">프리셋</span></summary><div class="parts-inner">
         <p>지금 선택된 캐릭터만 바뀌어요. 그림을 골라 먼저 비교해보세요.</p>
-        <div class="look-browser"><div class="look-search"><label for="look-query">조합 검색</label><input id="look-query" maxlength="48" inputmode="search" autocomplete="off" spellcheck="false" placeholder="이름 또는 파츠"><button id="look-query-clear" type="button" class="secondary" disabled>지우기</button></div><label for="look-shape-filter">외형 분류</label><select id="look-shape-filter"><option value="all">전체</option><option value="hat">모자 쓴 조합</option><option value="hair">모자 없는 머리</option><option value="body">체형을 바꾼 조합</option><option value="outfit">옷을 바꾼 조합</option><option value="accessory">장식을 바꾼 조합</option><option value="face">얼굴을 바꾼 조합</option></select><label for="look-sort">정렬</label><select id="look-sort"><option value="default">기존 순서</option><option value="recent">최근 추가 먼저</option><option value="name">가나다순</option><option value="similar">지금 외형과 비슷한 순</option><option value="different">지금 외형과 다른 순</option></select><label for="look-scope">검색 범위</label><select id="look-scope"><option value="all">전체 추천</option><option value="recent">최근 추가 12개</option></select><label for="look-grid-angle">그림 방향</label><select id="look-grid-angle"><option value="0">↘ 오른쪽 아래</option><option value="1">↙ 왼쪽 아래</option><option value="2">↖ 왼쪽 위</option><option value="3">↗ 오른쪽 위</option></select><div class="look-initial-row" id="look-initial-row" hidden><label for="look-initial">이름 첫소리</label><select id="look-initial"><option value="all">전체</option></select></div><div class="look-result-row"><output id="look-visible-count" role="status"></output><button type="button" class="secondary" id="look-reset-all" disabled>전체 프리셋 보기</button></div><div id="look-active-facets" role="group" aria-label="적용한 파츠 조건" hidden></div></div>
+        <div class="look-browser"><div class="look-search"><label for="look-query">조합 검색</label><input id="look-query" maxlength="48" inputmode="search" autocomplete="off" spellcheck="false" placeholder="이름 또는 파츠"><button id="look-query-clear" type="button" class="secondary" disabled>지우기</button></div><label for="look-shape-filter">외형 분류</label><select id="look-shape-filter"><option value="all">전체</option><option value="hat">모자 쓴 조합</option><option value="hair">모자 없는 머리</option><option value="body">체형을 바꾼 조합</option><option value="outfit">옷을 바꾼 조합</option><option value="accessory">장식을 바꾼 조합</option><option value="face">얼굴을 바꾼 조합</option></select><label for="look-sort">정렬</label><select id="look-sort"><option value="default">기존 순서</option><option value="recent">최근 추가 먼저</option><option value="name">가나다순</option><option value="similar">비슷한 순</option><option value="different">다른 순</option></select><label for="look-scope">검색 범위</label><select id="look-scope"><option value="all">전체 추천</option><option value="recent">최근 추가 12개</option></select><label for="look-grid-angle">그림 방향</label><select id="look-grid-angle"><option value="0">↘ 오른쪽 아래</option><option value="1">↙ 왼쪽 아래</option><option value="2">↖ 왼쪽 위</option><option value="3">↗ 오른쪽 위</option></select><div class="look-initial-row" id="look-initial-row" hidden><label for="look-initial">이름 첫소리</label><select id="look-initial"><option value="all">전체</option></select></div><div class="look-result-row"><output id="look-visible-count" role="status"></output><button type="button" class="secondary" id="look-reset-all" disabled>전체 프리셋 보기</button></div><div id="look-active-facets" role="group" aria-label="적용한 파츠 조건" hidden></div></div>
+        <div class="look-rank-row" id="look-rank-row" hidden><label for="look-rank-basis">정렬 기준</label><select id="look-rank-basis" aria-describedby="look-distance-info"><option value="current">현재 외형</option><option value="reference">고정한 비교 기준</option></select></div>
         <p id="look-distance-info" hidden></p>
         <details class="look-part-filter" id="look-part-filter"><summary>파츠로 좁히기 <span id="look-part-count">조건 없음</span></summary><div class="look-filter-body"><p>파츠를 2개까지 고를 수 있어요. 선택지 옆 숫자는 검색어와 다른 파츠 조건을 적용했을 때 남는 조합 수예요.</p><div id="look-part-rows"></div><button type="button" class="secondary" id="look-part-reset" disabled>파츠 조건 지우기</button></div></details>
         <div class="look-basis" id="look-basis" hidden><p id="look-basis-label" role="status" tabindex="-1"></p><button type="button" id="look-basis-clear" class="secondary">지금 모습으로 비교</button></div>
@@ -2078,12 +2081,14 @@ const lookInitials=[...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍ�
 function lookInitial(id){const i=looks[id].label.trim().normalize('NFC').charCodeAt(0)-0xAC00;return i>=0&&i<11172?lookInitials[Math.floor(i/588)]:'other';}
 const lookNameCollator=new Intl.Collator('ko',{numeric:true}),lookByName=[...lookOrder].sort((a,b)=>lookNameCollator.compare(looks[a].label,looks[b].label)||a.localeCompare(b));
 const lookDistanceModes=new Set(['similar','different']),lookDistanceFields=['hat','hair','outfit','accessory','face','skin','body'];
+const lookRankByReference=new Set();
+const activeLookRank=(ref=lookReference(selected))=>ref.id&&lookRankByReference.has(selected)?{config:ref.config,ref}:{config:config[selected],ref:null};
 const lookCoatKey=style=>style.customCoat?`dye:${style.customCoat}`:style.coat;
 function lookDistance(id,current){const style=lookConfig(id);return lookDistanceFields.reduce((n,field)=>n+Number(style[field]!==current[field]),Number(lookCoatKey(style)!==lookCoatKey(current)));}
-function lookCatalogOrder(){
+function lookCatalogOrder(rank=activeLookRank()){
  const mode=$('look-sort').value;if(!lookDistanceModes.has(mode))return ({recent:lookRecent,name:lookByName})[mode]||lookOrder;
- const current=config[selected],sign=mode==='similar'?1:-1;
- return lookOrder.map(id=>[id,lookDistance(id,current)]).sort((a,b)=>sign*(a[1]-b[1])).map(([id])=>id);
+ const sign=mode==='similar'?1:-1;
+ return lookOrder.map(id=>[id,lookDistance(id,rank.config)]).sort((a,b)=>sign*(a[1]-b[1])).map(([id])=>id);
 }
 const normalizeLookText=s=>s.normalize('NFKC').toLocaleLowerCase('ko');
 const compactLookText=s=>normalizeLookText(s).replace(/[\s,·]+/g,'');
@@ -2391,9 +2396,11 @@ function renderLooks(){
  if(!$('look-options').children.length)return;
  const current=config[selected],key=codeFor(selected,current),reference=lookReference(selected);
  if(lookPending&&(lookPending.model!==selected||lookPending.beforeKey!==key)){lookPending=null;$('look-note').textContent='';}
+ if(!reference.id)lookRankByReference.delete(selected);
  if(!$('looks-panel').open){stopLookWalk();return;}
- const mode=$('look-sort').value,ranked=lookDistanceModes.has(mode),order=lookCatalogOrder(),base=lookBaseMatches(order),facets=readLookFacets();
- const info=$('look-distance-info');info.hidden=!ranked;if(ranked){const text=`${shortNames[selected]}의 현재 외형을 기준으로 8가지 파츠를 비교해요. 미리보기만으로는 순서가 바뀌지 않아요.`;if(info.textContent!==text)info.textContent=text;}
+ const mode=$('look-sort').value,ranked=lookDistanceModes.has(mode),rank=activeLookRank(reference),order=lookCatalogOrder(rank),base=lookBaseMatches(order),facets=readLookFacets();
+ const basisSelect=$('look-rank-basis');$('look-rank-row').hidden=!ranked||!reference.id;basisSelect.value=rank.ref?'reference':'current';
+ const info=$('look-distance-info');info.hidden=!ranked;if(ranked){const text=rank.ref?`‘${rank.ref.label}’을 기준으로 8가지 파츠를 비교해요. 미리보기만으로는 순서가 바뀌지 않아요.`:`${shortNames[selected]}의 현재 외형을 기준으로 8가지 파츠를 비교해요. 미리보기만으로는 순서가 바뀌지 않아요.`;if(info.textContent!==text)info.textContent=text;}
  updateLookFacetCounts(base);renderActiveLookFacets();$('look-initial-row').hidden=$('look-sort').value!=='name';
  const angle=Number($('look-grid-angle').value),ids=base.filter(id=>facets.every(([slot,value])=>lookMatchesFacet(id,slot,value))),visibleIds=new Set(ids),shown=ids.length;
  $('look-query-clear').disabled=!$('look-query').value;
@@ -2403,10 +2410,10 @@ function renderLooks(){
  }
  $('look-basis').hidden=!reference.id;if(reference.id){const label=`${reference.saved?'내 조합 기준':'비교 기준'}: ${reference.label}`;if($('look-basis-label').textContent!==label)$('look-basis-label').textContent=label;}
  $('look-before-caption').textContent=reference.label;
- const options=$('look-options'),orderKey=ranked?`${mode}:${key}`:mode;
+ const options=$('look-options'),orderKey=ranked?`${mode}:${rank.ref?'reference':'current'}:${codeFor(selected,rank.config)}`:mode;
  if(options.dataset.sort!==orderKey){
   const cards=new Map([...options.children].map(b=>[b.dataset.look,b]));options.append(...order.map(id=>cards.get(id)));options.dataset.sort=orderKey;
-  for(const [id,card] of cards){const badge=card.querySelector('.look-distance-badge');badge.hidden=!ranked;if(ranked){const n=lookDistance(id,current);badge.textContent=n?`${n}개 다름`:'현재와 같음';}}
+  for(const [id,card] of cards){const badge=card.querySelector('.look-distance-badge');badge.hidden=!ranked;if(ranked){const n=lookDistance(id,rank.config);badge.textContent=n?`${n}개 다름`:rank.ref?'기준과 같음':'현재와 같음';}}
  }
  for(const b of options.children){const id=b.dataset.look,active=lookPending?.id===id;b.hidden=!visibleIds.has(id);b.setAttribute('aria-pressed',active);b.classList.toggle('look-is-basis',reference.id===id);if(!b.hidden)lookDraw(b.querySelector('canvas'),lookConfig(id),angle);}
  $('look-search-empty').hidden=shown!==0;
@@ -2453,6 +2460,7 @@ function initLooks(){
  $('look-pick-toggle').addEventListener('click',()=>{const id=lookPending?.id;if(!id)return;if(lookPacked.has(id))lookPacked.delete(id);else lookPacked.add(id);renderLookPicks(true);$('look-pick-note').textContent=lookPacked.has(id)?`${looks[id].label} 조합을 담았어요.`:`${looks[id].label} 조합을 뺐어요.`;});
  $('look-pack-mode').addEventListener('change',()=>renderLookPack(matchingLooks().length));
  $('look-sort').addEventListener('change',()=>{if($('look-sort').value!=='name')$('look-initial').value='all';renderLooks();});
+ $('look-rank-basis').addEventListener('change',()=>{if($('look-rank-basis').value==='reference'&&lookReference(selected).id)lookRankByReference.add(selected);else lookRankByReference.delete(selected);renderLooks();});
  $('look-initial').addEventListener('change',renderLooks);
  $('look-scope').addEventListener('change',renderLooks);
  $('look-grid-angle').addEventListener('change',renderLooks);
