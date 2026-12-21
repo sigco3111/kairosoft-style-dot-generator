@@ -3873,7 +3873,7 @@ function initWallpaper(){
 }
 
 /* Bases contain exposed plaster in two known colors. Project only those native pixels. */
-const paperRooms={'post-office':{left:'bfa17e',right:'e8c892',lo:18,hi:49},'flower-shop':{left:'a6b597',right:'d8cfa2',lo:13,hi:43},'book-shop':{left:'a38c87',right:'cbb893',lo:18,hi:47}};
+const paperRooms={'post-office':{left:'bfa17e',right:'e8c892',lo:18,hi:49},'flower-shop':{left:'a6b597',right:'d8cfa2',lo:13,hi:43},'book-shop':{left:'a38c87',right:'cbb893',lo:18,hi:47},'snack-bar':{left:'cb9b6d',right:'f0c489',lo:18,hi:49},arcade:{left:'847e96',right:'ab97a4',lo:20,hi:50},station:{left:'aa9892',right:'c7b394',lo:15,hi:49},'radio-shop':{left:'bcba9c',right:'dfd3ac',lo:17,hi:48}};
 const paperMasks=new Map(),paperLayers=new Map(),paperSides={both:'양쪽 벽',left:'왼쪽 벽',right:'오른쪽 벽'};
 function roomPaper(room=scene){return roomSessions[room.id]?.paper||null;}
 function normalizePaper(doc,room){
@@ -3904,7 +3904,7 @@ function paperOverlay(room,mood,paper){
 }
 function drawRoomPaper(ctx,room=scene,mood=roomMood,paper=roomPaper(room)){const layer=paperOverlay(room,mood,paper);if(layer)ctx.drawImage(layer,0,0);}
 function refreshRoomPaper(){
- const supported=Object.hasOwn(paperRooms,scene.id),active=roomPaper();$('paper-room-note').textContent=supported?'우체국·꽃집·책방에서 창문과 테두리를 남기고 벽지만 바꿔요.':'지금 테마는 벽지 ZIP만 지원해요. 방 적용은 우체국·꽃집·책방에서 할 수 있어요.';
+ const supported=Object.hasOwn(paperRooms,scene.id),active=roomPaper();$('paper-room-note').textContent=supported?'창문과 테두리를 남기고 벽지만 바꿔요.':'온실은 유리 벽을 보존합니다. 벽지 ZIP은 여기에서도 받을 수 있어요.';
  $('paper-side').disabled=$('paper-apply').disabled=!supported;$('paper-remove').disabled=!active;
  $('paper-current').textContent=active?`적용 중: ${papers[active.style].label} · ${paperSides[active.side]}`:'현재 방 벽지: 기본';
  if(active)$('paper-side').value=active.side;
