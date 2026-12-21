@@ -229,6 +229,8 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
 .paper-finishes canvas{max-width:54px}.paper-repeat{padding:8px;display:grid;place-items:center;border:1px solid var(--line);background:#eadabd}.paper-repeat canvas{width:min(100%,216px);height:auto}.paper-settings{margin:6px 0}.paper-settings input{width:100%;min-width:0;height:44px;border:1px solid #a78362;background:#fff0d2;padding:4px}.paper-actions{display:flex;flex-wrap:wrap;gap:5px}.paper-actions button{min-height:44px}#paper-status{margin-top:4px;font-size:12px}
 
 .rug-finishes{grid-template-columns:repeat(2,minmax(0,1fr))}.rug-finishes canvas{max-width:88px}
+
+#paint-template-preview{width:48px;height:48px;flex:none;border:1px solid var(--line);background:repeating-conic-gradient(#f6e6c8 0% 25%,#e2caaa 0% 50%) 0 0/12px 12px}
 </style></head>
 <body>
 <main class="sheet">
@@ -292,7 +294,7 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
         <div class="paint-tools"><button type="button" class="secondary" data-paint-mode="fill" aria-pressed="false">채우기</button><button type="button" class="secondary" data-paint-mode="sample" aria-pressed="false">색 집기</button><label class="paint-mirror"><input type="checkbox" id="paint-mirror"> 좌우 대칭으로 그리기</label></div>
         <details class="prop-builder shade-panel" id="shade-panel"><summary>같은 색 한 번에 바꾸기</summary><div class="parts-inner"><p>그림판에서 같은 RGB 색만 골라 바꿔요. 이미 방에 놓은 복사본은 그대로예요.</p><div class="rug-settings"><label for="shade-from">지금 색<select id="shade-from"></select></label><label for="shade-to">바꿀 색<input type="color" id="shade-to"></label><button type="button" class="secondary" id="shade-pen">펜 색 쓰기</button></div><div class="paint-tools"><button type="button" class="secondary" id="shade-stage" disabled>미리보기</button><button type="button" class="secondary" id="shade-apply" disabled>그림에 적용</button></div><div id="shade-preview-wrap" hidden><canvas id="shade-preview" width="24" height="24" aria-label="색을 바꾼 그림 미리보기"></canvas></div><p id="shade-message" role="status"></p></div></details>        <div class="paint-tools"><button type="button" class="secondary" id="paint-flip">좌우 뒤집기</button><button type="button" class="secondary" id="paint-rotate">90° 돌리기</button></div>
         <div class="paint-tools"><button type="button" class="secondary" id="paint-undo" disabled>되돌리기</button><button type="button" class="secondary" id="paint-redo" disabled>다시 실행</button><button type="button" class="secondary" id="paint-clear">비우기</button></div>
-        <div class="paint-tools"><label class="sr-only" for="paint-template">밑그림 선택</label><select id="paint-template"></select><button type="button" class="secondary" id="paint-apply-template">밑그림 적용</button></div>
+        <div class="paint-tools"><label class="sr-only" for="paint-template">밑그림 선택</label><select id="paint-template"></select><canvas id="paint-template-preview" width="24" height="24" aria-label="선택한 밑그림 미리보기"></canvas><button type="button" class="secondary" id="paint-apply-template">밑그림 적용</button></div>
         <div class="paint-tools"><label class="sr-only" for="paint-scale">PNG 크기</label><select id="paint-scale"><option value="1">24×24 원본</option><option value="3">72×72 확대</option></select><button type="button" class="primary" id="paint-download" disabled>투명 PNG</button><button type="button" class="secondary" id="prop-kit" disabled>소품 ZIP</button></div>
         <div class="paint-tools"><button type="button" class="secondary" id="paint-save-json">그림 JSON</button><button type="button" class="secondary" id="paint-open-file">그림 불러오기</button><input type="file" id="paint-file" accept="image/png,.png,.json,application/json" hidden></div>
         <details class="paint-draft prop-library" id="prop-library"><summary>내 소품함 <span id="prop-library-count">8칸</span></summary><p>이 브라우저에 그림 복사본을 보관해요. 방에 이미 놓은 소품은 바뀌지 않아요.</p><form id="prop-library-form"><label for="prop-library-name">소품 이름</label><div class="paint-tools"><input type="text" id="prop-library-name" maxlength="28" placeholder="예: 민트색 화분"><button type="submit" class="secondary" id="prop-library-save">새 소품 저장</button></div></form><p id="prop-library-status" role="status"></p><div id="prop-library-records"></div><details class="prop-backup" id="prop-sheet"><summary>소품 아틀라스 <span>여러 소품을 한 장으로</span></summary><p>보관한 모든 소품을 투명 PNG 한 장으로 받고, 이름·영역·배치 기준점은 JSON에서 확인하세요.</p><div class="paint-tools"><label class="sr-only" for="prop-sheet-scale">아틀라스 크기</label><select id="prop-sheet-scale"><option value="1">1배 원본</option><option value="3">3배 확대</option></select><button type="button" class="secondary" id="prop-sheet-zip">아틀라스 ZIP</button></div><p id="prop-sheet-note" role="status"></p></details><details class="prop-backup" id="prop-backup"><summary>소품함 백업 <span>다른 기기로 옮기기</span></summary><div class="paint-tools"><button type="button" class="secondary" id="prop-backup-save">백업 JSON 받기</button><button type="button" class="secondary" id="prop-backup-open">백업 파일 열기</button><input type="file" id="prop-backup-file" accept=".json,application/json" hidden></div><p id="prop-backup-note" role="status"></p><div id="prop-backup-review" hidden><div id="prop-backup-list"></div><div class="paint-tools"><button type="button" class="secondary" id="prop-backup-apply">고른 소품 가져오기</button><button type="button" class="secondary" id="prop-backup-cancel">취소</button></div></div></details></details>
@@ -1065,7 +1067,15 @@ function addControls(){
     if(key==='y'||e.shiftKey)redoRoomLayout();else undoRoomLayout();
   });
   $('reset-room').addEventListener('click',()=>{if(layout.size||visible.size!==scene.props.length||decoCurrent()||currentRug()||roomPins().size){rememberLayout();restoreLayout({pairs:[],visible:scene.props.map(p=>p.id),decoration:null,rug:null});}roomStatus('원래 배치로 돌아왔어요.');});
-  $('room').addEventListener('click',e=>{if(e.detail===0||decoClick(e))return;if(!editMode){startDestination(...destinationUV(e));return;}ghost=targetFromEvent(e);moveProp(...ghost);drawRoom();});
+  // A touch used on a tool can produce a click on the canvas after auto-scroll.
+  // Require an actual fresh touch on the canvas before placing or walking.
+  let canvasTouch=false;
+  $('room').addEventListener('pointerdown',e=>{if(e.pointerType==='touch')canvasTouch=true;});
+  $('room').addEventListener('pointercancel',e=>{if(e.pointerType==='touch')canvasTouch=false;});
+  $('room').addEventListener('click',e=>{
+    if(e.pointerType==='touch'){if(!canvasTouch)return;canvasTouch=false;}
+    if(e.detail===0||decoClick(e))return;if(!editMode){startDestination(...destinationUV(e));return;}ghost=targetFromEvent(e);moveProp(...ghost);drawRoom();
+  });
   $('room').addEventListener('pointermove',e=>{if(editMode&&e.pointerType==='mouse'){ghost=targetFromEvent(e);drawRoom();}});
   $('room').addEventListener('pointerleave',()=>{if(ghost){ghost=null;drawRoom();}});
   updateRoomUI();
@@ -2875,7 +2885,7 @@ function initFrameLab(){
 /* Independent 24x24 pixel artwork. No original scene asset is changed. */
 const paintSize=24,paintViewport=240,paintCell=10;
 const paintColors=[['짙은 밤색','#44313c'],['나무색','#a36f54'],['황금색','#e4b977'],['종이색','#fff0c8'],['산호색','#c26b67'],['자두색','#915775'],['풀색','#5f8872'],['민트색','#91b093'],['물빛','#57849b'],['하늘색','#a9c7ca'],['회색','#776778'],['빛색','#f5d591']];
-const paintTemplates={crate:'책 상자',plant:'잎 화분',envelope:'편지 묶음'};
+const paintTemplates={crate:'책 상자',plant:'잎 화분',envelope:'편지 묶음',paperLamp:'종이등',teaTray:'도자기 찻상'};
 let paintPixels=Array(576).fill(null),paintInk=paintColors[0][1],paintMode='draw',paintTrail=null,paintCursor=[11,11];
 let paintUndo=[],paintRedo=[];
 function paintMessage(s){$('paint-status').textContent=s;}
@@ -2950,6 +2960,15 @@ function paintTemplate(name){
  }else if(name==='plant'){
   poly('#44313c',[[5,14],[12,11],[20,14],[18,21],[12,23],[7,21]]);poly('#a36f54',[[6,15],[12,18],[19,15],[17,21],[12,22],[8,20]]);poly('#c26b67',[[5,14],[12,12],[19,14],[12,17]]);poly('#5f4a48',[[7,14],[12,13],[17,14],[12,16]]);
   cx.fillStyle='#668773';cx.fillRect(11,7,2,8);poly('#91b093',[[5,5],[10,6],[13,11],[7,10]]);poly('#5f8872',[[11,9],[14,5],[19,4],[18,9],[14,12]]);poly('#91b093',[[11,7],[9,4],[11,1],[14,3],[15,6],[12,9]]);
+ }else if(name==='paperLamp'){
+  poly('#413448',[[7,5],[12,2],[16,3],[19,6],[19,14],[16,17],[14,18],[14,20],[18,21],[13,23],[7,21],[11,19],[11,18],[7,15],[5,12],[5,8]]);
+  poly('#f2c77c',[[7,7],[12,4],[16,5],[18,7],[18,13],[15,16],[11,17],[7,14],[6,12],[6,8]]);poly('#d78664',[[13,5],[16,5],[18,7],[18,13],[15,16],[13,17]]);
+  poly('#ffe4a7',[[8,7],[11,5],[12,7],[12,14],[10,16],[8,13]]);poly('#a16164',[[7,9],[12,7],[18,8],[18,9],[12,8],[7,10]]);poly('#a16164',[[7,12],[12,13],[18,11],[18,12],[12,14],[7,13]]);
+  cx.fillStyle='#d1a184';cx.fillRect(12,17,2,4);poly('#93605f',[[9,21],[13,20],[17,21],[13,22]]);
+ }else if(name==='teaTray'){
+  poly('#443948',[[3,13],[12,8],[21,12],[22,16],[14,21],[4,17]]);poly('#b48b68',[[4,13],[12,9],[21,13],[14,17]]);poly('#77595a',[[4,15],[14,18],[21,14],[21,16],[14,20],[5,17]]);poly('#d7ac84',[[5,13],[12,10],[20,13],[14,16]]);
+  poly('#536f7a',[[8,9],[11,7],[15,8],[16,11],[14,14],[10,14],[8,12]]);poly('#c6d8cd',[[9,9],[11,8],[14,9],[15,11],[13,13],[10,13],[9,11]]);cx.fillStyle='#557d85';cx.fillRect(10,9,4,1);cx.fillStyle='#e9dac2';cx.fillRect(15,10,2,2);
+  poly('#57849b',[[13,13],[15,12],[18,13],[18,15],[16,17],[13,16]]);poly('#fff0c8',[[14,13],[17,13],[17,15],[16,16],[14,15]]);cx.fillStyle='#946852';cx.fillRect(14,13,3,1);
  }else{
   poly('#44313c',[[3,11],[14,5],[22,9],[22,17],[12,23],[3,18]]);poly('#b38d73',[[4,13],[12,18],[21,13],[21,17],[12,22],[4,17]]);poly('#d8b396',[[4,13],[14,7],[21,12],[12,17]]);poly('#a36f54',[[4,12],[14,6],[21,10],[21,13],[12,18],[4,14]]);poly('#fff0c8',[[4,12],[14,6],[21,10],[12,16]]);poly('#caa283',[[5,12],[12,13],[20,10],[15,15],[12,16]]);poly('#c26b67',[[11,11],[13,10],[15,12],[12,13]]);
  }
@@ -2974,6 +2993,8 @@ function initPaint(){
  panel.addEventListener('click',e=>{if(e.isTrusted&&e.detail>0&&e.target.closest('button')===lastTouchButton&&performance.now()-lastTouchAt<600){e.preventDefault();e.stopImmediatePropagation();}},true);
  for(const [label,color] of paintColors){const b=document.createElement('button');b.type='button';b.title=label;b.value=color;b.setAttribute('aria-label',label+' '+color);b.style.setProperty('--paint-color',color);b.addEventListener('click',()=>paintPick(color,true));$('paint-colors').append(b);}
  for(const [id,label] of Object.entries(paintTemplates)){const option=document.createElement('option');option.value=id;option.textContent=label;$('paint-template').append(option);}
+ const preview=()=>{const ctx=$('paint-template-preview').getContext('2d');ctx.clearRect(0,0,24,24);paintTemplate($('paint-template').value).forEach((color,i)=>{if(!color)return;ctx.fillStyle=color;ctx.fillRect(i%24,Math.floor(i/24),1,1);});};
+ $('paint-template').addEventListener('change',preview);preview();
  for(const b of document.querySelectorAll('[data-paint-mode]'))b.addEventListener('click',()=>paintSetMode(b.dataset.paintMode));
  $('paint-ink').addEventListener('input',e=>paintPick(e.target.value,true));paintPick(paintInk);
  node.addEventListener('pointerdown',e=>{
