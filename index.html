@@ -223,6 +223,8 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
 .look-rank-row{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:5px 8px;padding:5px 7px;border:1px solid var(--line);background:#f2e2c1;color:var(--ink);font-size:12px}.look-rank-row select{width:100%;min-width:0;min-height:44px;border:1px solid #a78360;background:#fcf0d5;color:inherit;padding:4px 7px}#look-distance-info{margin:6px 0 8px;font-size:12px}
 
 #look-compare-asset-note{font-size:12px;margin:0 8px 8px;color:var(--ink)}#look-compare-asset-note:empty{display:none}
+
+.tile-finishes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:7px 0}.tile-finishes button{min-width:0;padding:4px 2px;font-size:11px;line-height:1.35}.tile-finishes button[aria-pressed=true]{background:#d0dfc3;border-color:#46605c;color:#264e48}.tile-finishes canvas{display:block;width:100%;max-width:104px;height:auto;margin:0 auto 3px}.tile-finishes span{display:block}
 </style></head>
 <body>
 <main class="sheet">
@@ -298,7 +300,7 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
       <details class="prop-controls" id="tile-panel"><summary>바닥 타일 <span>3×3 반복 · 투명 타일 ZIP</span></summary>
         <div class="props-inner"><h3 id="tile-name"></h3><p>선택한 테마의 바닥 타일 3종을 뽑아요. 방 그림 자체는 바뀌지 않아요.</p><div id="tile-patterns" class="segments"></div>
         <div class="tile-preview"><canvas id="tile-grid" width="104" height="56" aria-label="바닥 타일 아홉 칸 반복 미리보기"></canvas></div>
-        <button type="button" class="primary" id="tile-export">바닥 타일 ZIP</button><details class="tile-custom" id="tile-custom"><summary>내 타일 색과 무늬</summary><p>이 설정은 타일 ZIP과 게임 에셋 묶음의 바닥 타일에만 들어가요. 현재 방과 이동 격자는 바뀌지 않아요.</p><div class="rug-settings"><label for="tile-custom-base">바탕색<input type="color" id="tile-custom-base"></label><label for="tile-custom-joint">줄눈색<input type="color" id="tile-custom-joint"></label><label for="tile-custom-texture">무늬<select id="tile-custom-texture"></select></label></div><button type="button" class="secondary" id="tile-custom-reset" disabled>테마 타일로 복원</button></details><p id="tile-status" role="status"></p></div>
+        <button type="button" class="primary" id="tile-export">바닥 타일 ZIP</button><details class="tile-custom" id="tile-custom"><summary>내 타일 색과 무늬</summary><p>이 설정은 타일 ZIP과 게임 에셋 묶음의 바닥 타일에만 들어가요. 현재 방과 이동 격자는 바뀌지 않아요.</p><div id="tile-finishes" class="tile-finishes" role="group" aria-label="바닥 타일 추천 무늬"></div><div class="rug-settings"><label for="tile-custom-base">바탕색<input type="color" id="tile-custom-base"></label><label for="tile-custom-joint">줄눈색<input type="color" id="tile-custom-joint"></label><label for="tile-custom-texture">무늬<select id="tile-custom-texture"></select></label></div><button type="button" class="secondary" id="tile-custom-reset" disabled>테마 타일로 복원</button></details><p id="tile-status" role="status"></p></div>
       </details>
     </section>
     <section class="panel actor-panel" id="character-workbench" tabindex="-1" aria-labelledby="actor-title">
@@ -1637,10 +1639,10 @@ let tilePattern='checked';
 const tileCache=new Map();
 const sampleUV=(x,y)=>{const dx=(x+.5-16)/16,dy=(y+.5)/8;return [(dx+dy)/2,(dy-dx)/2];};
 const noise=(x,y,v)=>{let a=(x*700477+y*98953+v*2039441)|0;a^=a>>>11;a=Math.imul(a,2654435761);return (a>>>0)%97;};
-function tileArt(theme){
- const custom=tileCustomization(theme),key=custom?[theme,custom.base,custom.joint,custom.texture].join(':'):theme;
+function tileArt(theme,custom=tileCustomization(theme)){
+ const key=custom?[theme,custom.base,custom.joint,custom.texture].join(':'):theme;
  if(tileCache.has(key))return tileCache.get(key);
- const p=tileCustomPalette(theme), atlas=canvas(96,16),cx=atlas.getContext('2d'),im=cx.createImageData(96,16),px=im.data;
+ const p=tileCustomPalette(theme,custom), atlas=canvas(96,16),cx=atlas.getContext('2d'),im=cx.createImageData(96,16),px=im.data;
  for(let t=0;t<3;t++)for(let y=0;y<16;y++)for(let x=0;x<32;x++){
    const [u,v]=sampleUV(x,y);if(u<0||v<0||u>=1||v>=1)continue;
    let base=p.colors[t];const edge=Math.min(u,v,1-u,1-v),a=noise(x,y,t),b=noise(Math.floor(u*24),Math.floor(v*22),t);
@@ -1655,8 +1657,8 @@ function tileArt(theme){
  }
  cx.putImageData(im,0,0);const result={atlas,palette:p};if(tileCache.size>=35)tileCache.delete(tileCache.keys().next().value);tileCache.set(key,result);return result;
 }
-function sampleTiles(theme,pattern){
- const {atlas}=tileArt(theme), grid=canvas(104,56),cx=grid.getContext('2d');cx.imageSmoothingEnabled=false;
+function sampleTiles(theme,pattern,custom=tileCustomization(theme)){
+ const {atlas}=tileArt(theme,custom), grid=canvas(104,56),cx=grid.getContext('2d');cx.imageSmoothingEnabled=false;
  const cells=[];
  for(let v=0;v<3;v++)for(let u=0;u<3;u++){
   const tile=pattern==='plain'?0:pattern==='checked'?(u+v)%2:(u*7+v*5+u*v)%3;
@@ -3691,12 +3693,13 @@ function initPropLibrarySheet(){
 }
 
 /* Independent tile export options. Never repaint the furnished room or alter collision. */
-const tileCustomState=new Map(),tileTextures={theme:'테마 무늬',speckle:'점무늬',planks:'나뭇결 줄',grid:'작은 격자'};
+const tileCustomState=new Map(),tileTextures={theme:'테마 무늬',speckle:'점무늬',planks:'나뭇결 줄',grid:'작은 격자',herringbone:'헤링본',terrazzo:'테라조',inlay:'테두리 상감'};
+const tileFinishes={herringbone:{label:'꿀빛 헤링본',base:'af7854',joint:'704d43'},terrazzo:{label:'아이보리 테라조',base:'c5bba6',joint:'827b72'},inlay:{label:'남빛 테두리 상감',base:'626d8e',joint:'3c435e'}};
 const tileClamp=n=>Math.min(255,Math.max(0,round(n)));
 function tileTint(hex, offsets){return rgb(hex).map((x,i)=>tileClamp(x+offsets[i]).toString(16).padStart(2,'0')).join('');}
 function tileCustomization(id){return tileCustomState.get(id)||null;}
-function tileCustomPalette(theme){
- const natural=tilePalettes[theme],t=tileCustomization(theme);if(!t)return natural;
+function tileCustomPalette(theme,t=tileCustomization(theme)){
+ const natural=tilePalettes[theme];if(!t)return natural;
  if(t.base===natural.colors[0])return {...natural,name:`${natural.name} · 내 타일`,joint:t.joint};
  return {name:`${natural.name} · 내 타일`,joint:t.joint,light:tileTint(t.base,[28,24,16]),shade:tileTint(t.base,[-15,-17,-20]),colors:[t.base,tileTint(t.base,[14,11,8]),tileTint(t.base,[-13,-10,-9])]};
 }
@@ -3704,12 +3707,37 @@ function tileCustomSample(texture,u,v,seed,a,b,p){
  if(texture==='speckle')return a<8?p.light:b<11?p.shade:null;
  if(texture==='planks')return Math.abs(v*4-Math.round(v*4))<.09?p.shade:a<10&&Math.floor(u*12)%3===1?p.light:null;
  if(texture==='grid')return (Math.floor(u*4)+Math.floor(v*4)+seed)%2?p.shade:null;
+ if(texture==='herringbone'){
+  const x=u*8,y=v*8,band=Math.floor((x+y)/2),diag=((x-y)%4+4)%4;
+  const seam=band%2===0?Math.min(y%2,2-y%2,Math.abs(diag-2)):Math.min(x%2,2-x%2,Math.abs(diag-2));
+  return seam<.26?p.shade:a<18?p.light:null;
+ }
+ if(texture==='terrazzo'){
+  const x=u*6,y=v*6,i=Math.floor(x),j=Math.floor(y),spot=noise(i,j,seed),dx=x-i-(spot%5+2)/9,dy=y-j-(Math.floor(spot/5)%5+2)/9;
+  return dx*dx+dy*dy<(spot%4+1)*.025?(spot%3===0?p.light:spot%3===1?p.shade:p.joint):null;
+ }
+ if(texture==='inlay'){
+  const seam=Math.min(u,v,1-u,1-v),d=Math.abs(u-.5)+Math.abs(v-.5);
+  return seam>.14&&seam<.23?p.light:d>.21&&d<.31?p.shade:d<.13?p.light:null;
+ }
  return null;
 }
 function renderTileCustom(){
- const a=tileCustomization(scene.id),d=tilePalettes[scene.id];$('tile-custom-base').value='#'+(a?.base||d.colors[0]);$('tile-custom-joint').value='#'+(a?.joint||d.joint);$('tile-custom-texture').value=a?.texture||'theme';$('tile-custom-reset').disabled=!a;
+ const a=tileCustomization(scene.id),d=tilePalettes[scene.id];$('tile-custom-base').value='#'+(a?.base||d.colors[0]);$('tile-custom-joint').value='#'+(a?.joint||d.joint);$('tile-custom-texture').value=a?.texture||'theme';$('tile-custom-reset').disabled=!a;if($('tile-finishes').childElementCount)renderTileFinishCards();
+}
+function renderTileFinishCards(){
+ const active=tileCustomization(scene.id);
+ for(const [id,style] of Object.entries(tileFinishes)){
+  const b=$(`tile-finish-${id}`),p=b.querySelector('canvas'),state={base:style.base,joint:style.joint,texture:id};
+  b.setAttribute('aria-pressed',active?.texture===id&&active.base===style.base&&active.joint===style.joint);
+  const {grid}=sampleTiles(scene.id,'checked',state);p.getContext('2d').clearRect(0,0,104,56);p.getContext('2d').drawImage(grid,0,0);
+ }
 }
 function initTileCustom(){
+ for(const [id,style] of Object.entries(tileFinishes)){
+  const b=document.createElement('button'),p=canvas(104,56),text=document.createElement('span');b.type='button';b.id=`tile-finish-${id}`;b.className='secondary';p.setAttribute('aria-hidden','true');text.textContent=style.label;b.append(p,text);
+  b.addEventListener('click',()=>{tileCustomState.set(scene.id,{base:style.base,joint:style.joint,texture:id});renderFloorTiles();tileMessage(style.label+' 타일을 미리보기와 ZIP에 적용했어요. 현재 방은 그대로예요.');});$('tile-finishes').append(b);
+ }
  for(const [value,name] of Object.entries(tileTextures)){const o=document.createElement('option');o.value=value;o.textContent=name;$('tile-custom-texture').append(o);}
  function edit(){
   const base=$('tile-custom-base').value.slice(1),joint=$('tile-custom-joint').value.slice(1),texture=$('tile-custom-texture').value;
