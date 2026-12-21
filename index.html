@@ -306,9 +306,9 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
       </details>
       <details id="rug-panel" class="prop-controls rug-panel"><summary>바닥 깔개 <span>무늬 · 자리 · 색</span></summary><div class="props-inner"><p>가구와 캐릭터 아래에 깔개를 놓아요. 캐릭터가 걸을 수 있는 곳은 바뀌지 않아요.</p><div class="rug-settings"><label for="rug-style">무늬<select id="rug-style"></select></label><label for="rug-place">자리<select id="rug-place"></select></label><label for="rug-color">색<select id="rug-color"></select></label></div><div id="rug-gallery" class="tile-finishes rug-finishes" role="group" aria-label="추천 깔개 무늬"></div><p id="rug-status" role="status"></p></div></details>
       <details class="prop-controls" id="tile-panel"><summary>바닥 타일 <span>3×3 반복 · 투명 타일 ZIP</span></summary>
-        <div class="props-inner"><h3 id="tile-name"></h3><p>선택한 테마의 바닥 타일 3종을 뽑아요. 방 그림 자체는 바뀌지 않아요.</p><div id="tile-patterns" class="segments"></div>
+        <div class="props-inner"><h3 id="tile-name"></h3><p>타일 3종을 미리 보고 PNG로 받거나, 지금 방 바닥에 입힐 수 있어요.</p><div id="tile-patterns" class="segments"></div>
         <div class="tile-preview"><canvas id="tile-grid" width="104" height="56" aria-label="바닥 타일 아홉 칸 반복 미리보기"></canvas></div>
-        <button type="button" class="primary" id="tile-export">바닥 타일 ZIP</button><details class="tile-custom" id="tile-custom"><summary>내 타일 색과 무늬</summary><p>이 설정은 타일 ZIP과 게임 에셋 묶음의 바닥 타일에만 들어가요. 현재 방과 이동 격자는 바뀌지 않아요.</p><div id="tile-finishes" class="tile-finishes" role="group" aria-label="바닥 타일 추천 무늬"></div><div class="rug-settings"><label for="tile-custom-base">바탕색<input type="color" id="tile-custom-base"></label><label for="tile-custom-joint">줄눈색<input type="color" id="tile-custom-joint"></label><label for="tile-custom-texture">무늬<select id="tile-custom-texture"></select></label></div><button type="button" class="secondary" id="tile-custom-reset" disabled>테마 타일로 복원</button></details><p id="tile-status" role="status"></p></div>
+        <button type="button" class="primary" id="tile-export">바닥 타일 ZIP</button><details class="tile-custom" id="tile-custom"><summary>내 타일 색과 무늬</summary><p>이 설정은 타일 ZIP과 게임 에셋의 타일에 들어가요. 지금 방은 따로 적용해야 바뀝니다.</p><div id="tile-finishes" class="tile-finishes" role="group" aria-label="바닥 타일 추천 무늬"></div><div class="rug-settings"><label for="tile-custom-base">바탕색<input type="color" id="tile-custom-base"></label><label for="tile-custom-joint">줄눈색<input type="color" id="tile-custom-joint"></label><label for="tile-custom-texture">무늬<select id="tile-custom-texture"></select></label></div><button type="button" class="secondary" id="tile-custom-reset" disabled>테마 타일로 복원</button></details><div class="paper-apply"><p>가구와 깔개 아래 바닥만 바꿔요. 캐릭터의 길은 그대로예요.</p><div class="paper-actions"><button id="floor-apply-room" type="button" class="primary">방에 타일 입히기</button><button id="floor-remove-room" type="button" class="secondary">방 타일 빼기</button></div><p id="floor-current"></p></div><p id="tile-status" role="status"></p></div>
       </details>
       <details id="paper-panel" class="prop-controls"><summary>벽지 만들기 <span>반복 무늬 · PNG ZIP</span></summary><div class="props-inner"><p>반복할 벽지 조각을 골라 색을 바꾸고 저장하세요. 색만 고르면 현재 벽은 그대로예요.</p><div id="paper-designs" class="tile-finishes paper-finishes" role="group" aria-label="벽지 추천 무늬"></div><div class="paper-repeat"><canvas id="paper-preview" width="72" height="72" aria-label="벽지 아홉 장 이어보기"></canvas></div><div class="rug-settings paper-settings"><label for="paper-base">바탕색<input type="color" id="paper-base"></label><label for="paper-ink">무늬색<input type="color" id="paper-ink"></label></div><div class="paper-actions"><button id="paper-download" type="button" class="primary">벽지 ZIP</button><button id="paper-reset" type="button" class="secondary" disabled>기본 색 되돌리기</button></div><div class="paper-apply"><p id="paper-room-note"></p><label for="paper-side">바꿀 벽</label><select id="paper-side"></select><div class="paper-actions"><button id="paper-apply" type="button" class="primary">방에 벽지 입히기</button><button id="paper-remove" type="button" class="secondary">방 벽지 빼기</button></div><p id="paper-current"></p></div><p id="paper-status" role="status"></p></div></details>
     </section>
@@ -628,7 +628,7 @@ function updateRoomUI(){
   $('room').setAttribute('aria-label',editMode?'소품 위치 배치. 바닥을 누르거나 방향키로 선택한 소품을 옮기세요.':'작업대 장면. 바닥을 누르거나 방향키와 W A S D로 움직입니다.');
   document.querySelectorAll('[data-place],[data-catalog]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.place||b.dataset.catalog)===selectedProp));
 }
-function roomSnapshot(){return {mood:roomMood,rug:currentRug(),paper:roomPaper(),decoration:decoCurrent(),pairs:[...layout].map(([id,coords])=>[id,[...coords]]),visible:[...visible],pins:[...roomPins()]};}
+function roomSnapshot(){return {mood:roomMood,rug:currentRug(),paper:roomPaper(),surface:roomFloor(),decoration:decoCurrent(),pairs:[...layout].map(([id,coords])=>[id,[...coords]]),visible:[...visible],pins:[...roomPins()]};}
 function rememberLayout(){layoutHistory.push(roomSnapshot());if(layoutHistory.length>24)layoutHistory.shift();layoutFuture.length=0;}
 function undoRoomLayout(){if(!layoutHistory.length)return;layoutFuture.push(roomSnapshot());restoreLayout(layoutHistory.pop());roomStatus('이전 배치로 되돌렸어요.');}
 function redoRoomLayout(){if(!layoutFuture.length)return;layoutHistory.push(roomSnapshot());restoreLayout(layoutFuture.pop());roomStatus('되돌린 배치를 다시 실행했어요.');}
@@ -638,12 +638,13 @@ function restoreLayout(snapshot){
   roomSessions[scene.id].pins=new Set((snapshot.pins||[]).filter(id=>visible.has(id)));
   if(Object.hasOwn(snapshot,'rug'))roomSessions[scene.id].rug=snapshot.rug;
   if(Object.hasOwn(snapshot,'paper'))roomSessions[scene.id].paper=snapshot.paper;
+  if(Object.hasOwn(snapshot,'surface'))roomSessions[scene.id].surface=snapshot.surface;
   if(Object.hasOwn(snapshot,'decoration'))roomSessions[scene.id].decoration=snapshot.decoration;
   ghost=null;if(catalogForeign(selectedProp,scene)&&!layout.has(selectedProp))selectedProp=scene.primary;
   if(models.some(m=>!controlled[m]||!validSpot(controlled[m].u,controlled[m].v,m,false)))reset();
   if(previousMood!==roomMood||previousCatalog!==JSON.stringify(catalogKeys(scene,layout)))renderPropControls();
   for(const id of roomPropSet().map(p=>p.id)){const check=$(`show-${id}`);if(check){check.checked=visible.has(id);const clone=document.querySelector(`[data-catalog-clone="${id}"]`);if(clone)clone.disabled=!check.checked;}}
-  clearRoomExportPreview();updateRoomUI();decoControls();renderRugOptions();refreshRoomPaper();drawRoom();
+  clearRoomExportPreview();updateRoomUI();decoControls();renderRugOptions();refreshRoomPaper();renderRoomFloor();drawRoom();
 }
 function switchTheme(id){
   if(!Object.hasOwn(DATA.scenes,id))return;
@@ -652,7 +653,7 @@ function switchTheme(id){
   const session=roomSessions[id];layout=session.layout;layoutHistory=session.history;layoutFuture=session.future;visible=session.visible;
   bindMood(session.mood);propNames=Object.fromEntries(scene.props.map(p=>[p.id,p.label]));selectedProp=scene.primary;
   clearRoomExportPreview();destinationMessage('');renderFloorTiles();$('theme-title').textContent=scene.title;document.querySelectorAll('[data-theme]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.theme===id));
-  renderPropControls();reset();roomStatus('');updateRoomUI();decoControls();renderRugOptions();refreshRoomPaper();renderPair();drawRoom();
+  renderPropControls();reset();roomStatus('');updateRoomUI();decoControls();renderRugOptions();refreshRoomPaper();renderRoomFloor();renderPair();drawRoom();
 }
 function moveProp(u,v){
   const why=validPlacement(selectedProp,u,v);if(why){roomStatus(why,true);return false;}
@@ -724,7 +725,7 @@ function sourceFor(model,kind,c=config[model]){
 const cache=new Map(), decoded={}, decodedParts={};let layers=[],base;
 function drawRoom(){
   showNavGrid();updateRoomCheck();checkRoomCapture();
-  ctx.drawImage(base,0,0);drawRoomPaper(ctx);drawRug(ctx);
+  ctx.drawImage(base,0,0);drawRoomFloor(ctx);drawRoomPaper(ctx);drawRug(ctx);
   const world=Object.entries(controlled).map(([m,a])=>({m,a,x:scene.origin[0]+round(16*(a.u-a.v)),y:scene.origin[1]+round(8*(a.u+a.v))})).sort((a,b)=>(a.a.u+a.a.v)-(b.a.u+b.a.v));
   for(const {m,x,y} of world){
     ctx.fillStyle='#9d715b';ctx.fillRect(x-5,y-2,10,4);ctx.fillRect(x-7,y-1,14,2);
@@ -1069,7 +1070,7 @@ function addControls(){
     const key=e.key.toLowerCase();if(key!=='z'&&key!=='y')return;e.preventDefault();e.stopPropagation();
     if(key==='y'||e.shiftKey)redoRoomLayout();else undoRoomLayout();
   });
-  $('reset-room').addEventListener('click',()=>{if(layout.size||visible.size!==scene.props.length||decoCurrent()||currentRug()||roomPaper()||roomPins().size){rememberLayout();restoreLayout({pairs:[],visible:scene.props.map(p=>p.id),decoration:null,rug:null,paper:null});}roomStatus('원래 배치로 돌아왔어요.');});
+  $('reset-room').addEventListener('click',()=>{if(layout.size||visible.size!==scene.props.length||decoCurrent()||currentRug()||roomPaper()||roomFloor()||roomPins().size){rememberLayout();restoreLayout({pairs:[],visible:scene.props.map(p=>p.id),decoration:null,rug:null,paper:null,surface:null});}roomStatus('원래 배치로 돌아왔어요.');});
   // A touch used on a tool can produce a click on the canvas after auto-scroll.
   // Require an actual fresh touch on the canvas before placing or walking.
   let canvasTouch=false;
@@ -1128,7 +1129,7 @@ function characterZIP(model=selected,style=config[model]){
   const manifest={schema:'dot-post-office-sprite:v1',id,base:model,name:names[model],config:c,provenance,origin:'top-left',frameSize:[34,44],pivot:[17,38],directionRows:dirs,footFields:['dx from pivot','dy from pivot','lift above ground','planted'],screenStepPerWalkFrame:DATA.step,palette:paletteOf([walk,idle]),motions:{walk:sheet('walk',12,14),idle:sheet('idle',4,3.5)}};
   download(zip([[manifest.motions.walk.file,pngBytes(walk)],[manifest.motions.idle.file,pngBytes(idle)],['manifest.json',toJSON(manifest)]]),filestem+'.zip');
 }
-function layoutData(){return {schema:'dot-pixel-room-layout:v2',theme:scene.id,mood:roomMood,roomSize:[275,205],floorSizeUV:scene.floor,originPx:scene.origin,units:'room tile',propDepthOrderBackToFront:placedProps(true,false).map(p=>p.id),...decoLayoutField(),...(roomPaper()?{paper:{...roomPaper()}}:{}),...(roomPins().size?{pinnedProps:[...roomPins()].sort()}:{}),...(currentRug()?{rug:{...currentRug()}}:{}),props:placedProps(false,false).map(({id,footprint,rect,anchor})=>({id,file:id+'.png',footprintUV:footprint,positionInRoomPx:rect.slice(0,2),pivot:anchor,visible:visible.has(id)}))};}
+function layoutData(){return {schema:'dot-pixel-room-layout:v2',theme:scene.id,mood:roomMood,roomSize:[275,205],floorSizeUV:scene.floor,originPx:scene.origin,units:'room tile',propDepthOrderBackToFront:placedProps(true,false).map(p=>p.id),...decoLayoutField(),...(roomFloor()?{surface:roomFloor()}:{}),...(roomPaper()?{paper:{...roomPaper()}}:{}),...(roomPins().size?{pinnedProps:[...roomPins()].sort()}:{}),...(currentRug()?{rug:{...currentRug()}}:{}),props:placedProps(false,false).map(({id,footprint,rect,anchor})=>({id,file:id+'.png',footprintUV:footprint,positionInRoomPx:rect.slice(0,2),pivot:anchor,visible:visible.has(id)}))};}
 function sourceRecord(p){return p.sourceTheme?positionedProp(p,layout.get(p.id)):p;}
 function propZIP(){
   const art=currentPropLayers();const records=art.map(p=>{const {id,rect,footprint,anchor,sourceTheme}=sourceRecord(p);return {id,name:propNames[id],file:id+'.png',size:rect.slice(2),positionInRoomPx:rect.slice(0,2),pivot:anchor,footprintUV:footprint,palette:paletteOf([p.im]),...(sourceTheme?{sourceTheme}:{})};});
@@ -1167,7 +1168,7 @@ function validateLayout(doc){
   if(room.props.some(p=>!seen.has(p.id)))fail('기본 소품이 배치 파일에서 빠졌어요.');
   const pins=doc.pinnedProps??[];
   if(!Array.isArray(pins)||pins.length>visible.length||new Set(pins).size!==pins.length||pins.some(id=>typeof id!=='string'||!visible.includes(id)))fail('고정 소품은 방에 보이는 소품이어야 해요.');
-  return {theme,pairs,visible,mood,pins:[...pins].sort(),decoration:decoValidate(doc.decoration,room,rects),rug:normalizeRug(doc.rug),paper:normalizePaper(doc.paper,room)};
+  return {theme,pairs,visible,mood,pins:[...pins].sort(),decoration:decoValidate(doc.decoration,room,rects),rug:normalizeRug(doc.rug),paper:normalizePaper(doc.paper,room),surface:normalizeFloor(doc.surface)};
 }
 let importTicket=0;
 $('layout-import').addEventListener('click',()=>$('layout-file').click());
@@ -1191,7 +1192,7 @@ async function init(){
     ...models.flatMap(m=>hats.flatMap(([hat])=>hairs.map(([hair])=>decode(DATA.bodyArt[m][hat][hair]).then(strip=>{decoded[m][hat][hair]=strip;})))),
     ...models.flatMap(m=>Object.entries(DATA.parts[m]).flatMap(([category,styles])=>Object.entries(styles).map(([style,frames])=>Promise.all(frames.map(decode)).then(ims=>{decodedParts[m][category][style]=ims;}))))
   ]);
-  addControls();initCatalog();switchTheme(initialTheme);renderSelection();initDraftUI();initActions();initRoomPackage();initShelf();initDye();initFloorTiles();initTileCustom();initWallpaper();initRoomPaper();initGameKit();initGIF();initDemo();initQuickNav();initRoomMood();initLooks();initAtlas();initRecipe();initNavGrid();initFrameLab();initPaint();initPaintFiles();initDecoration();initPaintDraft();initRoomGIF();initShelfBackup();initPaletteExport();initResumeWork();initRoomCheck();initPropBuilder();initPropKit();initRug();initPropLibrary();initPropLibraryBackup();initPropLibrarySheet();initSwatches();initReplaceShade();initActorPair();initActorPairKit();initRoomCapture();initMoodProof();lastTick=performance.now();requestAnimationFrame(loop);
+  addControls();initCatalog();switchTheme(initialTheme);renderSelection();initDraftUI();initActions();initRoomPackage();initShelf();initDye();initFloorTiles();initTileCustom();initRoomFloor();initWallpaper();initRoomPaper();initGameKit();initGIF();initDemo();initQuickNav();initRoomMood();initLooks();initAtlas();initRecipe();initNavGrid();initFrameLab();initPaint();initPaintFiles();initDecoration();initPaintDraft();initRoomGIF();initShelfBackup();initPaletteExport();initResumeWork();initRoomCheck();initPropBuilder();initPropKit();initRug();initPropLibrary();initPropLibraryBackup();initPropLibrarySheet();initSwatches();initReplaceShade();initActorPair();initActorPairKit();initRoomCapture();initMoodProof();lastTick=performance.now();requestAnimationFrame(loop);
 }
 init().catch(e=>{console.error(e);setStatus('미리보기를 열지 못했어요. 이 파일을 웹 브라우저에서 열어주세요.',true);});
 
@@ -1321,16 +1322,16 @@ function planDraft(parsed){
   }
   search(0,fixed,0);
   if(!best)throw new Error('소품이 겹치지 않고 직원과 손님 사이를 걸을 수 있는 자리를 찾지 못했어요. 위치 조건을 줄여주세요.');
-  return {...parsed,decoration,rug,paper:roomPaper(room),extras,props:[...best.props.filter(p=>p.id!==decorationId&&!catalogForeign(p.id,room)).sort((a,b)=>room.props.findIndex(p=>p.id===a.id)-room.props.findIndex(p=>p.id===b.id)),...extras]};
+  return {...parsed,decoration,rug,paper:roomPaper(room),surface:roomFloor(room),extras,props:[...best.props.filter(p=>p.id!==decorationId&&!catalogForeign(p.id,room)).sort((a,b)=>room.props.findIndex(p=>p.id===a.id)-room.props.findIndex(p=>p.id===b.id)),...extras]};
 }
 let stagedDraft=null;
 function draftMessage(text,error=false){$('draft-status').textContent=text;$('draft-status').toggleAttribute('data-error',error);}
 function clearDraft(){stagedDraft=null;$('draft-result').hidden=true;$('draft-apply').disabled=true;}
 function draftLayout(outline){
- const room=DATA.scenes[outline.theme];return {schema:'dot-pixel-room-layout:v2',theme:room.id,mood:outline.mood,roomSize:[275,205],floorSizeUV:room.floor,originPx:room.origin,decoration:outline.decoration,rug:outline.rug,paper:outline.paper,props:outline.props.map(p=>({id:p.id,footprintUV:p.footprint,visible:p.visible}))};
+ const room=DATA.scenes[outline.theme];return {schema:'dot-pixel-room-layout:v2',theme:room.id,mood:outline.mood,roomSize:[275,205],floorSizeUV:room.floor,originPx:room.origin,decoration:outline.decoration,rug:outline.rug,paper:outline.paper,surface:outline.surface,props:outline.props.map(p=>({id:p.id,footprintUV:p.footprint,visible:p.visible}))};
 }
 function previewDraft(outline){
- const room=DATA.scenes[outline.theme],pictures=themeArt(room.id,outline.mood);const canvas=$('draft-canvas'), cx=canvas.getContext('2d');cx.imageSmoothingEnabled=false;cx.drawImage(pictures.base,0,0);drawRoomPaper(cx,room,outline.mood,outline.paper);drawRug(cx,room,outline.mood,outline.rug);
+ const room=DATA.scenes[outline.theme],pictures=themeArt(room.id,outline.mood);const canvas=$('draft-canvas'), cx=canvas.getContext('2d');cx.imageSmoothingEnabled=false;cx.drawImage(pictures.base,0,0);drawRoomFloor(cx,room,outline.mood,outline.surface);drawRoomPaper(cx,room,outline.mood,outline.paper);drawRug(cx,room,outline.mood,outline.rug);
  const placed=outline.props.filter(p=>p.visible).map(p=>{const foreign=catalogForeign(p.id,room);const {im,rect,footprint:original}=foreign?catalogAsset(foreign,room,outline.mood):pictures.layers.find(x=>x.id===p.id);const u=p.footprint[0]-original[0],v=p.footprint[1]-original[1];return {im,rect:[rect[0]+round(16*(u-v)),rect[1]+round(8*(u+v))],footprint:p.footprint};});
  if(outline.decoration)placed.push(decoRendered(outline.decoration,room));
  for(const p of sortedProps(placed))cx.drawImage(p.im,...p.rect);
@@ -1354,7 +1355,7 @@ function initDraftUI(){
  });
  $('draft-apply').addEventListener('click',()=>{
   if(!stagedDraft)return;
-  if((roomSessions[stagedDraft.theme]?.decoration||null)!==stagedDraft.decoration||(roomSessions[stagedDraft.theme]?.rug||null)!==stagedDraft.rug||roomPaper(DATA.scenes[stagedDraft.theme])!==stagedDraft.paper){clearDraft();draftMessage('내 소품이나 바닥 깔개, 벽지가 바뀌었어요. 새 초안을 만들어주세요.',true);return;}
+  if((roomSessions[stagedDraft.theme]?.decoration||null)!==stagedDraft.decoration||(roomSessions[stagedDraft.theme]?.rug||null)!==stagedDraft.rug||roomPaper(DATA.scenes[stagedDraft.theme])!==stagedDraft.paper||roomFloor(DATA.scenes[stagedDraft.theme])!==stagedDraft.surface){clearDraft();draftMessage('내 소품이나 바닥 깔개, 벽지가 바뀌었어요. 새 초안을 만들어주세요.',true);return;}
   const source=roomSessions[stagedDraft.theme],room=DATA.scenes[stagedDraft.theme];
   const fingerprint=(list)=>JSON.stringify(list.map(p=>[p.id,p.visible,p.footprint]));
   const current=source?catalogExtras(room,source.layout).map(p=>({id:p.id,visible:source.visible.has(p.id),footprint:positionedProp(p,source.layout.get(p.id)).footprint})):[];
@@ -1462,7 +1463,7 @@ function transparentShell(id,mood=roomMood){
 }
 function exportRoomComposition(mood=roomMood,placed=placedProps(true,true,currentPropLayers(mood))){
   const base=transparentShell(scene.id,mood),composition=canvas(275,205),cx=composition.getContext('2d');let shell=base;
-  if(currentRug()||roomPaper()){shell=canvas(275,205);const panel=shell.getContext('2d');panel.drawImage(base,0,0);drawRoomPaper(panel,scene,mood);drawRug(panel,scene,mood);}
+  if(currentRug()||roomPaper()||roomFloor()){shell=canvas(275,205);const panel=shell.getContext('2d');panel.drawImage(base,0,0);drawRoomFloor(panel,scene,mood);drawRoomPaper(panel,scene,mood);drawRug(panel,scene,mood);}
   cx.drawImage(shell,0,0);
   for(const {im,rect:[x,y]} of placed)cx.drawImage(im,x,y);
   return {shell,composition};
@@ -1480,7 +1481,7 @@ function sceneZIP(){
   const {composition,shell}=exportRoomComposition(), sceneLayout=layoutData(),name=scene.id;
   const art=decoSourceAssets();const records=sceneLayout.props.map(({id,file,visible,positionInRoomPx,pivot,footprintUV})=>({id,file,positionInRoomPx,pivot,footprintUV,visible}));
   records.push(...art.map(d=>({id:d.id,file:decorationFile,assetSource:'custom-editor-pixels',visible:true,footprintUV:d.footprint,positionInRoomPx:d.rect.slice(0,2),pivot:d.anchor})));
-  const manifest={schema:'dot-pixel-room-package:v1',theme:name,mood:roomMood,label:scene.label,source:'Built-in artwork is original to this generator; any custom prop was supplied through the editor. Includes current placement, not visible characters.',canvas:[275,205],alpha:'binary 0 or 255',originPx:scene.origin,axisU:[16,8],axisV:[-16,8],walkableFloorSizeUV:scene.floor,composition:'room.png',shell:'room-shell.png',layout:'room-layout.json',...(currentRug()?{floorDecoration:{...currentRug(),bakedLayer:'room-shell.png',collision:false}}:{}),...(roomPaper()?{wallDecoration:{...roomPaper(),bakedLayer:"room-shell.png",collision:false}}:{}),props:records,depthOrderBackToFront:placedProps().map(p=>p.id)};
+  const manifest={schema:'dot-pixel-room-package:v1',theme:name,mood:roomMood,label:scene.label,source:'Built-in artwork is original to this generator; any custom prop was supplied through the editor. Includes current placement, not visible characters.',canvas:[275,205],alpha:'binary 0 or 255',originPx:scene.origin,axisU:[16,8],axisV:[-16,8],walkableFloorSizeUV:scene.floor,composition:'room.png',shell:'room-shell.png',layout:'room-layout.json',...(currentRug()?{floorDecoration:{...currentRug(),bakedLayer:'room-shell.png',collision:false}}:{}),...(roomPaper()?{wallDecoration:{...roomPaper(),bakedLayer:"room-shell.png",collision:false}}:{}),...(roomFloor()?{floorSurface:{...roomFloor(),bakedLayer:"room-shell.png",collision:false}}:{}),props:records,depthOrderBackToFront:placedProps().map(p=>p.id)};
   const files=[['room.png',pngBytes(composition)],['room-shell.png',pngBytes(shell)],...[...currentPropLayers(),...art].map(({id,png})=>[id+'.png',decodeBytes(png)]),['room-layout.json',toJSON(sceneLayout)],['scene-manifest.json',toJSON(manifest)]];
   download(zip(files),name+'-room.zip');
 }
@@ -1675,11 +1676,12 @@ function tileArt(theme,custom=tileCustomization(theme)){
  }
  cx.putImageData(im,0,0);const result={atlas,palette:p};if(tileCache.size>=35)tileCache.delete(tileCache.keys().next().value);tileCache.set(key,result);return result;
 }
+function floorVariant(pattern,u,v){return pattern==='plain'?0:pattern==='checked'?(u+v)%2:(u*7+v*5+u*v)%3;}
 function sampleTiles(theme,pattern,custom=tileCustomization(theme)){
  const {atlas}=tileArt(theme,custom), grid=canvas(104,56),cx=grid.getContext('2d');cx.imageSmoothingEnabled=false;
  const cells=[];
  for(let v=0;v<3;v++)for(let u=0;u<3;u++){
-  const tile=pattern==='plain'?0:pattern==='checked'?(u+v)%2:(u*7+v*5+u*v)%3;
+  const tile=floorVariant(pattern,u,v);
   const x=52+16*(u-v),y=4+8*(u+v);cells.push({u,v,tile,positionPx:[x,y]});cx.drawImage(atlas,32*tile,0,32,16,x-16,y,32,16);
  }
  return {grid,cells};
@@ -1701,6 +1703,38 @@ function initFloorTiles(){
  renderFloorTiles();
 }
 
+/* Actual floor surface. Applying snapshots the atlas and repeat controls. */
+const floorLayerCache=new Map();
+function roomFloor(room=scene){return roomSessions[room.id]?.surface||null;}
+function normalizeFloor(rec){
+ if(rec==null)return null;
+ if(typeof rec!=='object'||Array.isArray(rec)||typeof rec.pattern!=='string'||!Object.hasOwn(patternChoices,rec.pattern))throw Error('지원하지 않는 바닥 반복 배치예요.');
+ let custom=null;
+ if(rec.custom!=null){const s=rec.custom;if(typeof s!=='object'||Array.isArray(s)||!['base','joint'].every(k=>typeof s[k]==='string'&&/^[0-9a-f]{6}$/.test(s[k]))||typeof s.texture!=='string'||!Object.hasOwn(tileTextures,s.texture))throw Error('지원하지 않는 바닥 무늬 또는 색이에요.');custom={base:s.base,joint:s.joint,texture:s.texture};}
+ return {pattern:rec.pattern,custom};
+}
+function floorLayer(room,mood,record){
+ if(!record)return null;
+ const key=JSON.stringify([room.id,mood,record]);if(floorLayerCache.has(key))return floorLayerCache.get(key);
+ const cv=canvas(275,205),cx=cv.getContext('2d'),out=cx.createImageData(275,205),[ox,oy]=room.origin,[w,h]=room.floor;
+ const source=tileArt(room.id,record.custom).atlas.getContext('2d').getImageData(0,0,96,16).data,alpha=transparentShell(room.id,'native').getContext('2d').getImageData(0,0,275,205).data;
+ for(let y=0;y<205;y++)for(let x=0;x<275;x++){
+  const px=(y*275+x)*4,dx=(x+.5-ox)/16,dy=(y+.5-oy)/8,u=(dx+dy)/2,v=(dy-dx)/2;
+  if(u<.075||v<.075||u>=w-.075||v>=h-.075||!alpha[px+3])continue;
+  const i=Math.floor(u),j=Math.floor(v),t=floorVariant(record.pattern,i,j);
+  const a=x-(ox+16*(i-j)-16),b=y-(oy+8*(i+j)),k=(b*96+32*t+a)*4;
+  if(a<0||a>=32||b<0||b>=16||!source[k+3])continue;
+  let rgb0=[source[k],source[k+1],source[k+2]];if(mood!=='native')rgb0=pigment(...rgb0,mood);out.data.set(rgb0,px);out.data[px+3]=255;
+ }
+ cx.putImageData(out,0,0);if(floorLayerCache.size>=20)floorLayerCache.delete(floorLayerCache.keys().next().value);floorLayerCache.set(key,cv);return cv;
+}
+function drawRoomFloor(ctx,room=scene,mood=roomMood,surface=roomFloor(room)){const art=floorLayer(room,mood,surface);if(art)ctx.drawImage(art,0,0);}
+function renderRoomFloor(){const active=roomFloor();$('floor-remove-room').disabled=!active;$('floor-current').textContent=active?`현재 바닥: ${active.custom?tileTextures[active.custom.texture]:tilePalettes[scene.id].name} · ${patternChoices[active.pattern]}`:'현재 방 바닥: 기본';}
+function initRoomFloor(){
+ const apply=next=>{if(JSON.stringify(roomFloor())===JSON.stringify(next))return;rememberLayout();roomSessions[scene.id].surface=next;clearRoomDrafts();clearRoomExportPreview();renderRoomFloor();updateRoomUI();drawRoom();roomStatus(next?'방 바닥에 타일을 입혔어요. 걸을 수 있는 곳은 그대로예요.':'방 바닥을 원래대로 돌렸어요.');};
+ $('floor-apply-room').addEventListener('click',()=>apply(normalizeFloor({pattern:tilePattern,custom:tileCustomization(scene.id)})));$('floor-remove-room').addEventListener('click',()=>apply(null));renderRoomFloor();
+}
+
 /* A project-scale, deterministic set of engine-neutral art assets and metadata. */
 function kitActor(model,style=config[model]){
  const id=codeFor(model,style),actor=controlled[model], [x,y]=project(actor.u,actor.v), files=[], modes={};
@@ -1720,7 +1754,7 @@ function kitScene(){
  const fileMap={shell:'stage/room-shell.png',assembled:'stage/room.png',standingPreview:'stage/standing-preview.png',layout:'stage/room-layout.json'};
  const art=decoSourceAssets(),records=[...sceneLayout.props.map(p=>({...p,file:'stage/'+p.file})),...art.map(d=>({id:d.id,file:'stage/'+decorationFile,assetSource:'custom-editor-pixels',visible:true,footprintUV:d.footprint,positionInRoomPx:d.rect.slice(0,2),pivot:d.anchor}))];
  const files=[[fileMap.shell,pngBytes(shell)],[fileMap.assembled,pngBytes(composition)],[fileMap.standingPreview,pngBytes(stage)],[fileMap.layout,toJSON(sceneLayout)],...[...currentPropLayers(),...art].map(p=>['stage/'+p.id+'.png',decodeBytes(p.png)])];
- return {manifest:{...fileMap,id:scene.id,name:scene.label,mood:roomMood,metadataPathsAreRelativeToKitRoot:true,layoutPathsAreRelativeToLayoutFolder:true,dimensions:[275,205],floorSizeUV:scene.floor,originPx:scene.origin,axisU:[16,8],axisV:[-16,8],...(currentRug()?{floorDecoration:{...currentRug(),bakedLayer:'room-shell.png',collision:false}}:{}),...(roomPaper()?{wallDecoration:{...roomPaper(),bakedLayer:fileMap.shell,collision:false}}:{}),props:records,depthOrderBackToFront:props.map(p=>p.id)},files};
+ return {manifest:{...fileMap,id:scene.id,name:scene.label,mood:roomMood,metadataPathsAreRelativeToKitRoot:true,layoutPathsAreRelativeToLayoutFolder:true,dimensions:[275,205],floorSizeUV:scene.floor,originPx:scene.origin,axisU:[16,8],axisV:[-16,8],...(currentRug()?{floorDecoration:{...currentRug(),bakedLayer:'room-shell.png',collision:false}}:{}),...(roomPaper()?{wallDecoration:{...roomPaper(),bakedLayer:fileMap.shell,collision:false}}:{}),...(roomFloor()?{floorSurface:{...roomFloor(),bakedLayer:fileMap.shell,collision:false}}:{}),props:records,depthOrderBackToFront:props.map(p=>p.id)},files};
 }
 function kitTiles(){
  const d=tileArt(scene.id),r=sampleTiles(scene.id,tilePattern);
@@ -2756,15 +2790,15 @@ function encodeRecipe(){
  const edited=layoutData();const props=scene.props.map(p=>{const r=edited.props.find(q=>q.id===p.id);return [...r.footprintUV.slice(0,2),r.visible?1:0];});
  const core=[scene.id,roomMood,selected,...models.map(m=>codeFor(m,config[m])),props],extra=edited.props.filter(p=>catalogForeign(p.id,scene)).map(p=>[p.id,...p.footprintUV.slice(0,2),p.visible?1:0]);
  const pins=new Set(edited.pinnedProps||[]),ids=[...scene.props.map(p=>p.id),...extra.map(p=>p[0])],mask=ids.reduce((n,id,i)=>pins.has(id)?n|1<<i:n,0);
- return btoa(JSON.stringify(roomPaper()?[5,...core,currentRug()||null,extra,mask,roomPaper()]:mask?[4,...core,currentRug()||null,extra,mask]:extra.length?[3,...core,currentRug()||null,extra]:currentRug()?[2,...core,currentRug()]:[1,...core])).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+ return btoa(JSON.stringify(roomFloor()?[6,...core,currentRug()||null,extra,mask,roomPaper(),roomFloor()]:roomPaper()?[5,...core,currentRug()||null,extra,mask,roomPaper()]:mask?[4,...core,currentRug()||null,extra,mask]:extra.length?[3,...core,currentRug()||null,extra]:currentRug()?[2,...core,currentRug()]:[1,...core])).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
 }
 function readRecipe(token){
  const fail=()=>{throw Error('올바른 작업 링크가 아니에요. 원래 링크 전체를 다시 열어주세요.');};
  if(!/^[A-Za-z0-9_-]{1,1600}$/.test(token))fail();
  let doc;
  try{doc=JSON.parse(atob(token.replaceAll('-','+').replaceAll('_','/')));}catch(_){fail();}
- if(!Array.isArray(doc)||!((doc[0]===1&&doc.length===7)||(doc[0]===2&&doc.length===8)||(doc[0]===3&&doc.length===9)||(doc[0]===4&&doc.length===10)||(doc[0]===5&&doc.length===11&&doc[10]!=null))||typeof doc[1]!=='string'||!Object.hasOwn(DATA.scenes,doc[1])||!Array.isArray(doc[6]))fail();
- const [version,id,mood,active,c0,c1,props,rug,extra,mask,paper]=doc,room=DATA.scenes[id];
+ if(!Array.isArray(doc)||!((doc[0]===1&&doc.length===7)||(doc[0]===2&&doc.length===8)||(doc[0]===3&&doc.length===9)||(doc[0]===4&&doc.length===10)||(doc[0]===5&&doc.length===11&&doc[10]!=null)||(doc[0]===6&&doc.length===12&&doc[11]!=null))||typeof doc[1]!=='string'||!Object.hasOwn(DATA.scenes,doc[1])||!Array.isArray(doc[6]))fail();
+ const [version,id,mood,active,c0,c1,props,rug,extra,mask,paper,surface]=doc,room=DATA.scenes[id];
  if(typeof mood!=='string'||!Object.hasOwn(lightMoods,mood)||props.length!==room.props.length||props.some(p=>!Array.isArray(p)||p.length!==3||!Number.isFinite(p[0])||!Number.isFinite(p[1])||!(p[2]===0||p[2]===1)))fail();
  let foreign=[];
  if(version>=3){
@@ -2774,7 +2808,7 @@ function readRecipe(token){
  const ids=[...room.props.map(p=>p.id),...foreign.map(p=>p.id)];
  if(version>=4&&(!Number.isInteger(mask)||mask<(version===4?1:0)||mask>=2**ids.length))fail();
  const pinnedProps=version>=4?ids.filter((_,i)=>mask&(1<<i)):undefined;
- const project={schema:'dot-pixel-project:v1',name:room.label,layout:{schema:'dot-pixel-room-layout:v2',theme:id,mood,rug,paper,pinnedProps,roomSize:[275,205],floorSizeUV:room.floor,originPx:room.origin,props:[...room.props.map((p,i)=>({id:p.id,visible:props[i][2]===1,footprintUV:[...props[i].slice(0,2),...p.footprint.slice(2)]})),...foreign]},actors:[{model:'clerk',code:c0},{model:'customer',code:c1}],activeActor:active};
+ const project={schema:'dot-pixel-project:v1',name:room.label,layout:{schema:'dot-pixel-room-layout:v2',theme:id,mood,rug,paper,surface,pinnedProps,roomSize:[275,205],floorSizeUV:room.floor,originPx:room.origin,props:[...room.props.map((p,i)=>({id:p.id,visible:props[i][2]===1,footprintUV:[...props[i].slice(0,2),...p.footprint.slice(2)]})),...foreign]},actors:[{model:'clerk',code:c0},{model:'customer',code:c1}],activeActor:active};
  return {project,checked:validateProject(project)};
 }
 function routeRecipe(){
@@ -2784,7 +2818,7 @@ function routeRecipe(){
   const {project,checked}=readRecipe(location.hash.slice(prefix.length));pendingRecipe=project;
   const room=DATA.scenes[checked.layout.theme],hidden=project.layout.props.length-checked.layout.visible.length;
   $('recipe-title').textContent=`${room.label} · ${lightMoods[checked.layout.mood]}`;
-  $('recipe-summary').textContent=`소품 ${checked.layout.visible.length}개 보임${hidden?', '+hidden+'개 숨김':''}${checked.layout.rug?' · 바닥 깔개 포함':''}${checked.layout.paper?' · 벽지 포함':''}${checked.layout.pins.length?' · 소품 '+checked.layout.pins.length+'개 고정':''} · 캐릭터 2명. 열면 현재 방 배치와 두 캐릭터의 외형을 이 작업으로 바꿉니다. 이 방의 내 소품은 링크로 옮기지 않아 적용하면 빠져요.`;
+  $('recipe-summary').textContent=`소품 ${checked.layout.visible.length}개 보임${hidden?', '+hidden+'개 숨김':''}${checked.layout.rug?' · 바닥 깔개 포함':''}${checked.layout.paper?' · 벽지 포함':''}${checked.layout.surface?' · 바닥 타일 포함':''}${checked.layout.pins.length?' · 소품 '+checked.layout.pins.length+'개 고정':''} · 캐릭터 2명. 열면 현재 방 배치와 두 캐릭터의 외형을 이 작업으로 바꿉니다. 이 방의 내 소품은 링크로 옮기지 않아 적용하면 빠져요.`;
   $('recipe-open').hidden=false;
  }catch(e){pendingRecipe=null;$('recipe-title').textContent='작업 링크를 읽지 못했어요.';$('recipe-summary').textContent=e.message||'링크 전체를 확인해주세요.';}
 }
@@ -3599,8 +3633,8 @@ function rugArtwork(room,mood,rug){
 }
 function drawRug(context,room=scene,mood=roomMood,rug=currentRug()){const image=rugArtwork(room,mood,rug);if(image)context.drawImage(image,0,0);}
 function roomOpaqueImage(){
- const art=themeArt(scene.id,roomMood),rug=currentRug();if(!rug&&!roomPaper())return art.png||scene.png;
- const cv=canvas(275,205),c=cv.getContext('2d');c.drawImage(art.base,0,0);drawRoomPaper(c);drawRug(c);return cv.toDataURL(mimePNG);
+ const art=themeArt(scene.id,roomMood),rug=currentRug();if(!rug&&!roomPaper()&&!roomFloor())return art.png||scene.png;
+ const cv=canvas(275,205),c=cv.getContext('2d');c.drawImage(art.base,0,0);drawRoomFloor(c);drawRoomPaper(c);drawRug(c);return cv.toDataURL(mimePNG);
 }
 function renderRugOptions(){
  const rug=currentRug();$('rug-style').value=rug?.style||'none';$('rug-place').value=rug?.place||'center';$('rug-color').value=rug?.color||'clay';
@@ -4175,7 +4209,7 @@ function initMoodProof(){
 function drawShelfPreview(project,target){
  const {layout,style,selected}=validateProject(project);
  const room=DATA.scenes[layout.theme],art=themeArt(room.id,layout.mood),pairs=new Map(layout.pairs);
- const painted=canvas(275,205),ctx=painted.getContext('2d');painted.className='shelf-room-thumbnail';painted.setAttribute('aria-label','저장된 방의 배치 미리보기');ctx.drawImage(transparentShell(room.id,layout.mood),0,0);drawRoomPaper(ctx,room,layout.mood,layout.paper);drawRug(ctx,room,layout.mood,layout.rug);
+ const painted=canvas(275,205),ctx=painted.getContext('2d');painted.className='shelf-room-thumbnail';painted.setAttribute('aria-label','저장된 방의 배치 미리보기');ctx.drawImage(transparentShell(room.id,layout.mood),0,0);drawRoomFloor(ctx,room,layout.mood,layout.surface);drawRoomPaper(ctx,room,layout.mood,layout.paper);drawRug(ctx,room,layout.mood,layout.rug);
  const props=[...art.layers,...catalogExtras(room,pairs,layout.mood)].filter(p=>layout.visible.includes(p.id)).map(p=>positionedProp(p,pairs.get(p.id)));
  if(layout.decoration)props.push(decoRendered(layout.decoration,room));
  for(const {im,rect} of (pairs.size||layout.decoration?sortedProps(props):props))ctx.drawImage(im,rect[0],rect[1]);
@@ -4335,7 +4369,7 @@ function randomizeWholeRoom(){const draft=draftWholeRoom();if(draft.error){roomS
 function roomDraftKey(){return JSON.stringify([scene.id,roomSnapshot(),models.map(m=>[controlled[m].u,controlled[m].v]),$('whole-room-density').value]);}
 function roomDraftPicture(snapshot){
  const picture=canvas(275,205),ctx=picture.getContext('2d'),pairs=new Map(snapshot.pairs),art=themeArt(scene.id,snapshot.mood);
- ctx.drawImage(transparentShell(scene.id,snapshot.mood),0,0);drawRoomPaper(ctx,scene,snapshot.mood,snapshot.paper);drawRug(ctx,scene,snapshot.mood,snapshot.rug);
+ ctx.drawImage(transparentShell(scene.id,snapshot.mood),0,0);drawRoomFloor(ctx,scene,snapshot.mood,snapshot.surface);drawRoomPaper(ctx,scene,snapshot.mood,snapshot.paper);drawRug(ctx,scene,snapshot.mood,snapshot.rug);
  const props=[...art.layers,...catalogExtras(scene,pairs,snapshot.mood)].filter(p=>snapshot.visible.includes(p.id)).map(p=>positionedProp(p,pairs.get(p.id)));
  if(snapshot.decoration)props.push(decoRendered(snapshot.decoration,scene));
  for(const {im,rect} of sortedProps(props))ctx.drawImage(im,rect[0],rect[1]);return picture;
