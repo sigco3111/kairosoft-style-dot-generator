@@ -225,6 +225,8 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
 #look-compare-asset-note{font-size:12px;margin:0 8px 8px;color:var(--ink)}#look-compare-asset-note:empty{display:none}
 
 .tile-finishes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:7px 0}.tile-finishes button{min-width:0;padding:4px 2px;font-size:11px;line-height:1.35}.tile-finishes button[aria-pressed=true]{background:#d0dfc3;border-color:#46605c;color:#264e48}.tile-finishes canvas{display:block;width:100%;max-width:104px;height:auto;margin:0 auto 3px}.tile-finishes span{display:block}
+
+.paper-finishes canvas{max-width:54px}.paper-repeat{padding:8px;display:grid;place-items:center;border:1px solid var(--line);background:#eadabd}.paper-repeat canvas{width:min(100%,216px);height:auto}.paper-settings{margin:6px 0}.paper-settings input{width:100%;min-width:0;height:44px;border:1px solid #a78362;background:#fff0d2;padding:4px}.paper-actions{display:flex;flex-wrap:wrap;gap:5px}.paper-actions button{min-height:44px}#paper-status{margin-top:4px;font-size:12px}
 </style></head>
 <body>
 <main class="sheet">
@@ -302,6 +304,7 @@ footer{color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:12px;a
         <div class="tile-preview"><canvas id="tile-grid" width="104" height="56" aria-label="바닥 타일 아홉 칸 반복 미리보기"></canvas></div>
         <button type="button" class="primary" id="tile-export">바닥 타일 ZIP</button><details class="tile-custom" id="tile-custom"><summary>내 타일 색과 무늬</summary><p>이 설정은 타일 ZIP과 게임 에셋 묶음의 바닥 타일에만 들어가요. 현재 방과 이동 격자는 바뀌지 않아요.</p><div id="tile-finishes" class="tile-finishes" role="group" aria-label="바닥 타일 추천 무늬"></div><div class="rug-settings"><label for="tile-custom-base">바탕색<input type="color" id="tile-custom-base"></label><label for="tile-custom-joint">줄눈색<input type="color" id="tile-custom-joint"></label><label for="tile-custom-texture">무늬<select id="tile-custom-texture"></select></label></div><button type="button" class="secondary" id="tile-custom-reset" disabled>테마 타일로 복원</button></details><p id="tile-status" role="status"></p></div>
       </details>
+      <details id="paper-panel" class="prop-controls"><summary>벽지 만들기 <span>반복 무늬 · PNG ZIP</span></summary><div class="props-inner"><p>반복할 벽지 조각을 골라 색을 바꾸고 저장하세요. 지금 방의 벽은 바뀌지 않아요.</p><div id="paper-designs" class="tile-finishes paper-finishes" role="group" aria-label="벽지 추천 무늬"></div><div class="paper-repeat"><canvas id="paper-preview" width="72" height="72" aria-label="벽지 아홉 장 이어보기"></canvas></div><div class="rug-settings paper-settings"><label for="paper-base">바탕색<input type="color" id="paper-base"></label><label for="paper-ink">무늬색<input type="color" id="paper-ink"></label></div><div class="paper-actions"><button id="paper-download" type="button" class="primary">벽지 ZIP</button><button id="paper-reset" type="button" class="secondary" disabled>기본 색 되돌리기</button></div><p id="paper-status" role="status"></p></div></details>
     </section>
     <section class="panel actor-panel" id="character-workbench" tabindex="-1" aria-labelledby="actor-title">
       <header class="panel-head"><h2 id="actor-title"><span>02</span> 캐릭터 조합</h2><button type="button" id="random" class="flat">무작위</button></header>
@@ -1173,7 +1176,7 @@ async function init(){
     ...models.flatMap(m=>hats.flatMap(([hat])=>hairs.map(([hair])=>decode(DATA.bodyArt[m][hat][hair]).then(strip=>{decoded[m][hat][hair]=strip;})))),
     ...models.flatMap(m=>Object.entries(DATA.parts[m]).flatMap(([category,styles])=>Object.entries(styles).map(([style,frames])=>Promise.all(frames.map(decode)).then(ims=>{decodedParts[m][category][style]=ims;}))))
   ]);
-  addControls();initCatalog();switchTheme(initialTheme);renderSelection();initDraftUI();initActions();initRoomPackage();initShelf();initDye();initFloorTiles();initTileCustom();initGameKit();initGIF();initDemo();initQuickNav();initRoomMood();initLooks();initAtlas();initRecipe();initNavGrid();initFrameLab();initPaint();initPaintFiles();initDecoration();initPaintDraft();initRoomGIF();initShelfBackup();initPaletteExport();initResumeWork();initRoomCheck();initPropBuilder();initPropKit();initRug();initPropLibrary();initPropLibraryBackup();initPropLibrarySheet();initSwatches();initReplaceShade();initActorPair();initActorPairKit();initRoomCapture();initMoodProof();lastTick=performance.now();requestAnimationFrame(loop);
+  addControls();initCatalog();switchTheme(initialTheme);renderSelection();initDraftUI();initActions();initRoomPackage();initShelf();initDye();initFloorTiles();initTileCustom();initWallpaper();initGameKit();initGIF();initDemo();initQuickNav();initRoomMood();initLooks();initAtlas();initRecipe();initNavGrid();initFrameLab();initPaint();initPaintFiles();initDecoration();initPaintDraft();initRoomGIF();initShelfBackup();initPaletteExport();initResumeWork();initRoomCheck();initPropBuilder();initPropKit();initRug();initPropLibrary();initPropLibraryBackup();initPropLibrarySheet();initSwatches();initReplaceShade();initActorPair();initActorPairKit();initRoomCapture();initMoodProof();lastTick=performance.now();requestAnimationFrame(loop);
 }
 init().catch(e=>{console.error(e);setStatus('미리보기를 열지 못했어요. 이 파일을 웹 브라우저에서 열어주세요.',true);});
 
@@ -3746,6 +3749,50 @@ function initTileCustom(){
  }
  for(const key of ['base','joint','texture'])$('tile-custom-'+key).addEventListener('input',edit);
  $('tile-custom-reset').addEventListener('click',()=>{tileCustomState.delete(scene.id);renderFloorTiles();tileMessage('테마 기본 타일로 돌아왔어요.');});renderTileCustom();
+}
+
+/* Wallpaper swatches are independent square tiles, not replacements for the furnished shell. */
+const papers={linen:{label:'모래빛 세로 직조',base:'c5ac8c',ink:'a27f68'},sprig:{label:'세이지 잎무늬',base:'acb59c',ink:'6c8772'},fan:{label:'밤하늘 조개무늬',base:'666486',ink:'a69ebd'}};
+let paperStyle='linen';const paperEdits=new Map();
+function paperColor(){return paperEdits.get(paperStyle)||papers[paperStyle];}
+function paperTile(id,colors=papers[id]){
+ const im=canvas(24,24),p=im.getContext('2d'),base=colors.base,ink=colors.ink;
+ const tint=(a,b,t)=>rgb(a).map((n,i)=>Math.round(n+(rgb(b)[i]-n)*t).toString(16).padStart(2,'0')).join('');
+ const soft=tint(base,ink,.42),bright=tint(base,'ffffff',.15);
+ for(let y=0;y<24;y++)for(let x=0;x<24;x++){
+  let shade=base;
+  if(id==='linen'){
+   const stripe=(x+2)%12;shade=stripe===0?ink:stripe===1||stripe===11?soft:(x+y)%3===1?bright:base;
+  }else if(id==='sprig'){
+   const u=(x+(y>=12?6:0))%12,v=y%12;
+   if((u===6&&v>=2&&v<=9)||(u===5&&v>=5&&v<=8)||(u===4&&(v===5||v===6))||(u===7&&v>=3&&v<=5)||(u===8&&v===3))shade=ink;
+   else if((u===5&&v===4)||(u===7&&v===6)||(u===3&&v===4)||(u===9&&v===2)||(u===1&&v===10))shade=soft;
+  }else{
+   const t=y%12,u=(x+(y>=12?6:0))%12-5.5;const radius=Math.hypot(u*1.07,t-10);
+   shade=Math.abs(radius-5.4)<.48?ink:Math.abs(radius-3.75)<.52?soft:t===10&&Math.abs(u)<1?bright:base;
+  }
+  p.fillStyle='#'+shade;p.fillRect(x,y,1,1);
+ }
+ return im;
+}
+function paperRepeat(tile){const cv=canvas(72,72),p=cv.getContext('2d');for(let j=0;j<3;j++)for(let i=0;i<3;i++)p.drawImage(tile,i*24,j*24);return cv;}
+function paperRefresh(){
+ const colors=paperColor();$('paper-base').value='#'+colors.base;$('paper-ink').value='#'+colors.ink;$('paper-reset').disabled=!paperEdits.has(paperStyle);
+ for(const b of $('paper-designs').children)b.setAttribute('aria-pressed',b.value===paperStyle);
+ const cv=$('paper-preview');cv.getContext('2d').drawImage(paperRepeat(paperTile(paperStyle,colors)),0,0);
+}
+function exportPaper(){
+ const colors=paperColor(),tile=paperTile(paperStyle,colors),preview=paperRepeat(tile),manifest={schema:'dot-pixel-wallpaper:v1',style:paperStyle,label:papers[paperStyle].label,tile:'wallpaper-tile.png',tileSize:[24,24],repeat:'wallpaper-repeat-3x3.png',repeatSize:[72,72],grid:[3,3],base:colors.base,pattern:colors.ink,alpha:'opaque',origin:'top-left',art:'Original wallpaper for tiled surfaces, independent of the furnished room.'};
+ download(zip([[manifest.tile,pngBytes(tile)],[manifest.repeat,pngBytes(preview)],['wallpaper-manifest.json',toJSON(manifest)]]),`wallpaper-${paperStyle}.zip`);
+}
+function initWallpaper(){
+ for(const [id,record] of Object.entries(papers)){
+  const b=document.createElement('button'),text=document.createElement('span');b.type='button';b.value=id;b.id='paper-design-'+id;b.className='secondary';const cv=paperTile(id);cv.setAttribute('aria-hidden','true');text.textContent=record.label;b.append(cv,text);
+  b.addEventListener('click',()=>{paperStyle=id;paperRefresh();$('paper-status').textContent='';});$('paper-designs').append(b);
+ }
+ for(const key of ['base','ink'])$('paper-'+key).addEventListener('input',()=>{const rec={base:$('paper-base').value.slice(1),ink:$('paper-ink').value.slice(1)};if(![rec.base,rec.ink].every(v=>/^[0-9a-f]{6}$/.test(v)))return;if(rec.base===papers[paperStyle].base&&rec.ink===papers[paperStyle].ink)paperEdits.delete(paperStyle);else paperEdits.set(paperStyle,rec);paperRefresh();$('paper-status').textContent='미리보기와 ZIP 색을 바꿨어요. 현재 방은 그대로예요.';});
+ $('paper-reset').addEventListener('click',()=>{paperEdits.delete(paperStyle);paperRefresh();$('paper-status').textContent='기본 색으로 되돌렸어요.';});
+ $('paper-download').addEventListener('click',()=>{try{exportPaper();$('paper-status').textContent='벽지 ZIP 다운로드를 요청했어요.';}catch(e){console.error(e);$('paper-status').textContent='벽지 ZIP을 만들지 못했어요.';}});paperRefresh();
 }
 
 /* Exact colors shared across the drawing pen, prop generator and tile exporter. */
